@@ -1,6 +1,7 @@
 import { Toaster } from 'react-hot-toast';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
+import ErrorBoundary from './components/common/ErrorBoundary';
 import Login from './components/auth/Login';
 import MainLayout from './components/layout/MainLayout';
 import Dashboard from './pages/Dashboard/Dashboard';
@@ -9,14 +10,14 @@ import AllComplaintsPage from './pages/Complaints/AllComplaintsPage';
 import CustomersPage from './pages/Customers/CustomersPage';
 import {
   ItemsMasterPage,
-  // ReasonsMasterPage,
-  // SolutionsMasterPage,
-  // TechniciansMasterPage,
+  ReasonsMasterPage,
+  SolutionsMasterPage,
+  TechniciansMasterPage,
   // PurchasePlacesMasterPage,
   // ServiceStationsMasterPage,
 } from './pages/Management/MasterPages';
-// import UsersPage from './pages/Management/UsersPage';
-// import StatusLogsPage from './pages/Management/StatusLogsPage';
+import UsersPage from './pages/Management/UsersPage';
+import StatusLogsPage from './pages/Management/StatusLogsPage';
 import { ModuleStub, UnauthorizedView } from './components/common/ModuleStub';
 
 function ProtectedRoute({ children }) {
@@ -49,7 +50,7 @@ export default function App() {
   const { isAuthenticated } = useAuth();
 
   return (
-    <>
+    <ErrorBoundary>
       <Toaster position="top-right" />
       <Routes>
         <Route
@@ -123,8 +124,7 @@ export default function App() {
             path="management/status-logs"
             element={
               <PermissionRoute permission="status_logs:view">
-                {/* <StatusLogsPage /> */}
-                <ModuleStub title="Status Logs" />
+                <StatusLogsPage /> 
               </PermissionRoute>
             }
           />
@@ -132,8 +132,7 @@ export default function App() {
             path="management/reasons"
             element={
               <PermissionRoute permission="management:view">
-                {/* <ReasonsMasterPage /> */}
-                <ModuleStub title="Reasons" />
+                <ReasonsMasterPage />
               </PermissionRoute>
             }
           />
@@ -141,8 +140,7 @@ export default function App() {
             path="management/solutions"
             element={
               <PermissionRoute permission="management:view">
-                {/* <SolutionsMasterPage /> */}
-                <ModuleStub title="Solutions" />
+                <SolutionsMasterPage />
               </PermissionRoute>
             }
           />
@@ -152,8 +150,7 @@ export default function App() {
             path="technicians"
             element={
               <PermissionRoute permission="management:view">
-                {/* <TechniciansMasterPage /> */}
-                <ModuleStub title="Technicians" />
+                <TechniciansMasterPage />
               </PermissionRoute>
             }
           />
@@ -165,8 +162,7 @@ export default function App() {
             path="users"
             element={
               <PermissionRoute permission="users:manage">
-                {/* <UsersPage /> */}
-                <ModuleStub title="Users" />
+                <UsersPage />
               </PermissionRoute>
             }
           />
@@ -197,6 +193,6 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>
-    </>
+    </ErrorBoundary>
   );
 }

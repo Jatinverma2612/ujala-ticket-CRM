@@ -1,9 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Filter } from 'lucide-react';
-import {
-  HISTORICAL_BASELINE_STATS,
-  INITIAL_COMPLAINTS,
-} from '../../data/mockCrmData';
+import { HISTORICAL_BASELINE_STATS } from '../../data/mockCrmData';
+import { useCrmData } from '../../context/CrmDataContext';
+import AsyncStateWrapper from '../../components/common/AsyncStateWrapper';
 import DashboardFilters from './components/DashboardFilters';
 import StatusKPICards from './components/StatusKPICards';
 import PeriodBarCharts from './components/PeriodBarCharts';
@@ -18,6 +17,7 @@ const INITIAL_FILTERS = {
 };
 
 export default function Dashboard() {
+  const { complaints, dataLoading, dataError, retryLoad } = useCrmData();
   const [filters, setFilters] = useState(INITIAL_FILTERS);
   const [showFilters, setShowFilters] = useState(false);
 
@@ -32,7 +32,7 @@ export default function Dashboard() {
   const { counts, chartsData, techRows } = useMemo(() => {
     const hasDateFilter = Boolean(filters.fromDate || filters.toDate);
 
-    const filteredComplaints = INITIAL_COMPLAINTS.filter((c) => {
+    const filteredComplaints = complaints.filter((c) => {
       if (
         filters.stationCode !== 'all' &&
         c.serviceStationCode !== filters.stationCode
@@ -130,8 +130,8 @@ export default function Dashboard() {
       { open: 0, pending: 0, inProgress: 0, closed: 0 }
     );
 
-    const todayStr = '2026-12-09';
-    const monthPrefix = '2026-12';
+    const todayStr = new Date().toISOString().slice(0, 10);
+    const monthPrefix = todayStr.slice(0, 7);
     const todayCounts = { OPEN: 0, PENDING: 0, IN_PROGRESS: 0, CLOSED: 0 };
     const monthCounts = { OPEN: 0, PENDING: 0, IN_PROGRESS: 0, CLOSED: 0 };
 
@@ -202,7 +202,7 @@ export default function Dashboard() {
       chartsData: charts,
       techRows: computedTechRows,
     };
-  }, [filters]);
+  }, [complaints, filters]);
 
   return (
     <div className="space-y-4">
@@ -235,13 +235,20 @@ export default function Dashboard() {
       )}
 
       {/* Row 1: 4 Pastel-Tinted Bordered Status KPI Cards */}
-      <StatusKPICards counts={counts} />
+      <AsyncStateWrapper
+        loading={dataLoading}
+        error={dataError}
+        onRetry={retryLoad}
+        loadingText="Loading dashboard metrics..."
+      >
+        <div className="space-y-4">
+          <StatusKPICards counts={counts} />
 
-      {/* Row 2: 3 Colored Bar Chart Cards (Today's, This Month, This Year) */}
-      <PeriodBarCharts chartsData={chartsData} />
+          <PeriodBarCharts chartsData={chartsData} />
 
-      {/* Row 3: Technician Statistics */}
-      <TechnicianStatsTable rows={techRows} totalClosed={counts.closed} />
+          <TechnicianStatsTable rows={techRows} totalClosed={counts.closed} />
+        </div>
+      </AsyncStateWrapper>
     </div>
   );
 }

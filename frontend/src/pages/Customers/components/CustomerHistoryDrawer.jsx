@@ -7,6 +7,7 @@ import {
   Download,
   PlusCircle,
 } from 'lucide-react';
+import { toast } from 'react-hot-toast';
 import { StatusBadge } from '../../../components/common/StatusBadge';
 import { downloadJobSlipPdf } from '../../../utils/jobSlipPdf';
 
@@ -135,7 +136,15 @@ export default function CustomerHistoryDrawer({
                         <StatusBadge status={cmp.status} />
                         <button
                           type="button"
-                          onClick={() => downloadJobSlipPdf(cmp)}
+                          onClick={async () => {
+                            try {
+                              await downloadJobSlipPdf(cmp);
+                            } catch (error) {
+                              toast.error(
+                                error?.message || 'Failed to generate Job Slip PDF.'
+                              );
+                            }
+                          }}
                           className="p-1 rounded bg-emerald-50 text-emerald-600 hover:bg-emerald-100 cursor-pointer"
                           title="Download Job Slip"
                         >

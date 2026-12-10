@@ -8,6 +8,7 @@ import {
 } from '@tanstack/react-table';
 import { Search, ArrowUpDown } from 'lucide-react';
 import { useCrmData } from '../../context/CrmDataContext';
+import AsyncStateWrapper from '../../components/common/AsyncStateWrapper';
 import TableExportButtons from '../../components/common/TableExportButtons';
 import CustomerHistoryDrawer from './components/CustomerHistoryDrawer';
 
@@ -16,7 +17,7 @@ import CustomerHistoryDrawer from './components/CustomerHistoryDrawer';
  * with ujala.saniiro.net's 8-column UX (plus fast search, pagination & history).
  */
 export default function CustomersPage() {
-  const { customers, complaints } = useCrmData();
+  const { customers, complaints, dataLoading, dataError, retryLoad } = useCrmData();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [sorting, setSorting] = useState([]);
@@ -191,7 +192,13 @@ export default function CustomersPage() {
       </div>
 
       {/* Table Card */}
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-xs overflow-hidden">
+      <AsyncStateWrapper
+        loading={dataLoading}
+        error={dataError}
+        onRetry={retryLoad}
+        loadingText="Loading customer master..."
+      >
+        <div className="bg-white rounded-2xl border border-gray-100 shadow-xs overflow-hidden">
         <div className="p-4 border-b border-gray-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-2 text-xs text-gray-600">
@@ -333,6 +340,7 @@ export default function CustomersPage() {
           </div>
         </div>
       </div>
+      </AsyncStateWrapper>
 
       <CustomerHistoryDrawer
         customer={historyCustomer}

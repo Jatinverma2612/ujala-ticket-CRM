@@ -14,31 +14,31 @@ export const ITEMS_MASTER = [
 ];
 
 export const REASONS_MASTER = [
-  { id: 'rsn-1', name: 'PUMP SEIZE', code: '24753', category: 'Mechanical', active: true },
-  { id: 'rsn-2', name: 'MOTOR JAM', code: '24754', category: 'Mechanical', active: true },
-  { id: 'rsn-3', name: 'IMPELLER FAULT', code: '24759', category: 'Hydraulic', active: true },
-  { id: 'rsn-4', name: 'O-RING FAULT', code: '24762', category: 'Seal & Gasket', active: true },
-  { id: 'rsn-5', name: 'LOW PRESSURE & BEARING SOUND', code: '24766', category: 'Mechanical', active: true },
-  { id: 'rsn-6', name: 'YELLOW/RED WIRE DEFECT', code: '24771', category: 'Electrical', active: true },
-  { id: 'rsn-7', name: 'FALSE COMPLAINT', code: '24780', category: 'General', active: true },
+  { id: 'rsn-1', name: 'PUMP SEIZE', code: '24753', category: 'Mechanical', active: true, createdAt: '2026-10-20T11:15:00Z' },
+  { id: 'rsn-2', name: 'MOTOR JAM', code: '24754', category: 'Mechanical', active: true, createdAt: '2026-10-18T14:22:10Z' },
+  { id: 'rsn-3', name: 'IMPELLER FAULT', code: '24759', category: 'Hydraulic', active: true, createdAt: '2026-09-30T10:05:45Z' },
+  { id: 'rsn-4', name: 'O-RING FAULT', code: '24762', category: 'Seal & Gasket', active: true, createdAt: '2026-09-12T16:40:12Z' },
+  { id: 'rsn-5', name: 'LOW PRESSURE & BEARING SOUND', code: '24766', category: 'Mechanical', active: true, createdAt: '2026-08-25T09:30:00Z' },
+  { id: 'rsn-6', name: 'YELLOW/RED WIRE DEFECT', code: '24771', category: 'Electrical', active: true, createdAt: '2026-08-10T12:18:30Z' },
+  { id: 'rsn-7', name: 'FALSE COMPLAINT', code: '24780', category: 'General', active: true, createdAt: '2026-07-19T15:50:20Z' },
 ];
 
 export const SOLUTIONS_MASTER = [
-  { id: 'sol-1', name: '16MM SEAL & NRV CHANGED', code: '25045', linkedReasonIds: ['rsn-1', 'rsn-4'], active: true },
-  { id: 'sol-2', name: '6203 BEARING & 16MM SEAL CHANGED', code: '25048', linkedReasonIds: ['rsn-5'], active: true },
-  { id: 'sol-3', name: '28 MFD CAPACITOR REPLACED', code: '25052', linkedReasonIds: ['rsn-6'], active: true },
-  { id: 'sol-4', name: 'STATOR CHANGED', code: '25055', linkedReasonIds: ['rsn-2', 'rsn-6'], active: true },
-  { id: 'sol-5', name: 'IMPELLER CHANGED', code: '25060', linkedReasonIds: ['rsn-3'], active: true },
-  { id: 'sol-6', name: 'PUMP SET OK', code: '25064', linkedReasonIds: ['rsn-7'], active: true },
+  { id: 'sol-1', name: '16MM SEAL & NRV CHANGED', code: '25045', linkedReasonIds: ['rsn-1', 'rsn-4'], active: true, createdAt: '2026-10-22T11:10:00Z' },
+  { id: 'sol-2', name: '6203 BEARING & 16MM SEAL CHANGED', code: '25048', linkedReasonIds: ['rsn-5'], active: true, createdAt: '2026-10-15T15:30:00Z' },
+  { id: 'sol-3', name: '28 MFD CAPACITOR REPLACED', code: '25052', linkedReasonIds: ['rsn-6'], active: true, createdAt: '2026-09-28T13:45:00Z' },
+  { id: 'sol-4', name: 'STATOR CHANGED', code: '25055', linkedReasonIds: ['rsn-2', 'rsn-6'], active: true, createdAt: '2026-09-14T10:20:00Z' },
+  { id: 'sol-5', name: 'IMPELLER CHANGED', code: '25060', linkedReasonIds: ['rsn-3'], active: true, createdAt: '2026-08-29T16:12:00Z' },
+  { id: 'sol-6', name: 'PUMP SET OK', code: '25064', linkedReasonIds: ['rsn-7'], active: true, createdAt: '2026-08-05T09:50:00Z' },
 ];
 
 export const TECHNICIANS_MASTER = [
-  { id: 'tech-1', techCode: 'TECH-001', name: 'PARVEZ', designation: 'Senior Field Tech', phone: '9811223344', stationCode: '001', area: 'East & Central Delhi', active: true },
-  { id: 'tech-2', techCode: 'TECH-002', name: 'RAMESH', designation: 'Field Technician', phone: '9811223355', stationCode: '001', area: 'South Delhi & Noida', active: true },
-  { id: 'tech-3', techCode: 'TECH-003', name: 'SUMER', designation: 'Field Technician', phone: '9811223366', stationCode: '001', area: 'North Delhi & Ghaziabad', active: true },
-  { id: 'tech-4', techCode: 'TECH-004', name: 'DILSHAD', designation: 'Field Technician', phone: '9811223377', stationCode: '003', area: 'Faridabad & Palwal', active: true },
-  { id: 'tech-5', techCode: 'TECH-005', name: 'TOFIQ-JAIPUR', designation: 'Regional Lead Tech', phone: '9829011223', stationCode: '002', area: 'Jaipur & Sikar', active: true },
-  { id: 'tech-6', techCode: 'TECH-006', name: 'MAHAVIR', designation: 'Field Technician', phone: '9829011224', stationCode: '002', area: 'Alwar & Bharatpur', active: true },
+  { id: 'tech-1', techCode: 'TECH-001', name: 'PARVEZ', designation: 'Senior Field Tech', phone: '9811223344', stationCode: '001', area: 'East & Central Delhi', active: true, createdAt: '2026-10-12T10:30:00Z' },
+  { id: 'tech-2', techCode: 'TECH-002', name: 'RAMESH', designation: 'Field Technician', phone: '9811223355', stationCode: '001', area: 'South Delhi & Noida', active: true, createdAt: '2026-10-10T11:15:00Z' },
+  { id: 'tech-3', techCode: 'TECH-003', name: 'SUMER', designation: 'Field Technician', phone: '9811223366', stationCode: '001', area: 'North Delhi & Ghaziabad', active: true, createdAt: '2026-09-25T09:45:00Z' },
+  { id: 'tech-4', techCode: 'TECH-004', name: 'DILSHAD', designation: 'Field Technician', phone: '9811223377', stationCode: '003', area: 'Faridabad & Palwal', active: true, createdAt: '2026-09-18T14:20:00Z' },
+  { id: 'tech-5', techCode: 'TECH-005', name: 'TOFIQ-JAIPUR', designation: 'Regional Lead Tech', phone: '9829011223', stationCode: '002', area: 'Jaipur & Sikar', active: true, createdAt: '2026-08-14T16:05:00Z' },
+  { id: 'tech-6', techCode: 'TECH-006', name: 'MAHAVIR', designation: 'Field Technician', phone: '9829011224', stationCode: '002', area: 'Alwar & Bharatpur', active: true, createdAt: '2026-07-29T12:40:00Z' },
 ];
 
 export const PURCHASE_PLACES_MASTER = [

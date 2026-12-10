@@ -17,6 +17,8 @@ import {
 } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 import { useAuth } from '../../../context/AuthContext';
+import { useCrmData } from '../../../context/CrmDataContext';
+import AsyncStateWrapper from '../../../components/common/AsyncStateWrapper';
 import TableExportButtons from '../../../components/common/TableExportButtons';
 import ConfirmationModal from '../../../components/common/ConfirmationModal';
 import MultiSelectDropdown from '../../../components/common/MultiSelectDropdown';
@@ -39,6 +41,7 @@ export default function MasterCrudPage({
   allowToggleActive = true,
 }) {
   const { hasPermission } = useAuth();
+  const { dataLoading, dataError, retryLoad } = useCrmData();
   const canEdit = hasPermission('management:edit');
 
   const getInitialForm = () =>
@@ -49,6 +52,7 @@ export default function MasterCrudPage({
 
   const [form, setForm] = useState(getInitialForm);
   const [editingId, setEditingId] = useState(null);
+  const [isSaving, setIsSaving] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [sorting, setSorting] = useState([]);
   const [deleteTarget, setDeleteTarget] = useState(null);
@@ -60,6 +64,8 @@ export default function MasterCrudPage({
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (isSaving) return;
+
     for (const f of fields) {
       if (f.required && !String(form[f.name] ?? '').trim()) {
         toast.error(`${f.label} is required.`);
@@ -67,26 +73,33 @@ export default function MasterCrudPage({
       }
     }
 
-    if (editingId) {
-      setRecords((prev) =>
-        prev.map((item) =>
-          item.id === editingId ? { ...item, ...form } : item
-        )
-      );
-      toast.success(`${title} record updated`);
-      resetForm();
-    } else {
-      const created = buildNewRecord
-        ? buildNewRecord(form, records)
-        : {
-            ...form,
-            id: `rec-${Date.now()}`,
-            active: true,
-            createdAt: new Date().toISOString(),
-          };
-      setRecords((prev) => [created, ...prev]);
-      toast.success(`Added to ${title}`);
-      resetForm();
+    setIsSaving(true);
+    try {
+      if (editingId) {
+        setRecords((prev) =>
+          prev.map((item) =>
+            item.id === editingId ? { ...item, ...form } : item
+          )
+        );
+        toast.success(`${title} record updated`);
+        resetForm();
+      } else {
+        const created = buildNewRecord
+          ? buildNewRecord(form, records)
+          : {
+              ...form,
+              id: `rec-${Date.now()}`,
+              active: true,
+              createdAt: new Date().toISOString(),
+            };
+        setRecords((prev) => [created, ...prev]);
+        toast.success(`Added to ${title}`);
+        resetForm();
+      }
+    } catch (err) {
+      toast.error(err?.message || `Failed to save ${title} record`);
+    } finally {
+      setIsSaving(false);
     }
   };
 
@@ -100,21 +113,29 @@ export default function MasterCrudPage({
   };
 
   const toggleActive = (row) => {
-    setRecords((prev) =>
-      prev.map((item) =>
-        item.id === row.id ? { ...item, active: !item.active } : item
-      )
-    );
-    toast.success(
-      `${row.name} marked ${row.active ? 'Inactive' : 'Active'}`
-    );
+    try {
+      setRecords((prev) =>
+        prev.map((item) =>
+          item.id === row.id ? { ...item, active: !item.active } : item
+        )
+      );
+      toast.success(
+        `${row.name} marked ${row.active ? 'Inactive' : 'Active'}`
+      );
+    } catch (err) {
+      toast.error(err?.message || 'Failed to update status');
+    }
   };
 
   const confirmDelete = () => {
     if (!deleteTarget) return;
-    setRecords((prev) => prev.filter((item) => item.id !== deleteTarget.id));
-    if (editingId === deleteTarget.id) resetForm();
-    toast.success(`${deleteTarget.name} removed`);
+    try {
+      setRecords((prev) => prev.filter((item) => item.id !== deleteTarget.id));
+      if (editingId === deleteTarget.id) resetForm();
+      toast.success(`${deleteTarget.name} removed`);
+    } catch (err) {
+      toast.error(err?.message || 'Failed to delete record');
+    }
   };
 
   const filteredData = useMemo(() => {
@@ -309,10 +330,11 @@ export default function MasterCrudPage({
             <div className="flex items-center gap-2">
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#4d55f5] hover:bg-[#3d45e5] text-white rounded-lg text-sm font-semibold cursor-pointer"
+                disabled={isSaving}
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#4d55f5] hover:bg-[#3d45e5] disabled:opacity-60 disabled:cursor-not-allowed text-white rounded-lg text-sm font-semibold cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
-                <span>{editingId ? 'Update' : 'Save'}</span>
+                <span>{isSaving ? 'Saving...' : editingId ? 'Update' : 'Save'}</span>
               </button>
               <button
                 type="button"
@@ -327,8 +349,13 @@ export default function MasterCrudPage({
         </form>
       )}
 
-      {/* Table Card */}
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-xs overflow-hidden">
+      <AsyncStateWrapper
+        loading={dataLoading}
+        error={dataError}
+        onRetry={retryLoad}
+        loadingText={`Loading ${title.toLowerCase()}...`}
+      >
+        <div className="bg-white rounded-2xl border border-gray-100 shadow-xs overflow-hidden">
         <div className="p-4 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <TableExportButtons
             exportName={exportName}
@@ -429,6 +456,7 @@ export default function MasterCrudPage({
           </div>
         </div>
       </div>
+      </AsyncStateWrapper>
 
       <ConfirmationModal
         isOpen={Boolean(deleteTarget)}

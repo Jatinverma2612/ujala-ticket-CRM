@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 import {
   CUSTOMERS_MASTER,
   INITIAL_COMPLAINTS,
@@ -45,6 +45,43 @@ const INITIAL_STATUS_LOGS = [
   },
 ];
 
+const INITIAL_USERS = [
+  {
+    id: 'usr-1',
+    name: 'Priya Sharma',
+    username: 'priya_telecaller',
+    createdAt: '2026-11-12',
+  },
+  {
+    id: 'usr-2',
+    name: 'Ramesh Verma',
+    username: 'ramesh_support',
+    createdAt: '2026-11-18',
+  },
+];
+
+const PREVIEW_STORAGE_KEY = 'ujala_crm_preview_v1';
+
+// Temporary browser persistence until MongoDB backend APIs are connected.
+function readPreviewStorage() {
+  try {
+    const raw = window.localStorage.getItem(PREVIEW_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function writePreviewStorage(payload) {
+  try {
+    window.localStorage.setItem(PREVIEW_STORAGE_KEY, JSON.stringify(payload));
+  } catch {
+    // Ignore storage quota or private-mode errors gracefully.
+  }
+}
+
 function formatTicketPrefix(dateStr, stationCode) {
   const dt = dateStr ? new Date(dateStr) : new Date();
   const yy = String(dt.getFullYear()).slice(-2);
@@ -54,16 +91,94 @@ function formatTicketPrefix(dateStr, stationCode) {
 }
 
 export function CrmDataProvider({ children }) {
-  const [complaints, setComplaints] = useState(INITIAL_COMPLAINTS);
-  const [customers, setCustomers] = useState(CUSTOMERS_MASTER);
-  const [items, setItems] = useState(ITEMS_MASTER);
-  const [reasons, setReasons] = useState(REASONS_MASTER);
-  const [solutions, setSolutions] = useState(SOLUTIONS_MASTER);
-  const [technicians, setTechnicians] = useState(TECHNICIANS_MASTER);
-  const [purchasePlaces, setPurchasePlaces] = useState(PURCHASE_PLACES_MASTER);
-  const [serviceStations, setServiceStations] = useState(SERVICE_STATIONS);
-  const [statusLogs, setStatusLogs] = useState(INITIAL_STATUS_LOGS);
-  const [ticketSeq, setTicketSeq] = useState(25432);
+  const [initialSnapshot] = useState(readPreviewStorage);
+
+  const [complaints, setComplaints] = useState(() =>
+    Array.isArray(initialSnapshot.complaints)
+      ? initialSnapshot.complaints
+      : INITIAL_COMPLAINTS
+  );
+  const [customers, setCustomers] = useState(() =>
+    Array.isArray(initialSnapshot.customers)
+      ? initialSnapshot.customers
+      : CUSTOMERS_MASTER
+  );
+  const [items, setItems] = useState(() =>
+    Array.isArray(initialSnapshot.items) ? initialSnapshot.items : ITEMS_MASTER
+  );
+  const [reasons, setReasons] = useState(() =>
+    Array.isArray(initialSnapshot.reasons)
+      ? initialSnapshot.reasons
+      : REASONS_MASTER
+  );
+  const [solutions, setSolutions] = useState(() =>
+    Array.isArray(initialSnapshot.solutions)
+      ? initialSnapshot.solutions
+      : SOLUTIONS_MASTER
+  );
+  const [technicians, setTechnicians] = useState(() =>
+    Array.isArray(initialSnapshot.technicians)
+      ? initialSnapshot.technicians
+      : TECHNICIANS_MASTER
+  );
+  const [purchasePlaces, setPurchasePlaces] = useState(() =>
+    Array.isArray(initialSnapshot.purchasePlaces)
+      ? initialSnapshot.purchasePlaces
+      : PURCHASE_PLACES_MASTER
+  );
+  const [serviceStations, setServiceStations] = useState(() =>
+    Array.isArray(initialSnapshot.serviceStations)
+      ? initialSnapshot.serviceStations
+      : SERVICE_STATIONS
+  );
+  const [users, setUsers] = useState(() =>
+    Array.isArray(initialSnapshot.users) ? initialSnapshot.users : INITIAL_USERS
+  );
+  const [statusLogs, setStatusLogs] = useState(() =>
+    Array.isArray(initialSnapshot.statusLogs)
+      ? initialSnapshot.statusLogs
+      : INITIAL_STATUS_LOGS
+  );
+  const [ticketSeq, setTicketSeq] = useState(() =>
+    typeof initialSnapshot.ticketSeq === 'number'
+      ? initialSnapshot.ticketSeq
+      : 25432
+  );
+  const [dataLoading, setDataLoading] = useState(false);
+  const [dataError, setDataError] = useState(null);
+
+  useEffect(() => {
+    writePreviewStorage({
+      complaints,
+      customers,
+      items,
+      reasons,
+      solutions,
+      technicians,
+      purchasePlaces,
+      serviceStations,
+      users,
+      statusLogs,
+      ticketSeq,
+    });
+  }, [
+    complaints,
+    customers,
+    items,
+    reasons,
+    solutions,
+    technicians,
+    purchasePlaces,
+    serviceStations,
+    users,
+    statusLogs,
+    ticketSeq,
+  ]);
+
+  const retryLoad = () => {
+    setDataError(null);
+    setDataLoading(false);
+  };
 
   const lookupByPhone = (phone) => {
     const clean = (phone || '').replace(/\D/g, '').trim();
@@ -157,13 +272,12 @@ export function CrmDataProvider({ children }) {
       setTicketSeq((prev) => prev + 1);
     }
 
-    const initialStatus = payload.assignedTechnician ? 'OPEN' : 'PENDING';
     const newRecord = {
       ...payload,
       id: `cmp-${Date.now()}`,
       ticketNumber,
       serviceStationName: station?.name || payload.serviceStationName || 'DELHI - NCR',
-      status: payload.status || initialStatus,
+      status: payload.status || 'OPEN',
       solutions: payload.solutions || [],
       chargeType: payload.chargeType || 'FOC',
       chargeAmount: Number(payload.chargeAmount || 0),
@@ -248,7 +362,13 @@ export function CrmDataProvider({ children }) {
         setPurchasePlaces,
         serviceStations,
         setServiceStations,
+        users,
+        setUsers,
         statusLogs,
+        dataLoading,
+        dataError,
+        setDataError,
+        retryLoad,
         previewNextTicketNumber,
         lookupByPhone,
         createComplaint,

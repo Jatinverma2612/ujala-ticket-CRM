@@ -32,6 +32,7 @@ export default function AdditionalOptionsDrawer({
     chargeAmount: 0,
     remarks: '',
   });
+  const [isSaving, setIsSaving] = useState(false);
 
   useEffect(() => {
     if (complaint) {
@@ -80,19 +81,27 @@ export default function AdditionalOptionsDrawer({
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const station = serviceStations.find(
-      (s) => s.code === form.serviceStationCode
-    );
-    updateComplaint(
-      complaint.id,
-      {
-        ...form,
-        serviceStationName: station?.name || complaint.serviceStationName,
-      },
-      user?.name || 'Admin'
-    );
-    toast.success(`Updated ${complaint.ticketNumber}`);
-    onClose();
+    if (isSaving) return;
+    setIsSaving(true);
+    try {
+      const station = serviceStations.find(
+        (s) => s.code === form.serviceStationCode
+      );
+      updateComplaint(
+        complaint.id,
+        {
+          ...form,
+          serviceStationName: station?.name || complaint.serviceStationName,
+        },
+        user?.name || 'Admin'
+      );
+      toast.success(`Updated ${complaint.ticketNumber}`);
+      onClose();
+    } catch (error) {
+      toast.error(error?.message || 'Failed to update complaint.');
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   return (
@@ -309,10 +318,11 @@ export default function AdditionalOptionsDrawer({
             </button>
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#4d55f5] hover:bg-[#3d45e5] text-white rounded-xl text-sm font-semibold cursor-pointer"
+              disabled={isSaving}
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#4d55f5] hover:bg-[#3d45e5] text-white rounded-xl text-sm font-semibold disabled:opacity-50 cursor-pointer"
             >
               <Save className="w-4 h-4" />
-              <span>Save Changes</span>
+              <span>{isSaving ? 'Saving...' : 'Save Changes'}</span>
             </button>
           </div>
         </form>

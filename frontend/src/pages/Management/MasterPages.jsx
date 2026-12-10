@@ -57,19 +57,6 @@ export function ReasonsMasterPage() {
     () => [
       { name: 'name', label: 'Reason', placeholder: 'e.g. PUMP SEIZE', required: true },
       { name: 'code', label: 'Code', placeholder: 'e.g. 24753', required: true },
-      {
-        name: 'category',
-        label: 'Category',
-        type: 'select',
-        defaultValue: 'Mechanical',
-        options: [
-          { value: 'Mechanical', label: 'Mechanical' },
-          { value: 'Electrical', label: 'Electrical' },
-          { value: 'Hydraulic', label: 'Hydraulic' },
-          { value: 'Seal & Gasket', label: 'Seal & Gasket' },
-          { value: 'General', label: 'General' },
-        ],
-      },
     ],
     []
   );
@@ -77,7 +64,7 @@ export function ReasonsMasterPage() {
     () => [
       { accessorKey: 'name', header: 'Reason', cell: (i) => <span className="font-semibold text-gray-900">{i.getValue()}</span> },
       { accessorKey: 'code', header: 'Code', cell: (i) => <span className="font-mono text-gray-600">{i.getValue()}</span> },
-      { accessorKey: 'category', header: 'Category' },
+      { accessorKey: 'createdAt', header: 'Date', cell: (i) => <span className="text-gray-600 whitespace-nowrap">{formatMasterDate(i.getValue())}</span> },
     ],
     []
   );
@@ -85,97 +72,67 @@ export function ReasonsMasterPage() {
   return (
     <MasterCrudPage
       title="Reason Master"
-      subtitle="Standardized fault reasons, categories and codes for fast booking."
+      subtitle="Comprehensive list of reasons and codes for complaint creation and updating."
       exportName="Ujala_Reasons_Master"
       records={reasons}
       setRecords={setReasons}
       fields={fields}
       extraColumns={columns}
+      showStatusColumn={false}
+      allowToggleActive={false}
     />
   );
 }
 
 export function SolutionsMasterPage() {
-  const { solutions, setSolutions, reasons } = useCrmData();
+  const { solutions, setSolutions } = useCrmData();
   const fields = useMemo(
     () => [
       { name: 'name', label: 'Solution', placeholder: 'e.g. 16MM SEAL & NRV CHANGED', required: true },
       { name: 'code', label: 'Code', placeholder: 'e.g. 25045', required: true },
-      {
-        name: 'linkedReasonIds',
-        label: 'Linked Fault Reasons',
-        type: 'multiselect',
-        colSpan: 2,
-        placeholder: 'Link applicable reasons...',
-        options: reasons.map((r) => ({ value: r.id, label: r.name, sublabel: r.code })),
-      },
     ],
-    [reasons]
-  );
-
-  const reasonNameMap = useMemo(
-    () => Object.fromEntries(reasons.map((r) => [r.id, r.name])),
-    [reasons]
+    []
   );
 
   const columns = useMemo(
     () => [
       { accessorKey: 'name', header: 'Solution', cell: (i) => <span className="font-semibold text-gray-900">{i.getValue()}</span> },
       { accessorKey: 'code', header: 'Code', cell: (i) => <span className="font-mono text-gray-600">{i.getValue()}</span> },
-      {
-        accessorKey: 'linkedReasonIds',
-        header: 'Linked Reasons',
-        cell: (i) => {
-          const ids = i.getValue() || [];
-          return ids.length
-            ? ids.map((id) => reasonNameMap[id] || id).join(', ')
-            : '-';
-        },
-      },
+      { accessorKey: 'createdAt', header: 'Date', cell: (i) => <span className="text-gray-600 whitespace-nowrap">{formatMasterDate(i.getValue())}</span> },
     ],
-    [reasonNameMap]
+    []
   );
 
   return (
     <MasterCrudPage
       title="Solution Master"
-      subtitle="Predefined field repairs, spare parts & linked complaint reasons."
+      subtitle="Comprehensive list of solutions and codes for complaint creation and updating."
       exportName="Ujala_Solutions_Master"
       records={solutions}
       setRecords={setSolutions}
       fields={fields}
       extraColumns={columns}
+      showStatusColumn={false}
+      allowToggleActive={false}
     />
   );
 }
 
 export function TechniciansMasterPage() {
-  const { technicians, setTechnicians, serviceStations } = useCrmData();
+  const { technicians, setTechnicians } = useCrmData();
   const fields = useMemo(
     () => [
       { name: 'name', label: 'Technician Name', placeholder: 'e.g. PARVEZ', required: true },
       { name: 'designation', label: 'Designation', placeholder: 'e.g. Field Technician', required: true },
-      { name: 'phone', label: 'Phone', placeholder: '10-digit mobile' },
-      {
-        name: 'stationCode',
-        label: 'Service Station',
-        type: 'select',
-        defaultValue: serviceStations[0]?.code || '001',
-        options: serviceStations.map((s) => ({ value: s.code, label: `${s.name} [${s.code}]` })),
-      },
-      { name: 'area', label: 'Operating Area', placeholder: 'e.g. East Delhi & Noida', colSpan: 2 },
     ],
-    [serviceStations]
+    []
   );
 
   const columns = useMemo(
     () => [
-      { accessorKey: 'techCode', header: 'Tech ID', cell: (i) => <span className="font-mono font-bold text-[#5b189b]">{i.getValue()}</span> },
       { accessorKey: 'name', header: 'Name', cell: (i) => <span className="font-semibold text-gray-900">{i.getValue()}</span> },
-      { accessorKey: 'designation', header: 'Designation' },
-      { accessorKey: 'phone', header: 'Phone', cell: (i) => <span className="font-mono">{i.getValue() || '-'}</span> },
-      { accessorKey: 'stationCode', header: 'Station', cell: (i) => <span className="font-mono">{i.getValue()}</span> },
-      { accessorKey: 'area', header: 'Operating Area' },
+      { accessorKey: 'designation', header: 'Designation', cell: (i) => <span className="text-gray-700">{i.getValue()}</span> },
+      { accessorKey: 'createdAt', header: 'Date', cell: (i) => <span className="text-gray-600 whitespace-nowrap">{formatMasterDate(i.getValue())}</span> },
     ],
     []
   );
@@ -183,17 +140,21 @@ export function TechniciansMasterPage() {
   return (
     <MasterCrudPage
       title="Technician Management"
-      subtitle="Field service technicians with auto-generated IDs, station mapping & active status."
+      subtitle="A comprehensive list of technicians for task assignments based on their field of expertise."
       exportName="Ujala_Technicians"
       records={technicians}
       setRecords={setTechnicians}
       fields={fields}
       extraColumns={columns}
+      showStatusColumn={false}
+      allowToggleActive={false}
       buildNewRecord={(form, existing) => ({
         ...form,
         id: `tech-${Date.now()}`,
         techCode: `TECH-${String(existing.length + 1).padStart(3, '0')}`,
+        stationCode: '001',
         active: true,
+        createdAt: new Date().toISOString(),
       })}
     />
   );
@@ -203,28 +164,31 @@ export function PurchasePlacesMasterPage() {
   const { purchasePlaces, setPurchasePlaces } = useCrmData();
   const fields = useMemo(
     () => [
-      { name: 'name', label: 'Place / Dealer Name', placeholder: 'e.g. SHARMA SANITARY', required: true },
-      { name: 'code', label: 'Code', placeholder: 'e.g. PS-106', required: true },
+      { name: 'name', label: 'Place Name', placeholder: 'e.g. Jaipur Appliance', required: true },
+      { name: 'code', label: 'Code', placeholder: 'e.g. JPR_APL', required: true },
     ],
     []
   );
   const columns = useMemo(
     () => [
-      { accessorKey: 'name', header: 'Place / Store Name', cell: (i) => <span className="font-semibold text-gray-900">{i.getValue()}</span> },
+      { accessorKey: 'name', header: 'Place Name', cell: (i) => <span className="font-semibold text-gray-900">{i.getValue()}</span> },
       { accessorKey: 'code', header: 'Code', cell: (i) => <span className="font-mono text-gray-600">{i.getValue()}</span> },
+      { accessorKey: 'createdAt', header: 'Date', cell: (i) => <span className="text-gray-600 whitespace-nowrap">{formatMasterDate(i.getValue())}</span> },
     ],
     []
   );
 
   return (
     <MasterCrudPage
-      title="Purchase Store / Shop / Place Master"
-      subtitle="Authorised hardware shops, sanitary dealers & purchase store codes."
+      title="Purchase Store/Shop/Place Master"
+      subtitle="Comprehensive list of Store, Shop, Place and codes for complaint creation and updating."
       exportName="Ujala_Purchase_Places"
       records={purchasePlaces}
       setRecords={setPurchasePlaces}
       fields={fields}
       extraColumns={columns}
+      showStatusColumn={false}
+      allowToggleActive={false}
     />
   );
 }
@@ -233,9 +197,8 @@ export function ServiceStationsMasterPage() {
   const { serviceStations, setServiceStations } = useCrmData();
   const fields = useMemo(
     () => [
-      { name: 'name', label: 'Service Station Name', placeholder: 'e.g. DELHI - NCR', required: true },
-      { name: 'code', label: 'Station Code', placeholder: 'e.g. 001', required: true },
-      { name: 'address', label: 'Station Address', placeholder: 'Regional hub address', colSpan: 2 },
+      { name: 'name', label: 'Service', placeholder: 'e.g. Master Mechanics', required: true },
+      { name: 'code', label: 'Code', placeholder: 'e.g. MAS_MEC', required: true },
     ],
     []
   );
@@ -243,7 +206,7 @@ export function ServiceStationsMasterPage() {
     () => [
       { accessorKey: 'name', header: 'Name', cell: (i) => <span className="font-semibold text-gray-900">{i.getValue()}</span> },
       { accessorKey: 'code', header: 'Code', cell: (i) => <span className="font-mono font-bold text-[#5b189b]">{i.getValue()}</span> },
-      { accessorKey: 'address', header: 'Address' },
+      { accessorKey: 'createdAt', header: 'Date', cell: (i) => <span className="text-gray-600 whitespace-nowrap">{formatMasterDate(i.getValue())}</span> },
     ],
     []
   );
@@ -251,12 +214,14 @@ export function ServiceStationsMasterPage() {
   return (
     <MasterCrudPage
       title="Service Station Master"
-      subtitle="Regional service centers & station codes used in Ticket ID generation."
+      subtitle="Manage and oversee service centers' names and details."
       exportName="Ujala_Service_Stations"
       records={serviceStations}
       setRecords={setServiceStations}
       fields={fields}
       extraColumns={columns}
+      showStatusColumn={false}
+      allowToggleActive={false}
     />
   );
 }

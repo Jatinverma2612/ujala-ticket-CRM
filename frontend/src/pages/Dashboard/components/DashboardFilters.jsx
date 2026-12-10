@@ -1,7 +1,9 @@
 import { Calendar, MapPin, Wrench, Filter, RotateCcw } from 'lucide-react';
-import { SERVICE_STATIONS, TECHNICIANS_MASTER } from '../../../data/mockCrmData';
+import { useCrmData } from '../../../context/CrmDataContext';
 
 export default function DashboardFilters({ filters, onChange, onReset }) {
+  const { serviceStations, technicians } = useCrmData();
+
   return (
     <div className="bg-white rounded-2xl p-4 border border-gray-100 shadow-xs">
       <div className="flex flex-wrap items-center gap-3">
@@ -20,7 +22,7 @@ export default function DashboardFilters({ filters, onChange, onReset }) {
             aria-label="Filter by Service Station"
           >
             <option value="all">All Service Stations</option>
-            {SERVICE_STATIONS.map((st) => (
+            {serviceStations.map((st) => (
               <option key={st.code} value={st.code}>
                 {st.name} [{st.code}]
               </option>
@@ -38,7 +40,7 @@ export default function DashboardFilters({ filters, onChange, onReset }) {
             aria-label="Filter by Technician"
           >
             <option value="all">All Technicians</option>
-            {TECHNICIANS_MASTER.map((t) => (
+            {technicians.map((t) => (
               <option key={t.id} value={t.name}>
                 {t.name}
               </option>

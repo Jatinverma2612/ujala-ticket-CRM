@@ -16,8 +16,10 @@ import {
   Info,
   ArrowUpDown,
 } from 'lucide-react';
+import { toast } from 'react-hot-toast';
 import { useAuth } from '../../context/AuthContext';
 import { useCrmData } from '../../context/CrmDataContext';
+import AsyncStateWrapper from '../../components/common/AsyncStateWrapper';
 import { PriorityBadge, StatusBadge } from '../../components/common/StatusBadge';
 import TableExportButtons from '../../components/common/TableExportButtons';
 import { downloadJobSlipPdf } from '../../utils/jobSlipPdf';
@@ -41,7 +43,15 @@ export default function AllComplaintsPage() {
   const initialStatus = searchParams.get('status') || '';
 
   const { user, hasPermission } = useAuth();
-  const { complaints } = useCrmData();
+  const { complaints, dataLoading, dataError, retryLoad } = useCrmData();
+
+  const handleDownloadJobSlip = async (row) => {
+    try {
+      await downloadJobSlipPdf(row);
+    } catch (error) {
+      toast.error(error?.message || 'Failed to generate Job Slip PDF.');
+    }
+  };
 
   const [showFilters, setShowFilters] = useState(Boolean(initialStatus));
   const [filters, setFilters] = useState({
@@ -139,7 +149,7 @@ export default function AllComplaintsPage() {
         'Complaint Date': c.complaintDate,
         'Customer Name': c.customerName,
         Phone: c.phone,
-        Item: c.itemName,
+        Category: c.itemName,
         'Serial Number': c.serialNumber,
         'Purchase From': c.purchaseFrom,
         'Purchase Date': c.purchaseDate,
@@ -174,7 +184,7 @@ export default function AllComplaintsPage() {
         cell: (info) => (
           <button
             type="button"
-            onClick={() => downloadJobSlipPdf(info.row.original)}
+            onClick={() => handleDownloadJobSlip(info.row.original)}
             className="p-1.5 rounded-lg bg-emerald-50 text-emerald-600 hover:bg-emerald-100 transition-colors cursor-pointer"
             title="Download PDF Job Slip"
           >
@@ -439,7 +449,13 @@ export default function AllComplaintsPage() {
       )}
 
       {/* Table Toolbar & Card */}
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-xs overflow-hidden">
+      <AsyncStateWrapper
+        loading={dataLoading}
+        error={dataError}
+        onRetry={retryLoad}
+        loadingText="Loading complaints..."
+      >
+        <div className="bg-white rounded-2xl border border-gray-100 shadow-xs overflow-hidden">
         <div className="p-4 border-b border-gray-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-2 text-xs text-gray-600">
@@ -583,6 +599,7 @@ export default function AllComplaintsPage() {
           </div>
         </div>
       </div>
+      </AsyncStateWrapper>
 
       {/* Additional Option's Slide-Over Drawer */}
       <AdditionalOptionsDrawer

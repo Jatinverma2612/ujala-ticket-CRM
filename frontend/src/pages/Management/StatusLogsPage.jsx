@@ -8,6 +8,7 @@ import {
 } from '@tanstack/react-table';
 import { Search, ArrowUpDown } from 'lucide-react';
 import { useCrmData } from '../../context/CrmDataContext';
+import AsyncStateWrapper from '../../components/common/AsyncStateWrapper';
 import { StatusBadge } from '../../components/common/StatusBadge';
 
 function formatLogDate(value) {
@@ -32,7 +33,7 @@ function formatLogDate(value) {
  * inside ujala-management-system's Tailwind UI.
  */
 export default function StatusLogsPage() {
-  const { statusLogs } = useCrmData();
+  const { statusLogs, dataLoading, dataError, retryLoad } = useCrmData();
   const [searchQuery, setSearchQuery] = useState('');
   const [sorting, setSorting] = useState([]);
 
@@ -135,7 +136,13 @@ export default function StatusLogsPage() {
         </p>
       </div>
 
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-xs overflow-hidden">
+      <AsyncStateWrapper
+        loading={dataLoading}
+        error={dataError}
+        onRetry={retryLoad}
+        loadingText="Loading status logs..."
+      >
+        <div className="bg-white rounded-2xl border border-gray-100 shadow-xs overflow-hidden">
         <div className="p-4 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-xs text-gray-600">
             <span>Show</span>
@@ -258,6 +265,7 @@ export default function StatusLogsPage() {
           </div>
         </div>
       </div>
+      </AsyncStateWrapper>
     </div>
   );
 }

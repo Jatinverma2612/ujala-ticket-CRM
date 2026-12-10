@@ -139,6 +139,7 @@ export default function ComplaintFormPage() {
 
   const [form, setForm] = useState(() => getEmptyForm());
   const [isCustomTicket, setIsCustomTicket] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
   const [phoneMatch, setPhoneMatch] = useState({ customer: null, pastTickets: [] });
   const [autoFilledPhone, setAutoFilledPhone] = useState('');
 
@@ -326,30 +327,46 @@ export default function ComplaintFormPage() {
     };
   };
 
+  const handleDownloadJobSlip = async () => {
+    try {
+      await downloadJobSlipPdf(existingComplaint);
+    } catch (error) {
+      toast.error(error?.message || 'Failed to generate Job Slip PDF.');
+    }
+  };
+
   const handleSave = (mode) => {
+    if (isSaving) return;
     const payload = validateAndBuildPayload();
     if (!payload) return;
 
-    const actor = user?.name || 'Admin';
-    if (isEdit && existingComplaint) {
-      updateComplaint(existingComplaint.id, payload, actor);
-      toast.success(`Updated ticket ${payload.ticketNumber}`);
-    } else {
-      const created = createComplaint(payload, actor);
-      toast.success(`Ticket ${created.ticketNumber} created!`);
-    }
+    setIsSaving(true);
+    try {
+      const actor = user?.name || 'Admin';
+      if (isEdit && existingComplaint) {
+        updateComplaint(existingComplaint.id, payload, actor);
+        toast.success(`Updated ticket ${payload.ticketNumber}`);
+      } else {
+        const created = createComplaint(payload, actor);
+        toast.success(`Ticket ${created.ticketNumber} created!`);
+      }
 
-    if (mode === 'create_new') {
-      const nextForm = getEmptyForm();
-      setIsCustomTicket(false);
-      setForm(nextForm);
-      setPhoneMatch({ customer: null, pastTickets: [] });
-      setAutoFilledPhone('');
-      if (isEdit) navigate('/complaints/new');
-      return;
-    }
+      if (mode === 'create_new') {
+        const nextForm = getEmptyForm();
+        setIsCustomTicket(false);
+        setForm(nextForm);
+        setPhoneMatch({ customer: null, pastTickets: [] });
+        setAutoFilledPhone('');
+        if (isEdit) navigate('/complaints/new');
+        return;
+      }
 
-    navigate('/complaints');
+      navigate('/complaints');
+    } catch (error) {
+      toast.error(error?.message || 'Failed to save complaint.');
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   if (isEdit && !existingComplaint) {
@@ -419,7 +436,7 @@ export default function ComplaintFormPage() {
           {isEdit && existingComplaint && (
             <button
               type="button"
-              onClick={() => downloadJobSlipPdf(existingComplaint)}
+              onClick={handleDownloadJobSlip}
               className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer"
               title="Download Job Slip"
             >
@@ -1026,19 +1043,21 @@ export default function ComplaintFormPage() {
 
           <button
             type="button"
+            disabled={isSaving}
             onClick={() => handleSave('create_new')}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-gray-600 hover:bg-gray-700 text-white rounded-lg text-xs sm:text-sm font-semibold cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-gray-600 hover:bg-gray-700 text-white rounded-lg text-xs sm:text-sm font-semibold disabled:opacity-50 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
-            <span>Save and Add New</span>
+            <span>{isSaving ? 'Saving...' : 'Save and Add New'}</span>
           </button>
 
           <button
             type="submit"
-            className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-[#4d55f5] hover:bg-[#3d45e5] text-white rounded-lg text-xs sm:text-sm font-semibold cursor-pointer"
+            disabled={isSaving}
+            className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-[#4d55f5] hover:bg-[#3d45e5] text-white rounded-lg text-xs sm:text-sm font-semibold disabled:opacity-50 cursor-pointer"
           >
             <Save className="w-4 h-4" />
-            <span>Save</span>
+            <span>{isSaving ? 'Saving...' : 'Save'}</span>
           </button>
         </div>
       </form>
