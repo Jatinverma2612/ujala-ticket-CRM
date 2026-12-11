@@ -18,30 +18,80 @@ const INITIAL_STATUS_LOGS = [
     serialNumber: '250BF2154/339',
     ticketNumber: '261209/001/25431',
     status: 'OPEN',
-    changedBy: 'Admin',
+    changedBy: 'Priya Sharma',
     date: '2026-12-09T09:15:00Z',
     ipAddress: '127.0.0.1',
-    remarks: 'Complaint logged via Telecaller Fast-Entry.',
+    remarks: 'Complaint logged via Telecaller Fast-Entry and assigned to PARVEZ.',
   },
   {
     id: 'log-2',
     serialNumber: 'W102596738',
     ticketNumber: '261209/003/25430',
-    status: 'PENDING',
+    status: 'OPEN',
     changedBy: 'Priya Sharma',
-    date: '2026-12-09T08:40:00Z',
+    date: '2026-12-09T08:15:00Z',
     ipAddress: '127.0.0.1',
-    remarks: 'Awaiting Haryana station technician assignment.',
+    remarks: 'Complaint registered by telecaller.',
   },
   {
-    id: 'log-3',
+    id: 'log-2b',
+    serialNumber: 'W102596738',
+    ticketNumber: '261209/003/25430',
+    status: 'PENDING',
+    changedBy: 'Admin',
+    date: '2026-12-09T08:40:00Z',
+    ipAddress: '127.0.0.1',
+    remarks: 'Moved to Pending — awaiting Haryana station technician assignment.',
+  },
+  {
+    id: 'log-3a',
+    serialNumber: 'TP202600814',
+    ticketNumber: '261208/002/25429',
+    status: 'OPEN',
+    changedBy: 'Priya Sharma',
+    date: '2026-12-08T11:20:00Z',
+    ipAddress: '127.0.0.1',
+    remarks: 'Complaint registered for Toofan Plus 2.0 HP.',
+  },
+  {
+    id: 'log-3b',
+    serialNumber: 'TP202600814',
+    ticketNumber: '261208/002/25429',
+    status: 'IN_PROGRESS',
+    changedBy: 'Admin',
+    date: '2026-12-08T14:05:00Z',
+    ipAddress: '127.0.0.1',
+    remarks: 'Assigned to TOFIQ-JAIPUR; technician en route with spare impeller.',
+  },
+  {
+    id: 'log-4a',
+    serialNumber: 'W102596112',
+    ticketNumber: '261208/001/25427',
+    status: 'OPEN',
+    changedBy: 'Priya Sharma',
+    date: '2026-12-08T07:10:00Z',
+    ipAddress: '127.0.0.1',
+    remarks: 'Complaint registered by telecaller.',
+  },
+  {
+    id: 'log-4b',
+    serialNumber: 'W102596112',
+    ticketNumber: '261208/001/25427',
+    status: 'IN_PROGRESS',
+    changedBy: 'Ramesh Verma',
+    date: '2026-12-08T10:30:00Z',
+    ipAddress: '127.0.0.1',
+    remarks: 'Assigned to RAMESH for field inspection.',
+  },
+  {
+    id: 'log-4c',
     serialNumber: 'W102596112',
     ticketNumber: '261208/001/25427',
     status: 'CLOSED',
     changedBy: 'Admin',
     date: '2026-12-08T16:30:00Z',
     ipAddress: '127.0.0.1',
-    remarks: 'Seal and NRV replaced under warranty.',
+    remarks: 'Seal and NRV replaced under warranty; ticket closed.',
   },
 ];
 
@@ -326,6 +376,14 @@ export function CrmDataProvider({ children }) {
 
     if (updatedRecord) {
       upsertCustomerFromComplaint(updatedRecord);
+      const summaryParts = [];
+      if (updates.status) summaryParts.push(`Status: ${updates.status}`);
+      if (updates.assignedTechnician) {
+        summaryParts.push(`Technician: ${updates.assignedTechnician}`);
+      }
+      if (updates.solutions?.length) {
+        summaryParts.push(`Solution: ${updates.solutions.join(', ')}`);
+      }
       addStatusLog({
         serialNumber: updatedRecord.serialNumber,
         ticketNumber: updatedRecord.ticketNumber,
@@ -333,8 +391,8 @@ export function CrmDataProvider({ children }) {
         changedBy: actorName,
         remarks:
           updates.remarks ||
-          (updates.assignedTechnician
-            ? `Updated / Assigned to ${updates.assignedTechnician}`
+          (summaryParts.length > 0
+            ? summaryParts.join(' • ')
             : 'Complaint details updated.'),
       });
     }

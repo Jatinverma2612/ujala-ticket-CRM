@@ -12,6 +12,7 @@ import {
   Filter,
   Search,
   Download,
+  Eye,
   MoreHorizontal,
   Info,
   ArrowUpDown,
@@ -25,6 +26,7 @@ import TableExportButtons from '../../components/common/TableExportButtons';
 import { downloadJobSlipPdf } from '../../utils/jobSlipPdf';
 import ComplaintFilterPanel from './components/ComplaintFilterPanel';
 import AdditionalOptionsDrawer from './components/AdditionalOptionsDrawer';
+import ComplaintTimelineDrawer from './components/ComplaintTimelineDrawer';
 
 const DEFAULT_FILTERS = {
   itemName: '',
@@ -61,6 +63,7 @@ export default function AllComplaintsPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [sorting, setSorting] = useState([]);
   const [drawerComplaint, setDrawerComplaint] = useState(null);
+  const [timelineComplaint, setTimelineComplaint] = useState(null);
 
   const handleFilterChange = (field, value) => {
     setFilters((prev) => ({ ...prev, [field]: value }));
@@ -356,6 +359,21 @@ export default function AllComplaintsPage() {
         },
       },
       {
+        id: 'view',
+        header: 'View',
+        cell: (info) => (
+          <button
+            type="button"
+            onClick={() => setTimelineComplaint(info.row.original)}
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-purple-50 text-[#5b189b] hover:bg-[#5b189b] hover:text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+            title="View Complaint Timeline"
+          >
+            <Eye className="w-3.5 h-3.5" />
+            <span>View</span>
+          </button>
+        ),
+      },
+      {
         id: 'action',
         header: 'Action',
         cell: (info) => (
@@ -433,7 +451,7 @@ export default function AllComplaintsPage() {
             1) Search across <strong>Ticket No, Serial No, Address, Mobile, or Email</strong> in real time.
           </div>
           <div>
-            2) Click the green <strong>Opt</strong> icon for instant 1-click PDF Job Slip download, or <strong>Action (•••)</strong> to update status, technician &amp; charges.
+            2) Click the green <strong>Opt</strong> icon for instant PDF Job Slip download, <strong>View</strong> for full staff/admin status timeline, or <strong>Action (•••)</strong> to update status, technician &amp; charges.
           </div>
         </div>
       </div>
@@ -605,6 +623,11 @@ export default function AllComplaintsPage() {
       <AdditionalOptionsDrawer
         complaint={drawerComplaint}
         onClose={() => setDrawerComplaint(null)}
+      />
+
+      <ComplaintTimelineDrawer
+        complaint={timelineComplaint}
+        onClose={() => setTimelineComplaint(null)}
       />
     </div>
   );
