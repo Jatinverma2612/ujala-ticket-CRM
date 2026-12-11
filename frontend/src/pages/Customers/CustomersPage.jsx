@@ -79,7 +79,7 @@ export default function CustomersPage() {
         header: 'Sr.No',
         cell: (info) => (
           <span className="text-xs font-semibold text-gray-500">
-            {info.row.index + 1}
+            {info.table.getSortedRowModel().flatRows.indexOf(info.row) + 1}
           </span>
         ),
       },

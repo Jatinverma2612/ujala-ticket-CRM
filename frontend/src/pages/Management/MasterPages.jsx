@@ -22,14 +22,15 @@ export function ItemsMasterPage() {
   const { items, setItems } = useCrmData();
   const fields = useMemo(
     () => [
-      { name: 'name', label: 'Category', placeholder: 'e.g. 1.5 HP TOOFAN', required: true },
+      { name: 'name', label: 'Name', placeholder: 'e.g. 1.5 HP TOOFAN', required: true },
       { name: 'code', label: 'Code', placeholder: 'e.g. 24670', required: true },
+      { name: 'active', label: 'Status', type: 'status', defaultValue: true },
     ],
     []
   );
   const columns = useMemo(
     () => [
-      { accessorKey: 'name', header: 'Category', cell: (i) => <span className="font-semibold text-gray-900">{i.getValue()}</span> },
+      { accessorKey: 'name', header: 'Name', cell: (i) => <span className="font-semibold text-gray-900">{i.getValue()}</span> },
       { accessorKey: 'code', header: 'Code', cell: (i) => <span className="font-mono text-gray-600">{i.getValue()}</span> },
       { accessorKey: 'createdAt', header: 'Date', cell: (i) => <span className="text-gray-600 whitespace-nowrap">{formatMasterDate(i.getValue())}</span> },
     ],
@@ -45,7 +46,11 @@ export function ItemsMasterPage() {
       setRecords={setItems}
       fields={fields}
       extraColumns={columns}
-      showStatusColumn={false}
+      formMode="modal"
+      addButtonLabel="Add Category"
+      modalEntityLabel="Category"
+      showStatusColumn={true}
+      inlineStatusDropdown={true}
       allowToggleActive={false}
     />
   );
@@ -57,6 +62,7 @@ export function ReasonsMasterPage() {
     () => [
       { name: 'name', label: 'Reason', placeholder: 'e.g. PUMP SEIZE', required: true },
       { name: 'code', label: 'Code', placeholder: 'e.g. 24753', required: true },
+      { name: 'active', label: 'Status', type: 'status', defaultValue: true },
     ],
     []
   );
@@ -78,7 +84,11 @@ export function ReasonsMasterPage() {
       setRecords={setReasons}
       fields={fields}
       extraColumns={columns}
-      showStatusColumn={false}
+      formMode="modal"
+      addButtonLabel="Add Reason"
+      modalEntityLabel="Reason"
+      showStatusColumn={true}
+      inlineStatusDropdown={true}
       allowToggleActive={false}
     />
   );
@@ -90,6 +100,7 @@ export function SolutionsMasterPage() {
     () => [
       { name: 'name', label: 'Solution', placeholder: 'e.g. 16MM SEAL & NRV CHANGED', required: true },
       { name: 'code', label: 'Code', placeholder: 'e.g. 25045', required: true },
+      { name: 'active', label: 'Status', type: 'status', defaultValue: true },
     ],
     []
   );
@@ -112,7 +123,11 @@ export function SolutionsMasterPage() {
       setRecords={setSolutions}
       fields={fields}
       extraColumns={columns}
-      showStatusColumn={false}
+      formMode="modal"
+      addButtonLabel="Add Solution"
+      modalEntityLabel="Solution"
+      showStatusColumn={true}
+      inlineStatusDropdown={true}
       allowToggleActive={false}
     />
   );
@@ -124,6 +139,7 @@ export function TechniciansMasterPage() {
     () => [
       { name: 'name', label: 'Technician Name', placeholder: 'e.g. PARVEZ', required: true },
       { name: 'designation', label: 'Designation', placeholder: 'e.g. Field Technician', required: true },
+      { name: 'active', label: 'Status', type: 'status', defaultValue: true },
     ],
     []
   );
@@ -146,14 +162,18 @@ export function TechniciansMasterPage() {
       setRecords={setTechnicians}
       fields={fields}
       extraColumns={columns}
-      showStatusColumn={false}
+      formMode="modal"
+      addButtonLabel="Add Technician"
+      modalEntityLabel="Technician"
+      showStatusColumn={true}
+      inlineStatusDropdown={true}
       allowToggleActive={false}
       buildNewRecord={(form, existing) => ({
         ...form,
         id: `tech-${Date.now()}`,
         techCode: `TECH-${String(existing.length + 1).padStart(3, '0')}`,
         stationCode: '001',
-        active: true,
+        active: typeof form.active === 'boolean' ? form.active : true,
         createdAt: new Date().toISOString(),
       })}
     />
@@ -166,6 +186,7 @@ export function PurchasePlacesMasterPage() {
     () => [
       { name: 'name', label: 'Place Name', placeholder: 'e.g. Jaipur Appliance', required: true },
       { name: 'code', label: 'Code', placeholder: 'e.g. JPR_APL', required: true },
+      { name: 'active', label: 'Status', type: 'status', defaultValue: true },
     ],
     []
   );
@@ -187,7 +208,11 @@ export function PurchasePlacesMasterPage() {
       setRecords={setPurchasePlaces}
       fields={fields}
       extraColumns={columns}
-      showStatusColumn={false}
+      formMode="modal"
+      addButtonLabel="Add Purchase Place"
+      modalEntityLabel="Purchase Place"
+      showStatusColumn={true}
+      inlineStatusDropdown={true}
       allowToggleActive={false}
     />
   );
@@ -199,6 +224,7 @@ export function ServiceStationsMasterPage() {
     () => [
       { name: 'name', label: 'Service', placeholder: 'e.g. Master Mechanics', required: true },
       { name: 'code', label: 'Code', placeholder: 'e.g. MAS_MEC', required: true },
+      { name: 'active', label: 'Status', type: 'status', defaultValue: true },
     ],
     []
   );
@@ -220,7 +246,11 @@ export function ServiceStationsMasterPage() {
       setRecords={setServiceStations}
       fields={fields}
       extraColumns={columns}
-      showStatusColumn={false}
+      formMode="modal"
+      addButtonLabel="Add Service Station"
+      modalEntityLabel="Service Station"
+      showStatusColumn={true}
+      inlineStatusDropdown={true}
       allowToggleActive={false}
     />
   );

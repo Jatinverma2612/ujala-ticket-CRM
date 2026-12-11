@@ -14,6 +14,7 @@ import {
   RotateCcw,
   ArrowUpDown,
   Power,
+  X,
 } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 import { useAuth } from '../../../context/AuthContext';
@@ -39,6 +40,10 @@ export default function MasterCrudPage({
   buildNewRecord,
   showStatusColumn = true,
   allowToggleActive = true,
+  inlineStatusDropdown = false,
+  formMode = 'inline',
+  addButtonLabel = 'Add New',
+  modalEntityLabel = title,
 }) {
   const { hasPermission } = useAuth();
   const { dataLoading, dataError, retryLoad } = useCrmData();
@@ -46,12 +51,17 @@ export default function MasterCrudPage({
 
   const getInitialForm = () =>
     fields.reduce((acc, f) => {
-      acc[f.name] = f.defaultValue ?? (f.type === 'multiselect' ? [] : '');
+      if (f.type === 'status') {
+        acc[f.name] = f.defaultValue ?? true;
+      } else {
+        acc[f.name] = f.defaultValue ?? (f.type === 'multiselect' ? [] : '');
+      }
       return acc;
     }, {});
 
   const [form, setForm] = useState(getInitialForm);
   const [editingId, setEditingId] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [sorting, setSorting] = useState([]);
@@ -60,6 +70,7 @@ export default function MasterCrudPage({
   const resetForm = () => {
     setForm(getInitialForm());
     setEditingId(null);
+    setIsModalOpen(false);
   };
 
   const handleSubmit = (e) => {
@@ -67,7 +78,11 @@ export default function MasterCrudPage({
     if (isSaving) return;
 
     for (const f of fields) {
-      if (f.required && !String(form[f.name] ?? '').trim()) {
+      if (
+        f.required &&
+        f.type !== 'status' &&
+        !String(form[f.name] ?? '').trim()
+      ) {
         toast.error(`${f.label} is required.`);
         return;
       }
@@ -89,7 +104,7 @@ export default function MasterCrudPage({
           : {
               ...form,
               id: `rec-${Date.now()}`,
-              active: true,
+              active: typeof form.active === 'boolean' ? form.active : true,
               createdAt: new Date().toISOString(),
             };
         setRecords((prev) => [created, ...prev]);
@@ -106,10 +121,17 @@ export default function MasterCrudPage({
   const handleEditClick = (row) => {
     const next = getInitialForm();
     fields.forEach((f) => {
-      next[f.name] = row[f.name] ?? next[f.name];
+      if (f.type === 'status') {
+        next[f.name] = row[f.name] ?? true;
+      } else {
+        next[f.name] = row[f.name] ?? next[f.name];
+      }
     });
     setForm(next);
     setEditingId(row.id);
+    if (formMode === 'modal') {
+      setIsModalOpen(true);
+    }
   };
 
   const toggleActive = (row) => {
@@ -156,6 +178,7 @@ export default function MasterCrudPage({
       filteredData.map((r, idx) => {
         const out = { 'Sr.No': idx + 1 };
         fields.forEach((f) => {
+          if (f.name === 'active') return;
           const val = r[f.name];
           out[f.label] = Array.isArray(val) ? val.join(', ') : val ?? '';
         });
@@ -172,7 +195,7 @@ export default function MasterCrudPage({
         header: 'Sr.No',
         cell: (info) => (
           <span className="text-xs font-semibold text-gray-500">
-            {info.row.index + 1}
+            {info.table.getSortedRowModel().flatRows.indexOf(info.row) + 1}
           </span>
         ),
       },
@@ -182,17 +205,47 @@ export default function MasterCrudPage({
             {
               accessorKey: 'active',
               header: 'Status',
-              cell: (info) => (
-                <span
-                  className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${
-                    info.getValue()
-                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                      : 'bg-gray-100 text-gray-500 border-gray-200'
-                  }`}
-                >
-                  {info.getValue() ? 'Active' : 'Inactive'}
-                </span>
-              ),
+              cell: (info) => {
+                const row = info.row.original;
+                const isActive = Boolean(info.getValue());
+                if (inlineStatusDropdown && canEdit) {
+                  return (
+                    <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-white border border-gray-200 rounded-lg">
+                      <span
+                        className={`w-2 h-2 rounded-full shrink-0 ${
+                          isActive ? 'bg-emerald-500' : 'bg-gray-400'
+                        }`}
+                      />
+                      <select
+                        value={isActive ? 'active' : 'inactive'}
+                        onChange={(e) => {
+                          const nextActive = e.target.value === 'active';
+                          if (nextActive !== isActive) {
+                            toggleActive(row);
+                          }
+                        }}
+                        className="text-xs font-medium text-gray-700 bg-transparent focus:outline-none cursor-pointer"
+                        aria-label={`Status for ${row.name}`}
+                      >
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                      </select>
+                    </div>
+                  );
+                }
+
+                return (
+                  <span
+                    className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${
+                      isActive
+                        ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                        : 'bg-gray-100 text-gray-500 border-gray-200'
+                    }`}
+                  >
+                    {isActive ? 'Active' : 'Inactive'}
+                  </span>
+                );
+              },
             },
           ]
         : []),
@@ -243,7 +296,67 @@ export default function MasterCrudPage({
         : []),
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [canEdit, extraColumns]
+    [canEdit, extraColumns, inlineStatusDropdown]
+  );
+
+  const renderFieldControl = (f) => (
+    <div key={f.name} className={f.colSpan === 2 ? 'sm:col-span-2' : ''}>
+      <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+        {f.label} {f.required && <span className="text-rose-500">*</span>}
+      </label>
+
+      {f.type === 'status' ? (
+        <select
+          value={form[f.name] ? 'active' : 'inactive'}
+          onChange={(e) =>
+            setForm((prev) => ({
+              ...prev,
+              [f.name]: e.target.value === 'active',
+            }))
+          }
+          className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#4d55f5] focus:bg-white"
+        >
+          <option value="active">Active</option>
+          <option value="inactive">Inactive</option>
+        </select>
+      ) : f.type === 'select' ? (
+        <select
+          value={form[f.name]}
+          onChange={(e) =>
+            setForm((prev) => ({ ...prev, [f.name]: e.target.value }))
+          }
+          className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#4d55f5]"
+        >
+          {(f.options || []).map((opt) => (
+            <option key={opt.value} value={opt.value}>
+              {opt.label}
+            </option>
+          ))}
+        </select>
+      ) : f.type === 'multiselect' ? (
+        <MultiSelectDropdown
+          options={f.options || []}
+          values={form[f.name] || []}
+          onChange={(vals) => setForm((prev) => ({ ...prev, [f.name]: vals }))}
+          placeholder={f.placeholder || 'Select...'}
+        />
+      ) : (
+        <input
+          type={f.type || 'text'}
+          value={form[f.name]}
+          onChange={(e) =>
+            setForm((prev) => ({
+              ...prev,
+              [f.name]:
+                f.type === 'number' ? Number(e.target.value) : e.target.value,
+            }))
+          }
+          placeholder={f.placeholder || ''}
+          className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#4d55f5] focus:bg-white"
+          required={f.required}
+        />
+      )}
+    </div>
   );
 
   const table = useReactTable({
@@ -259,73 +372,36 @@ export default function MasterCrudPage({
 
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="text-2xl font-bold text-gray-900 tracking-tight">
-          {title}
-        </h1>
-        <p className="text-sm text-gray-500 mt-0.5">{subtitle}</p>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900 tracking-tight">
+            {title}
+          </h1>
+          <p className="text-sm text-gray-500 mt-0.5">{subtitle}</p>
+        </div>
+
+        {canEdit && formMode === 'modal' && (
+          <button
+            type="button"
+            onClick={() => {
+              resetForm();
+              setIsModalOpen(true);
+            }}
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#4d55f5] hover:bg-[#3d45e5] text-white rounded-lg text-sm font-semibold cursor-pointer shadow-xs self-start sm:self-auto"
+          >
+            <Plus className="w-4 h-4" />
+            <span>{addButtonLabel}</span>
+          </button>
+        )}
       </div>
 
-      {/* Inline Quick-Add / Edit Form */}
-      {canEdit && (
+      {canEdit && formMode === 'inline' && (
         <form
           onSubmit={handleSubmit}
           className="bg-white rounded-2xl p-5 border border-gray-100 shadow-xs space-y-4"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
-            {fields.map((f) => (
-              <div
-                key={f.name}
-                className={f.colSpan === 2 ? 'sm:col-span-2' : ''}
-              >
-                <label className="block text-xs font-semibold text-gray-700 mb-1.5">
-                  {f.label}{' '}
-                  {f.required && <span className="text-rose-500">*</span>}
-                </label>
-
-                {f.type === 'select' ? (
-                  <select
-                    value={form[f.name]}
-                    onChange={(e) =>
-                      setForm((prev) => ({ ...prev, [f.name]: e.target.value }))
-                    }
-                    className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#4d55f5]"
-                  >
-                    {(f.options || []).map((opt) => (
-                      <option key={opt.value} value={opt.value}>
-                        {opt.label}
-                      </option>
-                    ))}
-                  </select>
-                ) : f.type === 'multiselect' ? (
-                  <MultiSelectDropdown
-                    options={f.options || []}
-                    values={form[f.name] || []}
-                    onChange={(vals) =>
-                      setForm((prev) => ({ ...prev, [f.name]: vals }))
-                    }
-                    placeholder={f.placeholder || 'Select...'}
-                  />
-                ) : (
-                  <input
-                    type={f.type || 'text'}
-                    value={form[f.name]}
-                    onChange={(e) =>
-                      setForm((prev) => ({
-                        ...prev,
-                        [f.name]:
-                          f.type === 'number'
-                            ? Number(e.target.value)
-                            : e.target.value,
-                      }))
-                    }
-                    placeholder={f.placeholder || ''}
-                    className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#4d55f5] focus:bg-white"
-                    required={f.required}
-                  />
-                )}
-              </div>
-            ))}
+            {fields.map(renderFieldControl)}
 
             <div className="flex items-center gap-2">
               <button
@@ -334,7 +410,9 @@ export default function MasterCrudPage({
                 className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#4d55f5] hover:bg-[#3d45e5] disabled:opacity-60 disabled:cursor-not-allowed text-white rounded-lg text-sm font-semibold cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
-                <span>{isSaving ? 'Saving...' : editingId ? 'Update' : 'Save'}</span>
+                <span>
+                  {isSaving ? 'Saving...' : editingId ? 'Update' : 'Save'}
+                </span>
               </button>
               <button
                 type="button"
@@ -457,6 +535,53 @@ export default function MasterCrudPage({
         </div>
       </div>
       </AsyncStateWrapper>
+
+      {canEdit && formMode === 'modal' && isModalOpen && (
+        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-2xl w-full max-w-md shadow-xl border border-gray-100 overflow-hidden">
+            <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
+              <h3 className="text-lg font-bold text-gray-900">
+                {editingId
+                  ? `Edit ${modalEntityLabel}`
+                  : `Add ${modalEntityLabel}`}
+              </h3>
+              <button
+                type="button"
+                onClick={resetForm}
+                className="text-gray-400 hover:text-gray-600 cursor-pointer"
+                aria-label="Close modal"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <form onSubmit={handleSubmit} className="p-6 space-y-4">
+              {fields.map(renderFieldControl)}
+
+              <div className="pt-2 flex items-center justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={resetForm}
+                  className="px-4 py-2.5 border border-gray-200 text-gray-700 hover:bg-gray-50 rounded-lg text-sm font-medium cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={isSaving}
+                  className="px-5 py-2.5 bg-[#4d55f5] hover:bg-[#3d45e5] disabled:opacity-60 disabled:cursor-not-allowed text-white rounded-lg text-sm font-semibold cursor-pointer"
+                >
+                  {isSaving
+                    ? 'Saving...'
+                    : editingId
+                      ? 'Update'
+                      : 'Create'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
 
       <ConfirmationModal
         isOpen={Boolean(deleteTarget)}

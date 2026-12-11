@@ -152,10 +152,15 @@ export default function AdditionalOptionsDrawer({
               Service Station
             </label>
             <SearchableSelect
-              options={serviceStations.map((s) => ({
-                value: s.code,
-                label: `${s.name} [${s.code}]`,
-              }))}
+              options={serviceStations
+                .filter(
+                  (s) =>
+                    s.active !== false || s.code === form.serviceStationCode
+                )
+                .map((s) => ({
+                  value: s.code,
+                  label: `${s.name} [${s.code}]`,
+                }))}
               value={form.serviceStationCode}
               onChange={(val) =>
                 setForm((prev) => ({ ...prev, serviceStationCode: val }))
@@ -169,11 +174,15 @@ export default function AdditionalOptionsDrawer({
               Reason (Multi-Select)
             </label>
             <MultiSelectDropdown
-              options={reasons.map((r) => ({
-                value: r.name,
-                label: r.name,
-                sublabel: r.code,
-              }))}
+              options={reasons
+                .filter(
+                  (r) => r.active !== false || form.reasons.includes(r.name)
+                )
+                .map((r) => ({
+                  value: r.name,
+                  label: r.name,
+                  sublabel: r.code,
+                }))}
               values={form.reasons}
               onChange={(vals) => setForm((prev) => ({ ...prev, reasons: vals }))}
               placeholder="Select Multiple"
@@ -186,7 +195,10 @@ export default function AdditionalOptionsDrawer({
             </label>
             <SearchableSelect
               options={technicians
-                .filter((t) => t.active)
+                .filter(
+                  (t) =>
+                    t.active !== false || t.name === form.assignedTechnician
+                )
                 .map((t) => ({
                   value: t.name,
                   label: t.name,
@@ -205,11 +217,15 @@ export default function AdditionalOptionsDrawer({
               Purchase From
             </label>
             <SearchableSelect
-              options={purchasePlaces.map((p) => ({
-                value: p.name,
-                label: p.name,
-                sublabel: p.code,
-              }))}
+              options={purchasePlaces
+                .filter(
+                  (p) => p.active !== false || p.name === form.purchaseFrom
+                )
+                .map((p) => ({
+                  value: p.name,
+                  label: p.name,
+                  sublabel: p.code,
+                }))}
               value={form.purchaseFrom}
               onChange={(val) =>
                 setForm((prev) => ({ ...prev, purchaseFrom: val }))
@@ -223,11 +239,15 @@ export default function AdditionalOptionsDrawer({
               Solution (Multi-Select)
             </label>
             <MultiSelectDropdown
-              options={solutions.map((s) => ({
-                value: s.name,
-                label: s.name,
-                sublabel: s.code,
-              }))}
+              options={solutions
+                .filter(
+                  (s) => s.active !== false || form.solutions.includes(s.name)
+                )
+                .map((s) => ({
+                  value: s.name,
+                  label: s.name,
+                  sublabel: s.code,
+                }))}
               values={form.solutions}
               onChange={(vals) =>
                 setForm((prev) => ({ ...prev, solutions: vals }))

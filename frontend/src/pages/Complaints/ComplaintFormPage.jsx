@@ -73,12 +73,11 @@ function getEmptyForm() {
   };
 }
 
-function buildFullAddress({ flatNo, galiNo, place, area, landmark, pincode }) {
-  const parts = [flatNo, galiNo, place, area, landmark ? `Near ${landmark}` : '']
+function buildStreetAddress({ flatNo, galiNo, place }) {
+  return [flatNo, galiNo, place]
     .map((p) => (p || '').trim())
-    .filter(Boolean);
-  const base = parts.join(', ');
-  return pincode ? (base ? `${base} - ${pincode}` : pincode) : base;
+    .filter(Boolean)
+    .join(', ');
 }
 
 function computeWarrantyInfo(purchaseDateStr, warrantyMonths = 12) {
@@ -288,8 +287,9 @@ export default function ComplaintFormPage() {
       return null;
     }
 
-    const combinedAddress = buildFullAddress(form);
-    if (!combinedAddress) {
+    const streetAddress = buildStreetAddress(form);
+    const trimmedArea = (form.area || '').trim();
+    if (!streetAddress && !trimmedArea) {
       toast.error('Please enter Address details (Flat/House No, Place, or Area).');
       return null;
     }
@@ -319,7 +319,7 @@ export default function ComplaintFormPage() {
     return {
       ...form,
       ticketNumber: form.ticketNumber.trim(),
-      address: combinedAddress,
+      address: streetAddress || trimmedArea,
       itemCode: selectedItem?.code || form.itemCode || '',
       warrantyStatus: resolvedWarrantyStatus,
       warrantyExpiryDate: effectiveWarrantyExpiry,
@@ -385,7 +385,7 @@ export default function ComplaintFormPage() {
   }
 
   const itemOptions = items
-    .filter((i) => i.active)
+    .filter((i) => i.active !== false || i.name === form.itemName)
     .map((i) => ({
       value: i.name,
       label: i.name,
@@ -393,24 +393,28 @@ export default function ComplaintFormPage() {
       warrantyMonths: i.warrantyMonths || 12,
     }));
   const purchasePlaceOptions = purchasePlaces
-    .filter((p) => p.active)
+    .filter((p) => p.active !== false || p.name === form.purchaseFrom)
     .map((p) => ({ value: p.name, label: p.name, sublabel: p.code }));
   const stationOptions = serviceStations
-    .filter((s) => s.active)
+    .filter((s) => s.active !== false || s.code === form.serviceStationCode)
     .map((s) => ({
       value: s.code,
       label: `${s.name} [${s.code}]`,
       sublabel: s.code,
     }));
   const reasonOptions = reasons
-    .filter((r) => r.active)
+    .filter(
+      (r) => r.active !== false || (form.reasons || []).includes(r.name)
+    )
     .map((r) => ({ value: r.name, label: r.name, sublabel: r.code }));
   const solutionOptions = solutions
-    .filter((s) => s.active)
+    .filter(
+      (s) => s.active !== false || (form.solutions || []).includes(s.name)
+    )
     .map((s) => ({ value: s.name, label: s.name, sublabel: s.code }));
   const stateOptions = INDIAN_STATES.map((s) => ({ value: s, label: s }));
   const techOptions = technicians
-    .filter((t) => t.active)
+    .filter((t) => t.active !== false || t.name === form.assignedTechnician)
     .map((t) => ({
       value: t.name,
       label: t.name,

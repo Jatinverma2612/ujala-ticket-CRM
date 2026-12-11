@@ -38,14 +38,15 @@ function formatChargeType(complaint) {
 }
 
 function formatAddress(complaint) {
-  const baseStreet =
+  const baseStreet = (
     complaint.address ||
     [complaint.flatNo, complaint.galiNo, complaint.place]
       .filter(Boolean)
-      .join(', ');
+      .join(', ')
+  ).trim();
+  const baseLower = baseStreet.toLowerCase();
 
-  const parts = [
-    baseStreet,
+  const extraParts = [
     complaint.area,
     complaint.landmark,
     complaint.district,
@@ -54,9 +55,9 @@ function formatAddress(complaint) {
     complaint.country || 'India',
   ]
     .map((p) => (p ? String(p).trim() : ''))
-    .filter(Boolean);
+    .filter((p) => p && !baseLower.includes(p.toLowerCase()));
 
-  return parts.join(', ');
+  return [baseStreet, ...extraParts].filter(Boolean).join(', ');
 }
 
 function loadLogoImage() {

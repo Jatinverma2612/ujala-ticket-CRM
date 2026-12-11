@@ -50,12 +50,14 @@ const INITIAL_USERS = [
     id: 'usr-1',
     name: 'Priya Sharma',
     username: 'priya_telecaller',
+    active: true,
     createdAt: '2026-11-12',
   },
   {
     id: 'usr-2',
     name: 'Ramesh Verma',
     username: 'ramesh_support',
+    active: true,
     createdAt: '2026-11-18',
   },
 ];

@@ -13,12 +13,12 @@ import {
   ReasonsMasterPage,
   SolutionsMasterPage,
   TechniciansMasterPage,
-  // PurchasePlacesMasterPage,
-  // ServiceStationsMasterPage,
+  PurchasePlacesMasterPage,
+  ServiceStationsMasterPage,
 } from './pages/Management/MasterPages';
 import UsersPage from './pages/Management/UsersPage';
 import StatusLogsPage from './pages/Management/StatusLogsPage';
-import { ModuleStub, UnauthorizedView } from './components/common/ModuleStub';
+import { UnauthorizedView } from './components/common/ModuleStub';
 
 function ProtectedRoute({ children }) {
   const { isAuthenticated, loading } = useAuth();
@@ -170,8 +170,7 @@ export default function App() {
             path="purchase-places"
             element={
               <PermissionRoute permission="management:view">
-                {/* <PurchasePlacesMasterPage /> */}
-                <ModuleStub title="Purchase Places" />
+                <PurchasePlacesMasterPage />
               </PermissionRoute>
             }
           />
@@ -179,8 +178,7 @@ export default function App() {
             path="service-stations"
             element={
               <PermissionRoute permission="management:view">
-                {/* <ServiceStationsMasterPage /> */}
-                <ModuleStub title="Service Station" />
+                <ServiceStationsMasterPage />
               </PermissionRoute>
             }
           />
