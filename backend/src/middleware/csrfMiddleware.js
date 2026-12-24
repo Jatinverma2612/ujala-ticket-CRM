@@ -4,13 +4,14 @@ import { env } from '../config/env.js';
 export const CSRF_COOKIE_NAME =
   env.nodeEnv === 'production' ? '__Host-ujala_csrf' : 'ujala_csrf';
 
+const COOKIE_SAME_SITE = env.nodeEnv === 'production' ? 'none' : 'lax';
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 
 export function issueCsrfToken(res) {
   const token = crypto.randomBytes(32).toString('hex');
   res.cookie(CSRF_COOKIE_NAME, token, {
     httpOnly: false,
-    sameSite: 'lax',
+    sameSite: COOKIE_SAME_SITE,
     secure: env.nodeEnv === 'production',
     path: '/',
     maxAge: 8 * 60 * 60 * 1000,
@@ -21,7 +22,7 @@ export function issueCsrfToken(res) {
 export function clearCsrfCookie(res) {
   res.clearCookie(CSRF_COOKIE_NAME, {
     httpOnly: false,
-    sameSite: 'lax',
+    sameSite: COOKIE_SAME_SITE,
     secure: env.nodeEnv === 'production',
     path: '/',
   });

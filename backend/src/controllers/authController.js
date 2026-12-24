@@ -82,11 +82,12 @@ export async function login(req, res, next) {
     // TODO(security): Add optional OAuth2/OIDC and MFA challenge support for admin logins.
     const token = signAuthToken(user);
     setAuthCookie(res, token);
-    issueCsrfToken(res);
+    const csrfToken = issueCsrfToken(res);
 
     return res.json({
       success: true,
       user: user.toJSON(),
+      csrfToken,
     });
   } catch (error) {
     return next(error);
@@ -159,11 +160,12 @@ export async function changePassword(req, res, next) {
 
     const freshToken = signAuthToken(user);
     setAuthCookie(res, freshToken);
-    issueCsrfToken(res);
+    const csrfToken = issueCsrfToken(res);
 
     return res.json({
       success: true,
       message: 'Password updated successfully.',
+      csrfToken,
     });
   } catch (error) {
     return next(error);

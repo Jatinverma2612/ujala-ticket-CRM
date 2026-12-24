@@ -15,6 +15,7 @@ export function createApp() {
   app.use(
     helmet({
       frameguard: { action: 'deny' },
+      crossOriginResourcePolicy: { policy: 'cross-origin' },
       contentSecurityPolicy: {
         directives: {
           defaultSrc: ["'self'"],
@@ -24,9 +25,14 @@ export function createApp() {
     })
   );
 
+  const allowedOrigins = env.clientOrigin
+    .split(',')
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
+
   app.use(
     cors({
-      origin: env.clientOrigin.split(',').map((origin) => origin.trim()),
+      origin: allowedOrigins,
       credentials: true,
       methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
       allowedHeaders: ['Content-Type', 'X-CSRF-Token'],

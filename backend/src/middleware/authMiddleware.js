@@ -5,6 +5,8 @@ import { User } from '../models/index.js';
 export const AUTH_COOKIE_NAME =
   env.nodeEnv === 'production' ? '__Host-ujala_token' : 'ujala_token';
 
+const COOKIE_SAME_SITE = env.nodeEnv === 'production' ? 'none' : 'lax';
+
 const JWT_ALGORITHM = 'HS256';
 const SESSION_MAX_AGE_MS = 8 * 60 * 60 * 1000;
 
@@ -63,7 +65,7 @@ export function signAuthToken(user) {
 export function setAuthCookie(res, token) {
   res.cookie(AUTH_COOKIE_NAME, token, {
     httpOnly: true,
-    sameSite: 'lax',
+    sameSite: COOKIE_SAME_SITE,
     secure: env.nodeEnv === 'production',
     path: '/',
     maxAge: SESSION_MAX_AGE_MS,
@@ -73,7 +75,7 @@ export function setAuthCookie(res, token) {
 export function clearAuthCookie(res) {
   res.clearCookie(AUTH_COOKIE_NAME, {
     httpOnly: true,
-    sameSite: 'lax',
+    sameSite: COOKIE_SAME_SITE,
     secure: env.nodeEnv === 'production',
     path: '/',
   });

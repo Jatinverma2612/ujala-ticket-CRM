@@ -1,6 +1,12 @@
 import axios from 'axios';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || '';
+const API_BASE_URL = (import.meta.env.VITE_API_URL || '')
+  .trim()
+  .replace(/\/+$/, '');
+
+// Stored in memory because cross-origin production deployments (Vercel + Render)
+// cannot read the backend's CSRF cookie via document.cookie.
+let memoryCsrfToken = '';
 
 /**
  * Shared Axios instance configured for cookie-based HttpOnly authentication
@@ -28,7 +34,9 @@ axiosClient.interceptors.request.use((config) => {
   const method = (config.method || 'get').toUpperCase();
   if (!['GET', 'HEAD', 'OPTIONS'].includes(method)) {
     const csrfToken =
-      readCookie('__Host-ujala_csrf') || readCookie('ujala_csrf');
+      memoryCsrfToken ||
+      readCookie('__Host-ujala_csrf') ||
+      readCookie('ujala_csrf');
     if (csrfToken) {
       config.headers['X-CSRF-Token'] = csrfToken;
     }
@@ -37,7 +45,15 @@ axiosClient.interceptors.request.use((config) => {
 });
 
 axiosClient.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    if (response.data?.csrfToken) {
+      memoryCsrfToken = response.data.csrfToken;
+    }
+    if ((response.config?.url || '').includes('/auth/logout')) {
+      memoryCsrfToken = '';
+    }
+    return response;
+  },
   async (error) => {
     const config = error.config;
     const method = (config?.method || 'get').toUpperCase();
