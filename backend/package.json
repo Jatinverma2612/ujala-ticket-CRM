@@ -5,7 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "node --watch src/server.js",
-    "start": "node src/server.js"
+    "start": "node src/server.js",
+    "seed:admin": "node src/scripts/seedAdmin.js",
+    "seed:masters": "node src/scripts/seedMasters.js",
+    "migrate:masters": "node src/scripts/importSaniiroMasters.js",
+    "migrate:customers-logs": "node src/scripts/importSaniiroCustomersAndLogs.js",
+    "migrate:complaints": "node src/scripts/migrateComplaintsCsv.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

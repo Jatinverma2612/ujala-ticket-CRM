@@ -30,14 +30,13 @@ import MultiSelectDropdown from '../../../components/common/MultiSelectDropdown'
  * quick-add form + ujala-management-system's Tailwind table design.
  */
 export default function MasterCrudPage({
+  resource,
   title,
   subtitle,
   exportName,
   records,
-  setRecords,
   fields,
   extraColumns = [],
-  buildNewRecord,
   showStatusColumn = true,
   allowToggleActive = true,
   inlineStatusDropdown = false,
@@ -46,7 +45,14 @@ export default function MasterCrudPage({
   modalEntityLabel = title,
 }) {
   const { hasPermission } = useAuth();
-  const { dataLoading, dataError, retryLoad } = useCrmData();
+  const {
+    dataLoading,
+    dataError,
+    retryLoad,
+    createMasterRecord,
+    updateMasterRecord,
+    deleteMasterRecord,
+  } = useCrmData();
   const canEdit = hasPermission('management:edit');
 
   const getInitialForm = () =>
@@ -73,7 +79,7 @@ export default function MasterCrudPage({
     setIsModalOpen(false);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (isSaving) return;
 
@@ -91,23 +97,11 @@ export default function MasterCrudPage({
     setIsSaving(true);
     try {
       if (editingId) {
-        setRecords((prev) =>
-          prev.map((item) =>
-            item.id === editingId ? { ...item, ...form } : item
-          )
-        );
+        await updateMasterRecord(resource, editingId, form);
         toast.success(`${title} record updated`);
         resetForm();
       } else {
-        const created = buildNewRecord
-          ? buildNewRecord(form, records)
-          : {
-              ...form,
-              id: `rec-${Date.now()}`,
-              active: typeof form.active === 'boolean' ? form.active : true,
-              createdAt: new Date().toISOString(),
-            };
-        setRecords((prev) => [created, ...prev]);
+        await createMasterRecord(resource, form);
         toast.success(`Added to ${title}`);
         resetForm();
       }
@@ -134,27 +128,25 @@ export default function MasterCrudPage({
     }
   };
 
-  const toggleActive = (row) => {
+  const toggleActive = async (row) => {
+    const nextActive = !row.active;
     try {
-      setRecords((prev) =>
-        prev.map((item) =>
-          item.id === row.id ? { ...item, active: !item.active } : item
-        )
-      );
+      await updateMasterRecord(resource, row.id, { active: nextActive });
       toast.success(
-        `${row.name} marked ${row.active ? 'Inactive' : 'Active'}`
+        `${row.name} marked ${nextActive ? 'Active' : 'Inactive'}`
       );
     } catch (err) {
       toast.error(err?.message || 'Failed to update status');
     }
   };
 
-  const confirmDelete = () => {
-    if (!deleteTarget) return;
+  const confirmDelete = async () => {
+    const target = deleteTarget;
+    if (!target) return;
     try {
-      setRecords((prev) => prev.filter((item) => item.id !== deleteTarget.id));
-      if (editingId === deleteTarget.id) resetForm();
-      toast.success(`${deleteTarget.name} removed`);
+      await deleteMasterRecord(resource, target.id);
+      if (editingId === target.id) resetForm();
+      toast.success(`${target.name} removed`);
     } catch (err) {
       toast.error(err?.message || 'Failed to delete record');
     }

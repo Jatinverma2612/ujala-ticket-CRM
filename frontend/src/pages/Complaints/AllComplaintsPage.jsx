@@ -1,10 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   useReactTable,
   getCoreRowModel,
-  getSortedRowModel,
-  getPaginationRowModel,
   flexRender,
 } from '@tanstack/react-table';
 import {
@@ -18,8 +16,8 @@ import {
   ArrowUpDown,
 } from 'lucide-react';
 import { toast } from 'react-hot-toast';
+import axiosClient from '../../api/axiosClient';
 import { useAuth } from '../../context/AuthContext';
-import { useCrmData } from '../../context/CrmDataContext';
 import AsyncStateWrapper from '../../components/common/AsyncStateWrapper';
 import { PriorityBadge, StatusBadge } from '../../components/common/StatusBadge';
 import TableExportButtons from '../../components/common/TableExportButtons';
@@ -44,16 +42,7 @@ export default function AllComplaintsPage() {
   const [searchParams] = useSearchParams();
   const initialStatus = searchParams.get('status') || '';
 
-  const { user, hasPermission } = useAuth();
-  const { complaints, dataLoading, dataError, retryLoad } = useCrmData();
-
-  const handleDownloadJobSlip = async (row) => {
-    try {
-      await downloadJobSlipPdf(row);
-    } catch (error) {
-      toast.error(error?.message || 'Failed to generate Job Slip PDF.');
-    }
-  };
+  const { hasPermission } = useAuth();
 
   const [showFilters, setShowFilters] = useState(Boolean(initialStatus));
   const [filters, setFilters] = useState({
@@ -61,93 +50,130 @@ export default function AllComplaintsPage() {
     status: initialStatus,
   });
   const [searchQuery, setSearchQuery] = useState('');
-  const [sorting, setSorting] = useState([]);
+  const [debouncedSearch, setDebouncedSearch] = useState('');
+  const [sorting, setSorting] = useState([{ id: 'complaintDate', desc: true }]);
+  const [pagination, setPagination] = useState({ pageIndex: 0, pageSize: 10 });
+  const [rows, setRows] = useState([]);
+  const [totalCount, setTotalCount] = useState(0);
+  const [totalPages, setTotalPages] = useState(1);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
   const [drawerComplaint, setDrawerComplaint] = useState(null);
   const [timelineComplaint, setTimelineComplaint] = useState(null);
 
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(searchQuery.trim());
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [searchQuery]);
+
+  const buildQueryParams = useCallback(() => {
+    const params = {
+      page: pagination.pageIndex + 1,
+      limit: pagination.pageSize,
+    };
+    if (filters.itemName) params.itemName = filters.itemName;
+    if (filters.stationCode) params.stationCode = filters.stationCode;
+    if (filters.status) params.status = filters.status;
+    if (filters.technician) params.technician = filters.technician;
+    if (filters.purchaseFrom) params.purchaseFrom = filters.purchaseFrom;
+    if (filters.fromDate) params.fromDate = filters.fromDate;
+    if (filters.toDate) params.toDate = filters.toDate;
+    if (filters.reasons.length > 0) params.reasons = filters.reasons.join(',');
+    if (filters.solutions.length > 0) {
+      params.solutions = filters.solutions.join(',');
+    }
+    if (debouncedSearch) params.search = debouncedSearch;
+
+    if (sorting.length > 0) {
+      params.sortBy = sorting[0].id;
+      params.sortDir = sorting[0].desc ? 'desc' : 'asc';
+    }
+    return params;
+  }, [filters, debouncedSearch, sorting, pagination]);
+
+  const fetchComplaints = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await axiosClient.get('/complaints', {
+        params: buildQueryParams(),
+      });
+      setRows(res.data?.data || []);
+      setTotalCount(res.data?.pagination?.total || 0);
+      setTotalPages(res.data?.pagination?.totalPages || 1);
+    } catch (err) {
+      setError(err?.message || 'Failed to load complaints.');
+    } finally {
+      setLoading(false);
+    }
+  }, [buildQueryParams]);
+
+  useEffect(() => {
+    fetchComplaints();
+  }, [fetchComplaints]);
+
+  const handleDownloadJobSlip = async (row) => {
+    try {
+      await downloadJobSlipPdf(row);
+    } catch (err) {
+      toast.error(err?.message || 'Failed to generate Job Slip PDF.');
+    }
+  };
+
+  const handleServerExcelExport = async () => {
+    if (totalCount === 0) {
+      toast.error('No records available to export.');
+      return;
+    }
+    try {
+      const params = buildQueryParams();
+      delete params.page;
+      delete params.limit;
+
+      const res = await axiosClient.get('/complaints/export.xlsx', {
+        params,
+        responseType: 'blob',
+      });
+      const blob = new Blob([res.data], {
+        type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      });
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'Ujala_Complaints_Export.xlsx';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.URL.revokeObjectURL(url);
+      toast.success('Exported to Excel');
+    } catch (err) {
+      toast.error(err?.message || 'Failed to export Excel file.');
+    }
+  };
+
   const handleFilterChange = (field, value) => {
+    setPagination((prev) => ({ ...prev, pageIndex: 0 }));
     setFilters((prev) => ({ ...prev, [field]: value }));
   };
 
+  const handleSearchChange = (value) => {
+    setPagination((prev) => ({ ...prev, pageIndex: 0 }));
+    setSearchQuery(value);
+  };
+
   const handleClearFilters = () => {
+    setPagination((prev) => ({ ...prev, pageIndex: 0 }));
     setFilters(DEFAULT_FILTERS);
     setSearchQuery('');
   };
 
-  const filteredData = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-
-    return complaints.filter((c) => {
-      // Role scoping: Technicians see their station/assigned tickets
-      if (
-        user?.role === 'technician' &&
-        c.assignedTechnician &&
-        c.assignedTechnician.toLowerCase() !== (user.name || '').toLowerCase()
-      ) {
-        return false;
-      }
-
-      if (filters.itemName && c.itemName !== filters.itemName) return false;
-      if (
-        filters.stationCode &&
-        c.serviceStationCode !== filters.stationCode
-      ) {
-        return false;
-      }
-      if (filters.status && c.status !== filters.status) return false;
-      if (
-        filters.technician &&
-        c.assignedTechnician !== filters.technician
-      ) {
-        return false;
-      }
-      if (filters.purchaseFrom && c.purchaseFrom !== filters.purchaseFrom) {
-        return false;
-      }
-      if (filters.fromDate && c.complaintDate < filters.fromDate) return false;
-      if (filters.toDate && c.complaintDate > filters.toDate) return false;
-
-      if (
-        filters.reasons.length > 0 &&
-        !filters.reasons.some((r) => (c.reasons || []).includes(r))
-      ) {
-        return false;
-      }
-
-      if (
-        filters.solutions.length > 0 &&
-        !filters.solutions.some((s) => (c.solutions || []).includes(s))
-      ) {
-        return false;
-      }
-
-      if (q) {
-        const haystack = [
-          c.ticketNumber,
-          c.serialNumber,
-          c.customerName,
-          c.phone,
-          c.email,
-          c.address,
-          c.area,
-          c.district,
-          c.pincode,
-        ]
-          .filter(Boolean)
-          .join(' ')
-          .toLowerCase();
-
-        if (!haystack.includes(q)) return false;
-      }
-
-      return true;
-    });
-  }, [complaints, filters, searchQuery, user]);
-
   const exportRows = useMemo(
     () =>
-      filteredData.map((c, idx) => ({
-        No: idx + 1,
+      rows.map((c, idx) => ({
+        No: pagination.pageIndex * pagination.pageSize + idx + 1,
         'Ticket Number': c.ticketNumber,
         'Complaint Date': c.complaintDate,
         'Customer Name': c.customerName,
@@ -156,7 +182,7 @@ export default function AllComplaintsPage() {
         'Serial Number': c.serialNumber,
         'Purchase From': c.purchaseFrom,
         'Purchase Date': c.purchaseDate,
-        Address: `${c.address}, ${c.district} ${c.pincode}`.trim(),
+        Address: [c.address, c.district, c.pincode].filter(Boolean).join(', '),
         Status: c.status,
         Priority: c.priority,
         'Service Station': c.serviceStationName,
@@ -167,7 +193,7 @@ export default function AllComplaintsPage() {
         'Charge Type': c.chargeType,
         'Charge Amount': c.chargeAmount,
       })),
-    [filteredData]
+    [rows, pagination]
   );
 
   const columns = useMemo(
@@ -175,15 +201,17 @@ export default function AllComplaintsPage() {
       {
         id: 'no',
         header: 'No',
+        enableSorting: false,
         cell: (info) => (
           <span className="text-xs font-semibold text-gray-500">
-            {info.table.getSortedRowModel().flatRows.indexOf(info.row) + 1}
+            {pagination.pageIndex * pagination.pageSize + info.row.index + 1}
           </span>
         ),
       },
       {
         id: 'opt',
         header: 'Opt',
+        enableSorting: false,
         cell: (info) => (
           <button
             type="button"
@@ -224,7 +252,7 @@ export default function AllComplaintsPage() {
         cell: (info) => {
           const row = info.row.original;
           return (
-            <div className="min-w-[130px]">
+            <div className="min-w-[140px]">
               <div className="text-xs font-semibold text-gray-900">
                 {row.customerName}
               </div>
@@ -241,12 +269,12 @@ export default function AllComplaintsPage() {
         cell: (info) => {
           const row = info.row.original;
           return (
-            <div className="min-w-[135px]">
+            <div className="min-w-[130px]">
               <div className="text-xs font-semibold text-gray-800">
-                {row.itemName}
+                {row.itemName || '-'}
               </div>
               <div className="text-[11px] text-gray-500 font-mono">
-                {row.serialNumber || 'NIL'}
+                {row.serialNumber || '-'}
               </div>
             </div>
           );
@@ -278,7 +306,7 @@ export default function AllComplaintsPage() {
             <div className="max-w-[190px] text-xs text-gray-600 line-clamp-2">
               {[row.address, row.district, row.pincode]
                 .filter(Boolean)
-                .join(', ')}
+                .join(', ') || '-'}
             </div>
           );
         },
@@ -293,13 +321,14 @@ export default function AllComplaintsPage() {
         header: 'Service St',
         cell: (info) => (
           <span className="text-xs font-semibold text-gray-700 whitespace-nowrap">
-            {info.getValue()}
+            {info.getValue() || '-'}
           </span>
         ),
       },
       {
         id: 'reasons',
         header: 'Reason',
+        enableSorting: false,
         cell: (info) => (
           <span className="text-xs text-gray-700">
             {info.row.original.reasons?.length
@@ -324,6 +353,7 @@ export default function AllComplaintsPage() {
       {
         id: 'solutions',
         header: 'Solution',
+        enableSorting: false,
         cell: (info) => (
           <span className="text-xs text-gray-700">
             {info.row.original.solutions?.length
@@ -361,6 +391,7 @@ export default function AllComplaintsPage() {
       {
         id: 'view',
         header: 'View',
+        enableSorting: false,
         cell: (info) => (
           <button
             type="button"
@@ -376,6 +407,7 @@ export default function AllComplaintsPage() {
       {
         id: 'action',
         header: 'Action',
+        enableSorting: false,
         cell: (info) => (
           <button
             type="button"
@@ -388,25 +420,33 @@ export default function AllComplaintsPage() {
         ),
       },
     ],
-    []
+    [pagination.pageIndex, pagination.pageSize]
   );
 
   const table = useReactTable({
-    data: filteredData,
+    data: rows,
     columns,
-    state: { sorting },
-    onSortingChange: setSorting,
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
-    initialState: {
-      pagination: { pageSize: 10 },
+    pageCount: totalPages,
+    manualPagination: true,
+    manualSorting: true,
+    state: { sorting, pagination },
+    onSortingChange: (updater) => {
+      setPagination((prev) => ({ ...prev, pageIndex: 0 }));
+      setSorting(updater);
     },
+    onPaginationChange: setPagination,
+    getCoreRowModel: getCoreRowModel(),
   });
+
+  const startRow =
+    totalCount === 0 ? 0 : pagination.pageIndex * pagination.pageSize + 1;
+  const endRow = Math.min(
+    (pagination.pageIndex + 1) * pagination.pageSize,
+    totalCount
+  );
 
   return (
     <div className="space-y-5">
-      {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-gray-900 tracking-tight">
@@ -443,7 +483,6 @@ export default function AllComplaintsPage() {
         </div>
       </div>
 
-      {/* Operational Info Notice matching Saniiro */}
       <div className="bg-purple-50/70 border border-purple-200 rounded-xl px-4 py-3 text-xs text-purple-900 flex items-start gap-2.5">
         <Info className="w-4 h-4 text-[#5b189b] flex-shrink-0 mt-0.5" />
         <div className="space-y-0.5">
@@ -456,7 +495,6 @@ export default function AllComplaintsPage() {
         </div>
       </div>
 
-      {/* Collapsible 9-Field Filter Panel */}
       {showFilters && (
         <ComplaintFilterPanel
           filters={filters}
@@ -466,163 +504,167 @@ export default function AllComplaintsPage() {
         />
       )}
 
-      {/* Table Toolbar & Card */}
       <AsyncStateWrapper
-        loading={dataLoading}
-        error={dataError}
-        onRetry={retryLoad}
+        loading={loading && rows.length === 0}
+        error={error}
+        onRetry={fetchComplaints}
         loadingText="Loading complaints..."
       >
         <div className="bg-white rounded-2xl border border-gray-100 shadow-xs overflow-hidden">
-        <div className="p-4 border-b border-gray-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center gap-2 text-xs text-gray-600">
-              <span>Show</span>
-              <select
-                value={table.getState().pagination.pageSize}
-                onChange={(e) => table.setPageSize(Number(e.target.value))}
-                className="px-2.5 py-1.5 bg-gray-50 border border-gray-200 rounded-lg text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#4d55f5]"
-              >
-                {[10, 25, 50, 100, 200, 500].map((size) => (
-                  <option key={size} value={size}>
-                    {size}
-                  </option>
-                ))}
-              </select>
-              <span>rows</span>
+          <div className="p-4 border-b border-gray-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="flex items-center gap-2 text-xs text-gray-600">
+                <span>Show</span>
+                <select
+                  value={pagination.pageSize}
+                  onChange={(e) =>
+                    setPagination({
+                      pageIndex: 0,
+                      pageSize: Number(e.target.value),
+                    })
+                  }
+                  className="px-2.5 py-1.5 bg-gray-50 border border-gray-200 rounded-lg text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#4d55f5]"
+                >
+                  {[10, 25, 50, 100, 200, 500].map((size) => (
+                    <option key={size} value={size}>
+                      {size}
+                    </option>
+                  ))}
+                </select>
+                <span>rows</span>
+              </div>
+
+              <TableExportButtons
+                exportName="Ujala_Complaints_Export"
+                exportData={exportRows}
+                onExcelExport={handleServerExcelExport}
+              />
             </div>
 
-            <TableExportButtons
-              exportName="Ujala_Complaints_Export"
-              exportData={exportRows}
-            />
+            <div className="relative w-full lg:w-96">
+              <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => handleSearchChange(e.target.value)}
+                placeholder="Ticket No / Serial No / Address / Email / Mobile"
+                className="w-full pl-9 pr-3.5 py-2 bg-gray-50 border border-gray-200 rounded-lg text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#4d55f5] focus:bg-white"
+              />
+            </div>
           </div>
 
-          <div className="relative w-full lg:w-96">
-            <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Ticket No / Serial No / Address / Email / Mobile"
-              className="w-full pl-9 pr-3.5 py-2 bg-gray-50 border border-gray-200 rounded-lg text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#4d55f5] focus:bg-white"
-            />
-          </div>
-        </div>
-
-        {/* 15-Column Table */}
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
-            <thead className="bg-gray-50 border-b border-gray-200">
-              {table.getHeaderGroups().map((hg) => (
-                <tr key={hg.id}>
-                  {hg.headers.map((header) => (
-                    <th
-                      key={header.id}
-                      onClick={header.column.getToggleSortingHandler()}
-                      className="px-3.5 py-3 text-[11px] font-semibold text-gray-500 uppercase tracking-wider whitespace-nowrap cursor-pointer select-none hover:text-gray-800"
-                    >
-                      <div className="inline-flex items-center gap-1">
-                        {flexRender(
-                          header.column.columnDef.header,
-                          header.getContext()
-                        )}
-                        {header.column.getCanSort() && (
-                          <ArrowUpDown className="w-3 h-3 text-gray-300" />
-                        )}
-                      </div>
-                    </th>
-                  ))}
-                </tr>
-              ))}
-            </thead>
-            <tbody className="divide-y divide-gray-100">
-              {table.getRowModel().rows.length === 0 ? (
-                <tr>
-                  <td
-                    colSpan={columns.length}
-                    className="py-10 text-center text-sm text-gray-400"
-                  >
-                    No complaints match the current search or filters.
-                  </td>
-                </tr>
-              ) : (
-                table.getRowModel().rows.map((row) => (
-                  <tr
-                    key={row.id}
-                    className="hover:bg-gray-50/70 transition-colors"
-                  >
-                    {row.getVisibleCells().map((cell) => (
-                      <td key={cell.id} className="px-3.5 py-3 align-top">
-                        {flexRender(
-                          cell.column.columnDef.cell,
-                          cell.getContext()
-                        )}
-                      </td>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead className="bg-gray-50 border-b border-gray-200">
+                {table.getHeaderGroups().map((hg) => (
+                  <tr key={hg.id}>
+                    {hg.headers.map((header) => (
+                      <th
+                        key={header.id}
+                        onClick={header.column.getToggleSortingHandler()}
+                        className="px-3.5 py-3 text-[11px] font-semibold text-gray-500 uppercase tracking-wider whitespace-nowrap cursor-pointer select-none hover:text-gray-800"
+                      >
+                        <div className="inline-flex items-center gap-1">
+                          {flexRender(
+                            header.column.columnDef.header,
+                            header.getContext()
+                          )}
+                          {header.column.getCanSort() && (
+                            <ArrowUpDown className="w-3 h-3 text-gray-300" />
+                          )}
+                        </div>
+                      </th>
                     ))}
                   </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
-
-        {/* Pagination Footer */}
-        <div className="px-4 py-3 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-gray-600">
-          <div>
-            Showing{' '}
-            <span className="font-semibold text-gray-900">
-              {filteredData.length === 0
-                ? 0
-                : table.getState().pagination.pageIndex *
-                    table.getState().pagination.pageSize +
-                  1}
-            </span>{' '}
-            to{' '}
-            <span className="font-semibold text-gray-900">
-              {Math.min(
-                (table.getState().pagination.pageIndex + 1) *
-                  table.getState().pagination.pageSize,
-                filteredData.length
-              )}
-            </span>{' '}
-            of{' '}
-            <span className="font-semibold text-gray-900">
-              {filteredData.length}
-            </span>{' '}
-            entries
+                ))}
+              </thead>
+              <tbody className="divide-y divide-gray-100">
+                {rows.length === 0 ? (
+                  <tr>
+                    <td
+                      colSpan={columns.length}
+                      className="py-10 text-center text-sm text-gray-400"
+                    >
+                      No complaints match the current search or filters.
+                    </td>
+                  </tr>
+                ) : (
+                  table.getRowModel().rows.map((row) => (
+                    <tr
+                      key={row.id}
+                      className="hover:bg-gray-50/70 transition-colors"
+                    >
+                      {row.getVisibleCells().map((cell) => (
+                        <td key={cell.id} className="px-3.5 py-3 align-top">
+                          {flexRender(
+                            cell.column.columnDef.cell,
+                            cell.getContext()
+                          )}
+                        </td>
+                      ))}
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
           </div>
 
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => table.previousPage()}
-              disabled={!table.getCanPreviousPage()}
-              className="px-3 py-1.5 rounded-lg border border-gray-200 bg-white hover:bg-gray-50 disabled:opacity-40 cursor-pointer"
-            >
-              Previous
-            </button>
-            <span className="px-2 font-semibold text-gray-700">
-              Page {table.getState().pagination.pageIndex + 1} of{' '}
-              {Math.max(table.getPageCount(), 1)}
-            </span>
-            <button
-              type="button"
-              onClick={() => table.nextPage()}
-              disabled={!table.getCanNextPage()}
-              className="px-3 py-1.5 rounded-lg border border-gray-200 bg-white hover:bg-gray-50 disabled:opacity-40 cursor-pointer"
-            >
-              Next
-            </button>
+          <div className="px-4 py-3 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-gray-600">
+            <div>
+              Showing{' '}
+              <span className="font-semibold text-gray-900">
+                {startRow.toLocaleString('en-IN')}
+              </span>{' '}
+              to{' '}
+              <span className="font-semibold text-gray-900">
+                {endRow.toLocaleString('en-IN')}
+              </span>{' '}
+              of{' '}
+              <span className="font-semibold text-gray-900">
+                {totalCount.toLocaleString('en-IN')}
+              </span>{' '}
+              entries{loading && rows.length > 0 ? ' (updating...)' : ''}
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() =>
+                  setPagination((prev) => ({
+                    ...prev,
+                    pageIndex: Math.max(0, prev.pageIndex - 1),
+                  }))
+                }
+                disabled={pagination.pageIndex <= 0 || loading}
+                className="px-3 py-1.5 rounded-lg border border-gray-200 bg-white hover:bg-gray-50 disabled:opacity-40 cursor-pointer"
+              >
+                Previous
+              </button>
+              <span className="px-2 font-semibold text-gray-700">
+                Page {pagination.pageIndex + 1} of {Math.max(totalPages, 1)}
+              </span>
+              <button
+                type="button"
+                onClick={() =>
+                  setPagination((prev) => ({
+                    ...prev,
+                    pageIndex: Math.min(totalPages - 1, prev.pageIndex + 1),
+                  }))
+                }
+                disabled={pagination.pageIndex >= totalPages - 1 || loading}
+                className="px-3 py-1.5 rounded-lg border border-gray-200 bg-white hover:bg-gray-50 disabled:opacity-40 cursor-pointer"
+              >
+                Next
+              </button>
+            </div>
           </div>
         </div>
-      </div>
       </AsyncStateWrapper>
 
-      {/* Additional Option's Slide-Over Drawer */}
       <AdditionalOptionsDrawer
         complaint={drawerComplaint}
         onClose={() => setDrawerComplaint(null)}
+        onSaved={fetchComplaints}
       />
 
       <ComplaintTimelineDrawer

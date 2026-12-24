@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { toast } from 'react-hot-toast';
 import {
@@ -12,7 +12,9 @@ import {
   History,
   Printer,
   RotateCcw,
+  AlertCircle,
 } from 'lucide-react';
+import axiosClient from '../../api/axiosClient';
 import { useAuth } from '../../context/AuthContext';
 import { useCrmData } from '../../context/CrmDataContext';
 import SearchableSelect from '../../components/common/SearchableSelect';
@@ -118,89 +120,143 @@ export default function ComplaintFormPage() {
   const navigate = useNavigate();
   const { user } = useAuth();
   const {
-    complaints,
     items,
     reasons,
     solutions,
     technicians,
     purchasePlaces,
     serviceStations,
+    dataLoading,
     previewNextTicketNumber,
     lookupByPhone,
     createComplaint,
     updateComplaint,
   } = useCrmData();
 
-  const existingComplaint = useMemo(
-    () => (isEdit ? complaints.find((c) => c.id === id) : null),
-    [isEdit, id, complaints]
-  );
+  const [fetchedComplaint, setFetchedComplaint] = useState(null);
+  const [fetchingComplaint, setFetchingComplaint] = useState(Boolean(id));
+  const [fetchError, setFetchError] = useState('');
+
+  const loadComplaint = useCallback(async () => {
+    if (!isEdit || !id) {
+      setFetchedComplaint(null);
+      setFetchingComplaint(false);
+      setFetchError('');
+      return;
+    }
+
+    setFetchingComplaint(true);
+    setFetchError('');
+    try {
+      const res = await axiosClient.get(`/complaints/${id}`);
+      setFetchedComplaint(res.data?.data || null);
+    } catch (err) {
+      setFetchedComplaint(null);
+      setFetchError(err?.message || 'Failed to load complaint details.');
+    } finally {
+      setFetchingComplaint(false);
+    }
+  }, [isEdit, id]);
+
+  useEffect(() => {
+    loadComplaint();
+  }, [loadComplaint]);
+
+  const existingComplaint = fetchedComplaint;
 
   const [form, setForm] = useState(() => getEmptyForm());
   const [isCustomTicket, setIsCustomTicket] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [phoneMatch, setPhoneMatch] = useState({ customer: null, pastTickets: [] });
   const [autoFilledPhone, setAutoFilledPhone] = useState('');
+  const [serialMatches, setSerialMatches] = useState([]);
+  const [serialMatchTotal, setSerialMatchTotal] = useState(0);
 
   useEffect(() => {
-    if (isEdit && existingComplaint) {
-      setForm({
-        ...getEmptyForm(),
-        ...existingComplaint,
-        place: existingComplaint.place || existingComplaint.address || '',
-      });
-      setIsCustomTicket(true);
-    } else if (!isEdit) {
-      const base = getEmptyForm();
-      base.ticketNumber = previewNextTicketNumber(
-        base.complaintDate,
-        base.serviceStationCode
-      );
-      setIsCustomTicket(false);
+    let active = true;
 
-      if (prefillPhone) {
-        const clean = prefillPhone.replace(/[^\d]/g, '').slice(0, 10);
-        const match = lookupByPhone(clean);
-        setPhoneMatch(match);
-        setAutoFilledPhone(clean);
-        if (match.customer) {
-          setForm({
-            ...base,
-            phone: clean,
-            customerName: match.customer.name || '',
-            email: match.customer.email || '',
-            flatNo: match.customer.flatNo || '',
-            galiNo: match.customer.galiNo || '',
-            place: match.customer.place || match.customer.address || '',
-            area: match.customer.area || '',
-            landmark: match.customer.landmark || '',
-            district: match.customer.district || '',
-            state: match.customer.state || 'Delhi',
-            pincode: match.customer.pincode || '',
-          });
-          return;
-        }
-        setForm({ ...base, phone: clean });
+    async function initForm() {
+      if (isEdit && existingComplaint) {
+        setForm({
+          ...getEmptyForm(),
+          ...existingComplaint,
+          place: existingComplaint.place || existingComplaint.address || '',
+        });
+        setIsCustomTicket(true);
         return;
       }
-      setForm(base);
-      setPhoneMatch({ customer: null, pastTickets: [] });
-      setAutoFilledPhone('');
+
+      if (!isEdit) {
+        const base = getEmptyForm();
+        setIsCustomTicket(false);
+        const ticketPreview = await previewNextTicketNumber(
+          base.complaintDate,
+          base.serviceStationCode
+        );
+        if (!active) return;
+        base.ticketNumber = ticketPreview;
+
+        if (prefillPhone) {
+          const clean = prefillPhone.replace(/[^\d]/g, '').slice(0, 10);
+          try {
+            const match = await lookupByPhone(clean);
+            if (!active) return;
+            setPhoneMatch(match);
+            setAutoFilledPhone(clean);
+            if (match.customer) {
+              setForm({
+                ...base,
+                phone: clean,
+                customerName: match.customer.name || '',
+                email: match.customer.email || '',
+                flatNo: match.customer.flatNo || '',
+                galiNo: match.customer.galiNo || '',
+                place: match.customer.place || match.customer.address || '',
+                area: match.customer.area || '',
+                landmark: match.customer.landmark || '',
+                district: match.customer.district || '',
+                state: match.customer.state || 'Delhi',
+                pincode: match.customer.pincode || '',
+              });
+              return;
+            }
+          } catch {
+            // Fall back to empty customer form if lookup fails
+          }
+          if (active) setForm({ ...base, phone: clean });
+          return;
+        }
+
+        setForm(base);
+        setPhoneMatch({ customer: null, pastTickets: [] });
+        setAutoFilledPhone('');
+      }
     }
+
+    initForm();
+    return () => {
+      active = false;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isEdit, existingComplaint, prefillPhone]);
 
-  // Keep auto-generated Ticket Number synced with Date & Service Station unless manually edited
   useEffect(() => {
+    let active = true;
     if (!isEdit && !isCustomTicket) {
-      const autoTicket = previewNextTicketNumber(
-        form.complaintDate,
-        form.serviceStationCode
-      );
-      setForm((prev) =>
-        prev.ticketNumber === autoTicket ? prev : { ...prev, ticketNumber: autoTicket }
+      previewNextTicketNumber(form.complaintDate, form.serviceStationCode).then(
+        (autoTicket) => {
+          if (!active) return;
+          setForm((prev) =>
+            prev.ticketNumber === autoTicket
+              ? prev
+              : { ...prev, ticketNumber: autoTicket }
+          );
+        }
       );
     }
+    return () => {
+      active = false;
+    };
   }, [isEdit, isCustomTicket, form.complaintDate, form.serviceStationCode, previewNextTicketNumber]);
 
   const selectedItem = useMemo(
@@ -219,15 +275,43 @@ export default function ComplaintFormPage() {
     return warrantyInfo.inWarranty ? 'IN_WARRANTY' : 'OUT_OF_WARRANTY';
   }, [form.warrantyStatus, warrantyInfo]);
 
-  const serialMatches = useMemo(() => {
-    const clean = (form.serialNumber || '').trim().toLowerCase();
-    if (!clean || clean === '000' || clean === 'nil') return [];
-    return complaints.filter(
-      (c) =>
-        c.id !== id &&
-        (c.serialNumber || '').trim().toLowerCase() === clean
-    );
-  }, [form.serialNumber, complaints, id]);
+  useEffect(() => {
+    const clean = (form.serialNumber || '').trim();
+    const lower = clean.toLowerCase();
+    if (clean.length < 3 || lower === '000' || lower === 'nil') {
+      setSerialMatches([]);
+      setSerialMatchTotal(0);
+      return undefined;
+    }
+
+    let cancelled = false;
+    const timer = setTimeout(async () => {
+      try {
+        const res = await axiosClient.get('/complaints', {
+          params: { search: clean, limit: 20 },
+        });
+        if (cancelled) return;
+        const rows = res.data?.data || [];
+        const exact = rows.filter(
+          (c) =>
+            c.id !== id &&
+            (c.serialNumber || '').trim().toLowerCase() === lower
+        );
+        setSerialMatches(exact);
+        setSerialMatchTotal(exact.length);
+      } catch {
+        if (!cancelled) {
+          setSerialMatches([]);
+          setSerialMatchTotal(0);
+        }
+      }
+    }, 350);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [form.serialNumber, id]);
 
   const handleFieldChange = (field, value) => {
     setForm((prev) => ({ ...prev, [field]: value }));
@@ -250,17 +334,21 @@ export default function ComplaintFormPage() {
     }));
   };
 
-  const handlePhoneChange = (rawValue) => {
+  const handlePhoneChange = async (rawValue) => {
     const clean = rawValue.replace(/[^\d]/g, '').slice(0, 10);
     handleFieldChange('phone', clean);
 
     if (clean.length === 10) {
-      const match = lookupByPhone(clean);
-      setPhoneMatch(match);
-      if (match.customer && !isEdit && autoFilledPhone !== clean) {
-        applyCustomerAutofill(match.customer);
-        setAutoFilledPhone(clean);
-        toast.success(`Customer "${match.customer.name}" auto-filled`);
+      try {
+        const match = await lookupByPhone(clean);
+        setPhoneMatch(match);
+        if (match.customer && !isEdit && autoFilledPhone !== clean) {
+          applyCustomerAutofill(match.customer);
+          setAutoFilledPhone(clean);
+          toast.success(`Customer "${match.customer.name}" auto-filled`);
+        }
+      } catch {
+        setPhoneMatch({ customer: null, pastTickets: [] });
       }
     } else {
       setPhoneMatch({ customer: null, pastTickets: [] });
@@ -274,16 +362,6 @@ export default function ComplaintFormPage() {
     }
     if (!form.ticketNumber.trim()) {
       toast.error('Ticket Number is required.');
-      return null;
-    }
-    const duplicateTicket = complaints.some(
-      (c) =>
-        c.id !== id &&
-        c.ticketNumber.trim().toLowerCase() ===
-          form.ticketNumber.trim().toLowerCase()
-    );
-    if (duplicateTicket) {
-      toast.error(`Ticket Number "${form.ticketNumber}" already exists.`);
       return null;
     }
 
@@ -335,7 +413,7 @@ export default function ComplaintFormPage() {
     }
   };
 
-  const handleSave = (mode) => {
+  const handleSave = async (mode) => {
     if (isSaving) return;
     const payload = validateAndBuildPayload();
     if (!payload) return;
@@ -344,15 +422,19 @@ export default function ComplaintFormPage() {
     try {
       const actor = user?.name || 'Admin';
       if (isEdit && existingComplaint) {
-        updateComplaint(existingComplaint.id, payload, actor);
+        await updateComplaint(existingComplaint.id, payload, actor);
         toast.success(`Updated ticket ${payload.ticketNumber}`);
       } else {
-        const created = createComplaint(payload, actor);
+        const created = await createComplaint(payload, actor);
         toast.success(`Ticket ${created.ticketNumber} created!`);
       }
 
       if (mode === 'create_new') {
         const nextForm = getEmptyForm();
+        nextForm.ticketNumber = await previewNextTicketNumber(
+          nextForm.complaintDate,
+          nextForm.serviceStationCode
+        );
         setIsCustomTicket(false);
         setForm(nextForm);
         setPhoneMatch({ customer: null, pastTickets: [] });
@@ -369,17 +451,46 @@ export default function ComplaintFormPage() {
     }
   };
 
+  if (isEdit && (dataLoading || fetchingComplaint) && !existingComplaint) {
+    return (
+      <div className="bg-white rounded-2xl p-10 border border-gray-100 text-center max-w-lg mx-auto mt-8">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#5b189b] mx-auto mb-3" />
+        <p className="text-sm text-gray-500">Loading complaint details...</p>
+      </div>
+    );
+  }
+
   if (isEdit && !existingComplaint) {
     return (
       <div className="bg-white rounded-2xl p-8 border border-gray-100 text-center max-w-lg mx-auto mt-8">
-        <h2 className="text-lg font-bold text-gray-900">Complaint Not Found</h2>
-        <button
-          type="button"
-          onClick={() => navigate('/complaints')}
-          className="mt-4 px-4 py-2 bg-[#4d55f5] text-white rounded-lg text-sm font-semibold cursor-pointer"
-        >
-          Back to Complaint List
-        </button>
+        <div className="w-11 h-11 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto mb-3">
+          <AlertCircle className="w-5 h-5" />
+        </div>
+        <h2 className="text-lg font-bold text-gray-900">
+          {fetchError ? 'Unable to Load Complaint' : 'Complaint Not Found'}
+        </h2>
+        {fetchError && (
+          <p className="text-sm text-gray-500 mt-1">{fetchError}</p>
+        )}
+        <div className="mt-5 flex items-center justify-center gap-2.5">
+          {fetchError && (
+            <button
+              type="button"
+              onClick={loadComplaint}
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#4d55f5] hover:bg-[#3d45e5] text-white rounded-lg text-sm font-semibold cursor-pointer"
+            >
+              <RotateCcw className="w-4 h-4" />
+              <span>Retry</span>
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => navigate('/complaints')}
+            className="px-4 py-2 border border-gray-200 text-gray-700 hover:bg-gray-50 rounded-lg text-sm font-semibold cursor-pointer"
+          >
+            Back to Complaint List
+          </button>
+        </div>
       </div>
     );
   }
@@ -509,10 +620,10 @@ export default function ComplaintFormPage() {
               placeholder="CR/0001"
               className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#4d55f5] focus:bg-white"
             />
-            {serialMatches.length > 0 && (
+            {serialMatchTotal > 0 && (
               <p className="text-[11px] text-amber-700 font-medium mt-1">
-                Matched {serialMatches.length} past ticket(s):{' '}
-                {serialMatches[0].ticketNumber}
+                Matched {serialMatchTotal} past ticket(s):{' '}
+                {serialMatches[0]?.ticketNumber}
               </p>
             )}
           </div>

@@ -1,0 +1,290 @@
+[
+  {
+    "srNo": 1,
+    "name": "PLATINUM 125",
+    "code": "12345",
+    "date": "10-12-2026 16:07:13 PM"
+  },
+  {
+    "srNo": 2,
+    "name": "1.5/15 ST OIL",
+    "code": "24673",
+    "date": "24-10-2026 12:11:52 PM"
+  },
+  {
+    "srNo": 3,
+    "name": "SEWAGE SUBMERSIBLE PUMP 1.5",
+    "code": "446",
+    "date": "22-09-2026 16:43:33 PM"
+  },
+  {
+    "srNo": 4,
+    "name": "SEWAGE SUBMERSIBLE PUMP .5 HP",
+    "code": "445",
+    "date": "22-09-2026 16:43:00 PM"
+  },
+  {
+    "srNo": 5,
+    "name": "SEWAGE SUBMERSIBLE PUMP 1HP",
+    "code": "444",
+    "date": "22-09-2026 16:41:01 PM"
+  },
+  {
+    "srNo": 6,
+    "name": "FORCE",
+    "code": "23226",
+    "date": "05-08-2026 17:54:07 PM"
+  },
+  {
+    "srNo": 7,
+    "name": "MAGNET",
+    "code": "1234",
+    "date": "20-02-2026 17:36:06 PM"
+  },
+  {
+    "srNo": 8,
+    "name": "SHALLOW WELL PLUS",
+    "code": "SHALLOWLLPLUS",
+    "date": "11-02-2026 11:14:05 AM"
+  },
+  {
+    "srNo": 9,
+    "name": "TOOFAN PLUS",
+    "code": "TOOFANPLUS",
+    "date": "27-01-2026 15:17:29 PM"
+  },
+  {
+    "srNo": 10,
+    "name": "PB-1",
+    "code": "2586",
+    "date": "13-01-2026 15:19:35 PM"
+  },
+  {
+    "srNo": 11,
+    "name": "1.5/12 ST Aluminum",
+    "code": "Alu12",
+    "date": "22-11-2025 13:58:15 PM"
+  },
+  {
+    "srNo": 12,
+    "name": "1.0/10 ST OIL Aluminum",
+    "code": "Alu10",
+    "date": "17-07-2025 08:11:48 AM"
+  },
+  {
+    "srNo": 13,
+    "name": "MOTI PLUS",
+    "code": "MOTI+",
+    "date": "17-06-2025 12:49:48 PM"
+  },
+  {
+    "srNo": 14,
+    "name": "UDM-03",
+    "code": "8875",
+    "date": "13-06-2025 13:01:03 PM"
+  },
+  {
+    "srNo": 15,
+    "name": "UDM-02",
+    "code": "2522",
+    "date": "13-06-2025 13:00:51 PM"
+  },
+  {
+    "srNo": 16,
+    "name": "UDM-ECO",
+    "code": "53325",
+    "date": "13-06-2025 13:00:41 PM"
+  },
+  {
+    "srNo": 17,
+    "name": "DIAMOND",
+    "code": "DIAMOND",
+    "date": "05-06-2025 13:10:04 PM"
+  },
+  {
+    "srNo": 18,
+    "name": "MOTI",
+    "code": "Moti",
+    "date": "30-04-2025 11:33:10 AM"
+  },
+  {
+    "srNo": 19,
+    "name": "2/18 ST OIL",
+    "code": "2/18ST",
+    "date": "12-09-2024 16:27:47 PM"
+  },
+  {
+    "srNo": 20,
+    "name": "BIG FLOW",
+    "code": "BIG FLOW",
+    "date": "10-09-2024 11:31:19 AM"
+  },
+  {
+    "srNo": 21,
+    "name": "2/21 ST OIL",
+    "code": "2/21 ST OIL",
+    "date": "10-09-2024 10:11:49 AM"
+  },
+  {
+    "srNo": 22,
+    "name": "MAJEDAAR",
+    "code": "MAJEDAAR",
+    "date": "09-09-2024 17:04:41 PM"
+  },
+  {
+    "srNo": 23,
+    "name": "1.0/10 ST WATER",
+    "code": "SUB4",
+    "date": "09-09-2024 11:33:33 AM"
+  },
+  {
+    "srNo": 24,
+    "name": "2/15 ST WATER",
+    "code": "SUB3",
+    "date": "07-09-2024 17:22:22 PM"
+  },
+  {
+    "srNo": 25,
+    "name": "1.5/14 ST OIL",
+    "code": "SUB2",
+    "date": "05-09-2024 10:57:44 AM"
+  },
+  {
+    "srNo": 26,
+    "name": "1.5/12 ST WATAR",
+    "code": "SUBI",
+    "date": "27-08-2024 12:11:30 PM"
+  },
+  {
+    "srNo": 27,
+    "name": "2/15 ST OIL",
+    "code": "SUBER",
+    "date": "08-08-2024 15:49:42 PM"
+  },
+  {
+    "srNo": 28,
+    "name": "1.0/10 ST OIL",
+    "code": "SUBE",
+    "date": "08-08-2024 13:09:19 PM"
+  },
+  {
+    "srNo": 29,
+    "name": "2/18 ST WATER",
+    "code": "SUB",
+    "date": "08-08-2024 11:37:57 AM"
+  },
+  {
+    "srNo": 30,
+    "name": "1.5/12 ST OIL",
+    "code": "V4SUB",
+    "date": "08-08-2024 11:28:26 AM"
+  },
+  {
+    "srNo": 31,
+    "name": "2/21 ST WATER",
+    "code": "SUBMERSIBLE",
+    "date": "07-08-2024 15:50:45 PM"
+  },
+  {
+    "srNo": 32,
+    "name": "SUPER-2",
+    "code": "SUPER-2",
+    "date": "07-08-2024 15:48:39 PM"
+  },
+  {
+    "srNo": 33,
+    "name": "1.0 HP OPENWELL",
+    "code": "1.0 HP OPENWELL",
+    "date": "07-08-2024 15:48:00 PM"
+  },
+  {
+    "srNo": 34,
+    "name": "0.5 HP OPENWELL",
+    "code": "0.5 HP OPENWELL",
+    "date": "07-08-2024 15:47:45 PM"
+  },
+  {
+    "srNo": 35,
+    "name": "HEERA-100",
+    "code": "HEERA-100",
+    "date": "07-08-2024 15:47:30 PM"
+  },
+  {
+    "srNo": 36,
+    "name": "HEERA-50",
+    "code": "HEERA-50",
+    "date": "07-08-2024 15:47:21 PM"
+  },
+  {
+    "srNo": 37,
+    "name": "SMART-1",
+    "code": "SMART-1",
+    "date": "07-08-2024 15:47:05 PM"
+  },
+  {
+    "srNo": 38,
+    "name": "SUPER-SUCTION",
+    "code": "SUPER-SUCTION",
+    "date": "07-08-2024 15:46:48 PM"
+  },
+  {
+    "srNo": 39,
+    "name": "POWER-2",
+    "code": "POWER-2",
+    "date": "07-08-2024 15:46:30 PM"
+  },
+  {
+    "srNo": 40,
+    "name": "ENERGY",
+    "code": "ENERGY",
+    "date": "07-08-2024 15:46:17 PM"
+  },
+  {
+    "srNo": 41,
+    "name": "POWER-1",
+    "code": "POWER-1",
+    "date": "07-08-2024 15:45:55 PM"
+  },
+  {
+    "srNo": 42,
+    "name": "SHALLOW-WELL",
+    "code": "SHALLOW-WELL",
+    "date": "07-08-2024 15:45:22 PM"
+  },
+  {
+    "srNo": 43,
+    "name": "BULL",
+    "code": "BULL",
+    "date": "07-08-2024 15:45:04 PM"
+  },
+  {
+    "srNo": 44,
+    "name": "1.5 HP TOOFAN",
+    "code": "TFN",
+    "date": "16-07-2024 11:25:48 AM"
+  },
+  {
+    "srNo": 45,
+    "name": "SUPER-1",
+    "code": "SPR",
+    "date": "16-07-2024 11:25:34 AM"
+  },
+  {
+    "srNo": 46,
+    "name": "0.5 HP TIPSY",
+    "code": "TPSY",
+    "date": "16-07-2024 11:24:52 AM"
+  },
+  {
+    "srNo": 47,
+    "name": "PAPER",
+    "code": "PEP",
+    "date": "15-07-2024 18:44:50 PM"
+  },
+  {
+    "srNo": 48,
+    "name": "FLASH LIGHT",
+    "code": "FLT",
+    "date": "15-07-2024 18:43:35 PM"
+  }
+]

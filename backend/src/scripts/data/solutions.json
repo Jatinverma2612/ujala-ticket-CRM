@@ -1,0 +1,374 @@
+[
+  {
+    "srNo": 1,
+    "solution": "NRV & PRESSURE CONTROL SWITCH CHANGED",
+    "code": "25176",
+    "date": "23-11-2026 12:45:54 PM"
+  },
+  {
+    "srNo": 2,
+    "solution": "6203 BEARING & 16MM SEAL CHANGED",
+    "code": "25123",
+    "date": "21-11-2026 12:45:32 PM"
+  },
+  {
+    "srNo": 3,
+    "solution": "O Ring Changed",
+    "code": "24989",
+    "date": "21-11-2026 11:19:58 AM"
+  },
+  {
+    "srNo": 4,
+    "solution": "16MMSEAL & NRV CHANGED",
+    "code": "25045",
+    "date": "20-11-2026 15:25:16 PM"
+  },
+  {
+    "srNo": 5,
+    "solution": "CUSTOMER REFUSED FOR REPAIR",
+    "code": "25030",
+    "date": "20-11-2026 13:27:47 PM"
+  },
+  {
+    "srNo": 6,
+    "solution": "Pressure Control Set Ok",
+    "code": "25010",
+    "date": "19-11-2026 16:01:05 PM"
+  },
+  {
+    "srNo": 7,
+    "solution": "6203 BEARING , 16MM SEAL & STATOR CHANGED",
+    "code": "24832",
+    "date": "02-11-2026 11:38:16 AM"
+  },
+  {
+    "srNo": 8,
+    "solution": "6203 BEARING & STATOR CHANGED",
+    "code": "24831",
+    "date": "02-11-2026 11:36:37 AM"
+  },
+  {
+    "srNo": 9,
+    "solution": "28 MFD CAPACITOR CHANGED",
+    "code": "24790",
+    "date": "30-10-2026 22:11:51 PM"
+  },
+  {
+    "srNo": 10,
+    "solution": "POOR CONDITION & OUT OF WARRANTY",
+    "code": "00002",
+    "date": "27-10-2026 12:02:54 PM"
+  },
+  {
+    "srNo": 11,
+    "solution": "POOR CONDITION",
+    "code": "24709",
+    "date": "27-10-2026 12:00:12 PM"
+  },
+  {
+    "srNo": 12,
+    "solution": "IMPELLER & BEARING CHANGED",
+    "code": "24666",
+    "date": "26-10-2026 21:01:13 PM"
+  },
+  {
+    "srNo": 13,
+    "solution": "LINE FAULT",
+    "code": "24553",
+    "date": "15-10-2026 18:17:58 PM"
+  },
+  {
+    "srNo": 14,
+    "solution": "NRV & HEAD CHANGED",
+    "code": "24524",
+    "date": "14-10-2026 21:47:31 PM"
+  },
+  {
+    "srNo": 15,
+    "solution": "DEALER CHANGED WITHOUT PERMISSION",
+    "code": "24491",
+    "date": "13-10-2026 16:14:02 PM"
+  },
+  {
+    "srNo": 16,
+    "solution": "CAPACITOR & NRV CHANGED",
+    "code": "24462",
+    "date": "12-10-2026 17:41:14 PM"
+  },
+  {
+    "srNo": 17,
+    "solution": "CAPACITOR & SEAL CHANGE",
+    "code": "24363",
+    "date": "06-10-2026 20:53:46 PM"
+  },
+  {
+    "srNo": 18,
+    "solution": "STATOR CHECK VALVES CHANGED",
+    "code": "23304",
+    "date": "02-10-2026 18:56:19 PM"
+  },
+  {
+    "srNo": 19,
+    "solution": "BEARING SEAL CHANGE",
+    "code": "24078",
+    "date": "19-09-2026 12:25:52 PM"
+  },
+  {
+    "srNo": 20,
+    "solution": "OUT OF STATION",
+    "code": "23883",
+    "date": "10-09-2026 17:11:44 PM"
+  },
+  {
+    "srNo": 21,
+    "solution": "PRESSURE SWITCH CHANGED",
+    "code": "ASD",
+    "date": "08-09-2026 17:32:57 PM"
+  },
+  {
+    "srNo": 22,
+    "solution": "PRESSURE CONTROL SWITCH",
+    "code": "23899",
+    "date": "08-09-2026 17:29:56 PM"
+  },
+  {
+    "srNo": 23,
+    "solution": "STATOR CHANGE",
+    "code": "23806",
+    "date": "07-09-2026 16:54:58 PM"
+  },
+  {
+    "srNo": 24,
+    "solution": "CALL NOT ATTEND",
+    "code": "23798",
+    "date": "04-09-2026 17:17:09 PM"
+  },
+  {
+    "srNo": 25,
+    "solution": "OFFICE VISIT",
+    "code": "23681",
+    "date": "31-08-2026 19:04:55 PM"
+  },
+  {
+    "srNo": 26,
+    "solution": "FAN CHANGED",
+    "code": "234730",
+    "date": "31-08-2026 17:23:22 PM"
+  },
+  {
+    "srNo": 27,
+    "solution": "PUMP SET OK",
+    "code": "4560",
+    "date": "17-07-2026 16:59:34 PM"
+  },
+  {
+    "srNo": 28,
+    "solution": "CHACKWAL CHANGE",
+    "code": "8526",
+    "date": "17-07-2026 14:35:48 PM"
+  },
+  {
+    "srNo": 29,
+    "solution": "STICKER DEALER CHANGE",
+    "code": "8956",
+    "date": "05-06-2026 11:11:30 AM"
+  },
+  {
+    "srNo": 30,
+    "solution": "Head Bracket Changed",
+    "code": "1855",
+    "date": "07-04-2026 15:37:26 PM"
+  },
+  {
+    "srNo": 31,
+    "solution": "Charging Adaptor Changed",
+    "code": "Charging",
+    "date": "27-03-2026 12:11:04 PM"
+  },
+  {
+    "srNo": 32,
+    "solution": "Pump Only Changed - V4",
+    "code": "V4oil",
+    "date": "19-02-2026 16:33:04 PM"
+  },
+  {
+    "srNo": 33,
+    "solution": "PHONE OFF",
+    "code": "4562",
+    "date": "03-02-2026 11:20:51 AM"
+  },
+  {
+    "srNo": 34,
+    "solution": "Pump Set With Rotor Changed",
+    "code": "12666",
+    "date": "09-01-2026 09:58:05 AM"
+  },
+  {
+    "srNo": 35,
+    "solution": "Not Changed",
+    "code": "not",
+    "date": "28-06-2025 11:38:53 AM"
+  },
+  {
+    "srNo": 36,
+    "solution": "Stator Changed",
+    "code": "stator",
+    "date": "14-11-2024 10:39:16 AM"
+  },
+  {
+    "srNo": 37,
+    "solution": "Flange Change",
+    "code": "FLANGE",
+    "date": "06-11-2024 10:22:54 AM"
+  },
+  {
+    "srNo": 38,
+    "solution": "Rotor Changed",
+    "code": "009",
+    "date": "16-10-2024 12:37:58 PM"
+  },
+  {
+    "srNo": 39,
+    "solution": "Air Plug Changed",
+    "code": "apc",
+    "date": "04-10-2024 17:16:23 PM"
+  },
+  {
+    "srNo": 40,
+    "solution": "Shaft Changed",
+    "code": "8563",
+    "date": "03-10-2024 13:54:23 PM"
+  },
+  {
+    "srNo": 41,
+    "solution": "Shaft and Bearing Changed",
+    "code": "5624",
+    "date": "03-10-2024 13:54:23 PM"
+  },
+  {
+    "srNo": 42,
+    "solution": "Self Service",
+    "code": "5682",
+    "date": "03-10-2024 13:54:23 PM"
+  },
+  {
+    "srNo": 43,
+    "solution": "Seal and Impeller Changed",
+    "code": "5623",
+    "date": "03-10-2024 13:54:23 PM"
+  },
+  {
+    "srNo": 44,
+    "solution": "NRV and Bearing Changed",
+    "code": "6523",
+    "date": "03-10-2024 13:54:23 PM"
+  },
+  {
+    "srNo": 45,
+    "solution": "Not Done",
+    "code": "7412",
+    "date": "03-10-2024 13:54:23 PM"
+  },
+  {
+    "srNo": 46,
+    "solution": "Lead Changed",
+    "code": "6532",
+    "date": "03-10-2024 13:54:23 PM"
+  },
+  {
+    "srNo": 47,
+    "solution": "Impeller Changed",
+    "code": "5627",
+    "date": "03-10-2024 13:54:23 PM"
+  },
+  {
+    "srNo": 48,
+    "solution": "House Locked",
+    "code": "3265",
+    "date": "03-10-2024 13:54:23 PM"
+  },
+  {
+    "srNo": 49,
+    "solution": "Fan Cover Changed",
+    "code": "7856",
+    "date": "03-10-2024 13:54:23 PM"
+  },
+  {
+    "srNo": 50,
+    "solution": "Done",
+    "code": "5642",
+    "date": "03-10-2024 13:54:23 PM"
+  },
+  {
+    "srNo": 51,
+    "solution": "Dealer Changed",
+    "code": "7563",
+    "date": "03-10-2024 13:54:23 PM"
+  },
+  {
+    "srNo": 52,
+    "solution": "Capacitor and NRV Changed",
+    "code": "3625",
+    "date": "03-10-2024 13:54:23 PM"
+  },
+  {
+    "srNo": 53,
+    "solution": "Bearing and Seal Changed",
+    "code": "5264",
+    "date": "03-10-2024 13:54:23 PM"
+  },
+  {
+    "srNo": 54,
+    "solution": "Bearing and Router Changed",
+    "code": "6542",
+    "date": "03-10-2024 13:54:23 PM"
+  },
+  {
+    "srNo": 55,
+    "solution": "Bearing and Head Changed",
+    "code": "2546",
+    "date": "03-10-2024 13:54:23 PM"
+  },
+  {
+    "srNo": 56,
+    "solution": "Back Cover Changed",
+    "code": "2589",
+    "date": "03-10-2024 13:54:23 PM"
+  },
+  {
+    "srNo": 57,
+    "solution": "Changed",
+    "code": "010",
+    "date": "03-10-2024 13:54:23 PM"
+  },
+  {
+    "srNo": 58,
+    "solution": "Head Changed",
+    "code": "006",
+    "date": "03-10-2024 09:17:23 AM"
+  },
+  {
+    "srNo": 59,
+    "solution": "Bearing Changed",
+    "code": "005",
+    "date": "03-10-2024 09:17:03 AM"
+  },
+  {
+    "srNo": 60,
+    "solution": "NRV Changed",
+    "code": "004",
+    "date": "03-10-2024 09:16:49 AM"
+  },
+  {
+    "srNo": 61,
+    "solution": "Seal Changed",
+    "code": "003",
+    "date": "03-10-2024 09:16:38 AM"
+  },
+  {
+    "srNo": 62,
+    "solution": "Capacitor Changed",
+    "code": "002",
+    "date": "03-10-2024 09:16:24 AM"
+  }
+]

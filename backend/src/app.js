@@ -10,6 +10,7 @@ import apiRouter from './routes/index.js';
 
 export function createApp() {
   const app = express();
+  app.set('trust proxy', 1);
 
   app.use(
     helmet({
@@ -28,6 +29,7 @@ export function createApp() {
       origin: env.clientOrigin.split(',').map((origin) => origin.trim()),
       credentials: true,
       methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
+      allowedHeaders: ['Content-Type', 'X-CSRF-Token'],
     })
   );
 
@@ -42,10 +44,29 @@ export function createApp() {
 
   app.use(express.json({ limit: '2mb' }));
   app.use(express.urlencoded({ extended: true, limit: '2mb' }));
+  app.use((req, res, next) => {
+    if (Array.isArray(req.body)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Request body must be a JSON object.',
+      });
+    }
+    return next();
+  });
   app.use(cookieParser());
   app.use(attachClientIp);
+  app.use((_req, res, next) => {
+    res.setHeader(
+      'Permissions-Policy',
+      'camera=(), microphone=(), geolocation=()'
+    );
+    next();
+  });
 
-  app.use('/api', apiRouter);
+  app.use('/api', (_req, res, next) => {
+    res.setHeader('Cache-Control', 'no-store');
+    next();
+  }, apiRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

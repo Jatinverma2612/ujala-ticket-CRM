@@ -1,6 +1,6 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { X, Clock, UserCheck, ShieldCheck, Calendar, MapPin } from 'lucide-react';
-import { useCrmData } from '../../../context/CrmDataContext';
+import axiosClient from '../../../api/axiosClient';
 import { StatusBadge } from '../../../components/common/StatusBadge';
 
 function formatTimelineDateTime(value) {
@@ -53,21 +53,55 @@ const DOT_COLORS = {
   IN_PROGRESS: 'bg-sky-500 ring-sky-100',
   CLOSED: 'bg-emerald-500 ring-emerald-100',
   RE_OPEN: 'bg-rose-500 ring-rose-100',
+  UPDATED: 'bg-gray-400 ring-gray-100',
 };
 
 export default function ComplaintTimelineDrawer({ complaint, onClose }) {
-  const { statusLogs } = useCrmData();
+  const [serverLogs, setServerLogs] = useState([]);
+  const [logsLoading, setLogsLoading] = useState(false);
+
+  const ticketNumber = complaint?.ticketNumber || '';
+
+  useEffect(() => {
+    if (!ticketNumber) {
+      setServerLogs([]);
+      return undefined;
+    }
+
+    let cancelled = false;
+    setLogsLoading(true);
+    axiosClient
+      .get('/status-logs', {
+        params: { ticketNumber, sort: 'asc', limit: 100 },
+      })
+      .then((res) => {
+        if (!cancelled) {
+          setServerLogs(res.data?.data || []);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setServerLogs([]);
+        }
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setLogsLoading(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [ticketNumber]);
 
   const timelineEvents = useMemo(() => {
     if (!complaint) return [];
 
-    const matchedLogs = statusLogs
-      .filter((log) => log.ticketNumber === complaint.ticketNumber)
-      .slice()
-      .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
-
-    if (matchedLogs.length > 0) {
-      return matchedLogs;
+    if (serverLogs.length > 0) {
+      return serverLogs
+        .slice()
+        .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
     }
 
     // Fallback timeline for legacy/seeded tickets that do not yet have log entries
@@ -101,7 +135,7 @@ export default function ComplaintTimelineDrawer({ complaint, onClose }) {
     }
 
     return events;
-  }, [complaint, statusLogs]);
+  }, [complaint, serverLogs]);
 
   if (!complaint) return null;
 
@@ -190,7 +224,11 @@ export default function ComplaintTimelineDrawer({ complaint, onClose }) {
         </div>
 
         <div className="flex-1 overflow-y-auto p-6">
-          {timelineEvents.length === 0 ? (
+          {logsLoading ? (
+            <div className="py-12 text-center text-sm text-gray-500">
+              Loading ticket timeline...
+            </div>
+          ) : timelineEvents.length === 0 ? (
             <div className="py-12 text-center text-sm text-gray-500">
               No timeline history recorded for this ticket yet.
             </div>

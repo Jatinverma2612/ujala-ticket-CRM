@@ -19,6 +19,10 @@ const STATUS_STYLES = {
     label: 'RE-OPEN',
     classes: 'bg-rose-50 text-rose-700 border-rose-200',
   },
+  UPDATED: {
+    label: 'UPDATED',
+    classes: 'bg-gray-100 text-gray-700 border-gray-200',
+  },
 };
 
 const PRIORITY_STYLES = {

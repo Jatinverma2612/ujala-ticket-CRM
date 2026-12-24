@@ -12,6 +12,7 @@ export default function TableExportButtons({
   exportData = [],
   exportHeaders = null,
   pdfOrientation = 'l',
+  onExcelExport = null,
 }) {
   const handleExcelExport = () => {
     if (!exportData || exportData.length === 0) {
@@ -59,7 +60,7 @@ export default function TableExportButtons({
     <div className="flex items-center gap-2">
       <button
         type="button"
-        onClick={handleExcelExport}
+        onClick={onExcelExport || handleExcelExport}
         className="inline-flex items-center gap-1.5 px-3 py-2 bg-green-500 hover:bg-green-600 text-white rounded-lg text-xs font-semibold shadow-xs transition-colors cursor-pointer"
         title="Export to Excel"
       >

@@ -19,7 +19,7 @@ function formatMasterDate(value) {
 }
 
 export function ItemsMasterPage() {
-  const { items, setItems } = useCrmData();
+  const { items } = useCrmData();
   const fields = useMemo(
     () => [
       { name: 'name', label: 'Name', placeholder: 'e.g. 1.5 HP TOOFAN', required: true },
@@ -39,11 +39,11 @@ export function ItemsMasterPage() {
 
   return (
     <MasterCrudPage
+      resource="categories"
       title="Category Master"
       subtitle="Comprehensive list of categories and codes for complaint creation and updating."
       exportName="Ujala_Category_Master"
       records={items}
-      setRecords={setItems}
       fields={fields}
       extraColumns={columns}
       formMode="modal"
@@ -57,7 +57,7 @@ export function ItemsMasterPage() {
 }
 
 export function ReasonsMasterPage() {
-  const { reasons, setReasons } = useCrmData();
+  const { reasons } = useCrmData();
   const fields = useMemo(
     () => [
       { name: 'name', label: 'Reason', placeholder: 'e.g. PUMP SEIZE', required: true },
@@ -77,11 +77,11 @@ export function ReasonsMasterPage() {
 
   return (
     <MasterCrudPage
+      resource="reasons"
       title="Reason Master"
       subtitle="Comprehensive list of reasons and codes for complaint creation and updating."
       exportName="Ujala_Reasons_Master"
       records={reasons}
-      setRecords={setReasons}
       fields={fields}
       extraColumns={columns}
       formMode="modal"
@@ -95,7 +95,7 @@ export function ReasonsMasterPage() {
 }
 
 export function SolutionsMasterPage() {
-  const { solutions, setSolutions } = useCrmData();
+  const { solutions } = useCrmData();
   const fields = useMemo(
     () => [
       { name: 'name', label: 'Solution', placeholder: 'e.g. 16MM SEAL & NRV CHANGED', required: true },
@@ -116,11 +116,11 @@ export function SolutionsMasterPage() {
 
   return (
     <MasterCrudPage
+      resource="solutions"
       title="Solution Master"
       subtitle="Comprehensive list of solutions and codes for complaint creation and updating."
       exportName="Ujala_Solutions_Master"
       records={solutions}
-      setRecords={setSolutions}
       fields={fields}
       extraColumns={columns}
       formMode="modal"
@@ -134,7 +134,7 @@ export function SolutionsMasterPage() {
 }
 
 export function TechniciansMasterPage() {
-  const { technicians, setTechnicians } = useCrmData();
+  const { technicians } = useCrmData();
   const fields = useMemo(
     () => [
       { name: 'name', label: 'Technician Name', placeholder: 'e.g. PARVEZ', required: true },
@@ -155,11 +155,11 @@ export function TechniciansMasterPage() {
 
   return (
     <MasterCrudPage
+      resource="technicians"
       title="Technician Management"
       subtitle="A comprehensive list of technicians for task assignments based on their field of expertise."
       exportName="Ujala_Technicians"
       records={technicians}
-      setRecords={setTechnicians}
       fields={fields}
       extraColumns={columns}
       formMode="modal"
@@ -168,20 +168,12 @@ export function TechniciansMasterPage() {
       showStatusColumn={true}
       inlineStatusDropdown={true}
       allowToggleActive={false}
-      buildNewRecord={(form, existing) => ({
-        ...form,
-        id: `tech-${Date.now()}`,
-        techCode: `TECH-${String(existing.length + 1).padStart(3, '0')}`,
-        stationCode: '001',
-        active: typeof form.active === 'boolean' ? form.active : true,
-        createdAt: new Date().toISOString(),
-      })}
     />
   );
 }
 
 export function PurchasePlacesMasterPage() {
-  const { purchasePlaces, setPurchasePlaces } = useCrmData();
+  const { purchasePlaces } = useCrmData();
   const fields = useMemo(
     () => [
       { name: 'name', label: 'Place Name', placeholder: 'e.g. Jaipur Appliance', required: true },
@@ -201,11 +193,11 @@ export function PurchasePlacesMasterPage() {
 
   return (
     <MasterCrudPage
+      resource="purchase-places"
       title="Purchase Store/Shop/Place Master"
       subtitle="Comprehensive list of Store, Shop, Place and codes for complaint creation and updating."
       exportName="Ujala_Purchase_Places"
       records={purchasePlaces}
-      setRecords={setPurchasePlaces}
       fields={fields}
       extraColumns={columns}
       formMode="modal"
@@ -219,7 +211,7 @@ export function PurchasePlacesMasterPage() {
 }
 
 export function ServiceStationsMasterPage() {
-  const { serviceStations, setServiceStations } = useCrmData();
+  const { serviceStations } = useCrmData();
   const fields = useMemo(
     () => [
       { name: 'name', label: 'Service', placeholder: 'e.g. Master Mechanics', required: true },
@@ -239,11 +231,11 @@ export function ServiceStationsMasterPage() {
 
   return (
     <MasterCrudPage
+      resource="service-stations"
       title="Service Station Master"
       subtitle="Manage and oversee service centers' names and details."
       exportName="Ujala_Service_Stations"
       records={serviceStations}
-      setRecords={setServiceStations}
       fields={fields}
       extraColumns={columns}
       formMode="modal"

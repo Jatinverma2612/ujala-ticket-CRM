@@ -107,7 +107,6 @@ export default function App() {
             }
           />
 
-          {/* Management Modules: Categories enabled; modules after Categories temporarily stubbed */}
           <Route
             path="management/categories"
             element={

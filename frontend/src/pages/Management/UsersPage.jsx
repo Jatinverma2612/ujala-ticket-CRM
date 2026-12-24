@@ -9,6 +9,7 @@ import {
   X,
 } from 'lucide-react';
 import { toast } from 'react-hot-toast';
+import { ROLES, ROLE_LABELS } from '../../context/AuthContext';
 import { useCrmData } from '../../context/CrmDataContext';
 import AsyncStateWrapper from '../../components/common/AsyncStateWrapper';
 import ConfirmationModal from '../../components/common/ConfirmationModal';
@@ -17,11 +18,23 @@ const EMPTY_FORM = {
   name: '',
   username: '',
   password: '',
+  role: ROLES.TELECALLER,
+  stationCode: '',
   active: true,
 };
 
 export default function UsersPage() {
-  const { users, setUsers, dataLoading, dataError, retryLoad } = useCrmData();
+  const {
+    users,
+    serviceStations,
+    createUserRecord,
+    updateUserRecord,
+    resetUserPassword,
+    deleteUserRecord,
+    dataLoading,
+    dataError,
+    retryLoad,
+  } = useCrmData();
 
   const [form, setForm] = useState(EMPTY_FORM);
   const [editingId, setEditingId] = useState(null);
@@ -47,7 +60,7 @@ export default function UsersPage() {
     setIsModalOpen(true);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (isSaving) return;
 
@@ -80,32 +93,29 @@ export default function UsersPage() {
 
     setIsSaving(true);
     try {
+      const stationCode =
+        form.role === ROLES.STATION_LEAD ? form.stationCode : '';
       if (editingId) {
-        setUsers((prev) =>
-          prev.map((u) =>
-            u.id === editingId
-              ? {
-                  ...u,
-                  name: trimmedName,
-                  username: normalizedUsername,
-                  active: Boolean(form.active),
-                }
-              : u
-          )
-        );
+        const payload = {
+          name: trimmedName,
+          username: normalizedUsername,
+          role: form.role,
+          stationCode,
+          active: Boolean(form.active),
+        };
+        if (form.password) payload.password = form.password;
+        await updateUserRecord(editingId, payload);
         toast.success(`Updated user ${normalizedUsername}`);
       } else {
-        setUsers((prev) => [
-          {
-            id: `usr-${Date.now()}`,
-            name: trimmedName,
-            username: normalizedUsername,
-            active: Boolean(form.active),
-            createdAt: new Date().toISOString().slice(0, 10),
-          },
-          ...prev,
-        ]);
-        toast.success('Sub-user created (password hashed on save)');
+        await createUserRecord({
+          name: trimmedName,
+          username: normalizedUsername,
+          password: form.password,
+          role: form.role,
+          stationCode,
+          active: Boolean(form.active),
+        });
+        toast.success('Sub-user created successfully');
       }
       resetForm();
     } catch (err) {
@@ -121,17 +131,17 @@ export default function UsersPage() {
       name: usr.name,
       username: usr.username,
       password: '',
+      role: usr.role || ROLES.TELECALLER,
+      stationCode: usr.stationCode || '',
       active: usr.active !== false,
     });
     setShowPassword(false);
     setIsModalOpen(true);
   };
 
-  const handleStatusChange = (usr, nextActive) => {
+  const handleStatusChange = async (usr, nextActive) => {
     try {
-      setUsers((prev) =>
-        prev.map((u) => (u.id === usr.id ? { ...u, active: nextActive } : u))
-      );
+      await updateUserRecord(usr.id, { active: nextActive });
       toast.success(
         `${usr.username} marked ${nextActive ? 'Active' : 'Inactive'}`
       );
@@ -140,7 +150,7 @@ export default function UsersPage() {
     }
   };
 
-  const handlePasswordReset = (e) => {
+  const handlePasswordReset = async (e) => {
     e.preventDefault();
     if (isSaving || !resetTarget) return;
 
@@ -151,6 +161,7 @@ export default function UsersPage() {
 
     setIsSaving(true);
     try {
+      await resetUserPassword(resetTarget.id, resetPassword);
       toast.success(`Password reset for ${resetTarget.username}`);
       setResetTarget(null);
       setResetPassword('');
@@ -161,12 +172,13 @@ export default function UsersPage() {
     }
   };
 
-  const confirmDeleteUser = () => {
-    if (!deleteTarget) return;
+  const confirmDeleteUser = async () => {
+    const target = deleteTarget;
+    if (!target) return;
     try {
-      setUsers((prev) => prev.filter((u) => u.id !== deleteTarget.id));
-      if (editingId === deleteTarget.id) resetForm();
-      toast.success(`Removed user ${deleteTarget.username}`);
+      await deleteUserRecord(target.id);
+      if (editingId === target.id) resetForm();
+      toast.success(`Removed user ${target.username}`);
     } catch (err) {
       toast.error(err?.message || 'Failed to remove user');
     }
@@ -216,6 +228,9 @@ export default function UsersPage() {
                     Username
                   </th>
                   <th className="px-4 py-3 text-[11px] font-semibold text-gray-500 uppercase tracking-wider">
+                    Role
+                  </th>
+                  <th className="px-4 py-3 text-[11px] font-semibold text-gray-500 uppercase tracking-wider">
                     Password
                   </th>
                   <th className="px-4 py-3 text-[11px] font-semibold text-gray-500 uppercase tracking-wider">
@@ -229,7 +244,7 @@ export default function UsersPage() {
               <tbody className="divide-y divide-gray-100">
                 {users.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="px-4 py-8 text-center">
+                    <td colSpan={7} className="px-4 py-8 text-center">
                       <button
                         type="button"
                         onClick={openAddModal}
@@ -253,6 +268,16 @@ export default function UsersPage() {
                         </td>
                         <td className="px-4 py-3 text-xs font-mono text-gray-700">
                           {usr.username}
+                        </td>
+                        <td className="px-4 py-3 text-xs">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-purple-50 text-[#5b189b] font-semibold">
+                            {ROLE_LABELS[usr.role] || usr.role}
+                          </span>
+                          {usr.stationCode && (
+                            <span className="ml-1.5 text-[11px] font-mono text-gray-500">
+                              [{usr.stationCode}]
+                            </span>
+                          )}
                         </td>
                         <td className="px-4 py-3 text-xs text-gray-400 font-mono">
                           ••••••••
@@ -403,6 +428,54 @@ export default function UsersPage() {
                   </button>
                 </div>
               </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+                  Role <span className="text-rose-500">*</span>
+                </label>
+                <select
+                  value={form.role}
+                  onChange={(e) =>
+                    setForm({
+                      ...form,
+                      role: e.target.value,
+                      stationCode:
+                        e.target.value === ROLES.STATION_LEAD
+                          ? form.stationCode
+                          : '',
+                    })
+                  }
+                  className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#4d55f5] focus:bg-white"
+                >
+                  {Object.entries(ROLE_LABELS).map(([roleKey, label]) => (
+                    <option key={roleKey} value={roleKey}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {form.role === ROLES.STATION_LEAD && (
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+                    Service Station
+                  </label>
+                  <select
+                    value={form.stationCode}
+                    onChange={(e) =>
+                      setForm({ ...form, stationCode: e.target.value })
+                    }
+                    className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#4d55f5] focus:bg-white"
+                  >
+                    <option value="">All Service Stations</option>
+                    {serviceStations.map((st) => (
+                      <option key={st.code} value={st.code}>
+                        {st.name} [{st.code}]
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
 
               <div>
                 <label className="block text-xs font-semibold text-gray-700 mb-1.5">

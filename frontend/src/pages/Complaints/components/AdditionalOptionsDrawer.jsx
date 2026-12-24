@@ -9,6 +9,7 @@ import MultiSelectDropdown from '../../../components/common/MultiSelectDropdown'
 export default function AdditionalOptionsDrawer({
   complaint,
   onClose,
+  onSaved,
 }) {
   const { user, hasPermission } = useAuth();
   const {
@@ -79,7 +80,7 @@ export default function AdditionalOptionsDrawer({
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (isSaving) return;
     setIsSaving(true);
@@ -87,7 +88,7 @@ export default function AdditionalOptionsDrawer({
       const station = serviceStations.find(
         (s) => s.code === form.serviceStationCode
       );
-      updateComplaint(
+      await updateComplaint(
         complaint.id,
         {
           ...form,
@@ -96,6 +97,7 @@ export default function AdditionalOptionsDrawer({
         user?.name || 'Admin'
       );
       toast.success(`Updated ${complaint.ticketNumber}`);
+      if (onSaved) onSaved();
       onClose();
     } catch (error) {
       toast.error(error?.message || 'Failed to update complaint.');

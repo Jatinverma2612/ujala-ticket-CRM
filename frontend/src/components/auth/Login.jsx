@@ -1,13 +1,17 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-hot-toast';
 import {
   Shield,
+  Users,
+  Headset,
+  Wrench,
   ArrowLeft,
   Eye,
   EyeOff,
   X,
 } from 'lucide-react';
+import axiosClient from '../../api/axiosClient';
 import { ROLES, useAuth } from '../../context/AuthContext';
 
 const USER_TYPES = [
@@ -17,31 +21,68 @@ const USER_TYPES = [
     description: 'Full system access',
     icon: Shield,
     bg: '#7C3AED',
-    demoUser: 'admin',
+  },
+  {
+    id: ROLES.STATION_LEAD,
+    title: 'Station Lead',
+    description: 'Service station operations',
+    icon: Users,
+    bg: '#0EA5E9',
+  },
+  {
+    id: ROLES.TELECALLER,
+    title: 'Telecaller',
+    description: 'Log & track complaints',
+    icon: Headset,
+    bg: '#10B981',
+  },
+  {
+    id: ROLES.TECHNICIAN,
+    title: 'Field Technician',
+    description: 'Update assigned jobs',
+    icon: Wrench,
+    bg: '#F59E0B',
   },
 ];
 
 export default function Login() {
+  const [availableRoles, setAvailableRoles] = useState([ROLES.SUPER_ADMIN]);
   const [selectedRole, setSelectedRole] = useState(null);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [showForgotModal, setShowForgotModal] = useState(false);
-  const [forgotUsername, setForgotUsername] = useState('');
 
-  const { login, useMock } = useAuth();
+  const { login } = useAuth();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    let active = true;
+    axiosClient
+      .get('/auth/roles')
+      .then((res) => {
+        const serverRoles = res.data?.roles;
+        if (active && Array.isArray(serverRoles) && serverRoles.length > 0) {
+          setAvailableRoles(serverRoles);
+        }
+      })
+      .catch(() => {
+        // Default safely to Admin if roles endpoint is temporarily unreachable
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const visibleUserTypes = USER_TYPES.filter((type) =>
+    availableRoles.includes(type.id)
+  );
 
   const handleSelectRole = (type) => {
     setSelectedRole(type);
-    if (useMock) {
-      setUsername(type.demoUser);
-      setPassword('ujala@1234');
-    } else {
-      setUsername('');
-      setPassword('');
-    }
+    setUsername('');
+    setPassword('');
   };
 
   const handleSubmit = async (e) => {
@@ -71,14 +112,6 @@ export default function Login() {
     } finally {
       setSubmitting(false);
     }
-  };
-
-  const handleForgotSubmit = (e) => {
-    e.preventDefault();
-    if (!forgotUsername.trim()) return;
-    toast.success('Password reset request forwarded to Super Admin');
-    setForgotUsername('');
-    setShowForgotModal(false);
   };
 
   return (
@@ -125,7 +158,7 @@ export default function Login() {
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {USER_TYPES.map((type) => {
+                {visibleUserTypes.map((type) => {
                   const Icon = type.icon;
                   return (
                     <button
@@ -171,14 +204,6 @@ export default function Login() {
                   </p>
                 </div>
               </div>
-
-              {useMock && (
-                <div className="mb-5 px-4 py-3 rounded-xl bg-purple-50 border border-purple-200 text-xs text-purple-900">
-                  <span className="font-semibold">Frontend Preview Mode:</span>{' '}
-                  Demo credentials are prefilled so you can explore this role
-                  immediately.
-                </div>
-              )}
 
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div>
@@ -254,51 +279,37 @@ export default function Login() {
         </div>
       </div>
 
-      {/* Forgot Password Modal */}
+      {/* Forgot Password Info Modal */}
       {showForgotModal && (
         <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-xl p-6 w-full max-w-md shadow-xl">
             <div className="flex justify-between items-center mb-4">
               <h3 className="text-lg font-semibold text-gray-900">
-                Request Password Reset
+                Password Reset Help
               </h3>
               <button
                 type="button"
                 onClick={() => setShowForgotModal(false)}
                 className="text-gray-400 hover:text-gray-600 cursor-pointer"
+                aria-label="Close modal"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <p className="text-sm text-gray-600 mb-4">
-              Enter your username to notify the Super Admin to reset your access
-              credentials.
+            <p className="text-sm text-gray-600 mb-5">
+              For security, passwords are reset directly by your Super Admin
+              from <strong>Users &rarr; Reset Password</strong>. Please contact
+              your administrator with your username to receive a new password.
             </p>
-            <form onSubmit={handleForgotSubmit}>
-              <input
-                type="text"
-                value={forgotUsername}
-                onChange={(e) => setForgotUsername(e.target.value)}
-                placeholder="Enter your username"
-                className="w-full px-4 py-2.5 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#4d55f5] mb-4"
-                required
-              />
-              <div className="flex justify-end gap-3">
-                <button
-                  type="button"
-                  onClick={() => setShowForgotModal(false)}
-                  className="px-4 py-2 border border-gray-300 text-gray-700 rounded-xl hover:bg-gray-50 text-sm font-medium cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="px-4 py-2 bg-[#4d55f5] hover:bg-[#3d45e5] text-white rounded-xl text-sm font-medium cursor-pointer"
-                >
-                  Send Request
-                </button>
-              </div>
-            </form>
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={() => setShowForgotModal(false)}
+                className="px-4 py-2 bg-[#4d55f5] hover:bg-[#3d45e5] text-white rounded-xl text-sm font-medium cursor-pointer"
+              >
+                Close
+              </button>
+            </div>
           </div>
         </div>
       )}

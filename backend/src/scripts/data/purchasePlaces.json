@@ -1,0 +1,3896 @@
+[
+  {
+    "srNo": 1,
+    "name": "RAJ ELECTRICALS & SANITARY STORE",
+    "code": "25552",
+    "date": "18-12-2026 17:34:38 PM"
+  },
+  {
+    "srNo": 2,
+    "name": "GUPTA H/W PAINTS & ELECTRICALS STORE",
+    "code": "25545",
+    "date": "18-12-2026 16:24:26 PM"
+  },
+  {
+    "srNo": 3,
+    "name": "J.S PUPMS",
+    "code": "A14523",
+    "date": "15-12-2026 12:12:28 PM"
+  },
+  {
+    "srNo": 4,
+    "name": "MAHENDRA ELECTRICALS",
+    "code": "A02134",
+    "date": "14-12-2026 17:40:12 PM"
+  },
+  {
+    "srNo": 5,
+    "name": "SHREE JI SANITARY STORE",
+    "code": "0121345",
+    "date": "14-12-2026 17:35:00 PM"
+  },
+  {
+    "srNo": 6,
+    "name": "TULARAM PAINTS H/W & SANITARY",
+    "code": "012345",
+    "date": "12-12-2026 17:02:29 PM"
+  },
+  {
+    "srNo": 7,
+    "name": "JAIN PAINTS & HARDWARE",
+    "code": "012456",
+    "date": "12-12-2026 11:45:44 AM"
+  },
+  {
+    "srNo": 8,
+    "name": "M/S JANTA H/W STORE",
+    "code": "012345",
+    "date": "11-12-2026 13:15:26 PM"
+  },
+  {
+    "srNo": 9,
+    "name": "KALKA TRADERS",
+    "code": "012345",
+    "date": "11-12-2026 13:12:49 PM"
+  },
+  {
+    "srNo": 10,
+    "name": "GOEL SANITARY EQUIPS",
+    "code": "012345",
+    "date": "09-12-2026 16:28:47 PM"
+  },
+  {
+    "srNo": 11,
+    "name": "GUPTA SANITARY & H/W STORE",
+    "code": "0121345",
+    "date": "08-12-2026 18:14:11 PM"
+  },
+  {
+    "srNo": 12,
+    "name": "SHREE BALA JI H/W & PAINTS",
+    "code": "012345",
+    "date": "07-12-2026 18:01:54 PM"
+  },
+  {
+    "srNo": 13,
+    "name": "NANI NANA H/W SANITARY STORE",
+    "code": "012345",
+    "date": "07-12-2026 17:57:58 PM"
+  },
+  {
+    "srNo": 14,
+    "name": "NANI NANA H/W SANITARY",
+    "code": "012345",
+    "date": "07-12-2026 17:57:47 PM"
+  },
+  {
+    "srNo": 15,
+    "name": "SHRI JI H/W",
+    "code": "012345",
+    "date": "07-12-2026 17:44:15 PM"
+  },
+  {
+    "srNo": 16,
+    "name": "KAIRA PAINTS H/W & SANITARY H/W",
+    "code": "0012345",
+    "date": "05-12-2026 18:33:16 PM"
+  },
+  {
+    "srNo": 17,
+    "name": "ARYA SANITARY STORE & H/W",
+    "code": "021345",
+    "date": "05-12-2026 18:14:16 PM"
+  },
+  {
+    "srNo": 18,
+    "name": "SHREE KRISHNA H/W PAINTS & ELECTRICAL",
+    "code": "0121341",
+    "date": "04-12-2026 18:25:00 PM"
+  },
+  {
+    "srNo": 19,
+    "name": "SHRI HARI ENTERIPRSES",
+    "code": "123465",
+    "date": "04-12-2026 18:14:26 PM"
+  },
+  {
+    "srNo": 20,
+    "name": "SHREE BALA JEE H//W & SANITARY STORE",
+    "code": "012345",
+    "date": "02-12-2026 17:14:27 PM"
+  },
+  {
+    "srNo": 21,
+    "name": "GOYAL HARDWARE",
+    "code": "0123456",
+    "date": "01-12-2026 15:50:28 PM"
+  },
+  {
+    "srNo": 22,
+    "name": "BS TRADERS",
+    "code": "012345",
+    "date": "28-11-2026 17:17:38 PM"
+  },
+  {
+    "srNo": 23,
+    "name": "MANNAT H/W",
+    "code": "012345",
+    "date": "28-11-2026 17:14:54 PM"
+  },
+  {
+    "srNo": 24,
+    "name": "SHIV SHAKTI ENTERPRISES",
+    "code": "0123456",
+    "date": "27-11-2026 15:38:39 PM"
+  },
+  {
+    "srNo": 25,
+    "name": "KANOJIA ELECTRICAL",
+    "code": "01234",
+    "date": "27-11-2026 15:30:25 PM"
+  },
+  {
+    "srNo": 26,
+    "name": "AKSHAY BUILDER STORE",
+    "code": "POI123",
+    "date": "26-11-2026 17:23:57 PM"
+  },
+  {
+    "srNo": 27,
+    "name": "SHREE H/W & SANITARY STORE",
+    "code": "AM01234",
+    "date": "26-11-2026 14:57:39 PM"
+  },
+  {
+    "srNo": 28,
+    "name": "SHREE GURU KIRPA SANITARY STORE",
+    "code": "250153",
+    "date": "26-11-2026 13:42:13 PM"
+  },
+  {
+    "srNo": 29,
+    "name": "DHRUV TRADER/ RK ELECTRICAL",
+    "code": "MJH124",
+    "date": "25-11-2026 17:39:41 PM"
+  },
+  {
+    "srNo": 30,
+    "name": "SAHU ELECTRICAL",
+    "code": "AM0123",
+    "date": "25-11-2026 17:15:46 PM"
+  },
+  {
+    "srNo": 31,
+    "name": "SHREE SHYAM SANITARY STORE",
+    "code": "MN0123",
+    "date": "25-11-2026 16:28:28 PM"
+  },
+  {
+    "srNo": 32,
+    "name": "SHREE SHAYAM SANITARY STORE",
+    "code": "012345",
+    "date": "25-11-2026 16:17:29 PM"
+  },
+  {
+    "srNo": 33,
+    "name": "JUNEJA H/W PAINTS& SANITARY STORE",
+    "code": "123456",
+    "date": "24-11-2026 17:45:30 PM"
+  },
+  {
+    "srNo": 34,
+    "name": "DELHI PIPE HOUSE",
+    "code": "0123456",
+    "date": "24-11-2026 15:24:09 PM"
+  },
+  {
+    "srNo": 35,
+    "name": "MANVI H/W STORE",
+    "code": "012345",
+    "date": "24-11-2026 12:41:53 PM"
+  },
+  {
+    "srNo": 36,
+    "name": "RAVI ELECTRICALS",
+    "code": "25185",
+    "date": "23-11-2026 17:05:26 PM"
+  },
+  {
+    "srNo": 37,
+    "name": "AAKASH SANITARY & H/W STORE",
+    "code": "1234565",
+    "date": "23-11-2026 16:02:26 PM"
+  },
+  {
+    "srNo": 38,
+    "name": "KHOSLA HOME SOLUTION",
+    "code": "0123456",
+    "date": "23-11-2026 14:43:30 PM"
+  },
+  {
+    "srNo": 39,
+    "name": "INDIA SALES",
+    "code": "012345",
+    "date": "21-11-2026 12:40:06 PM"
+  },
+  {
+    "srNo": 40,
+    "name": "DEV TRADERS",
+    "code": "012345",
+    "date": "21-11-2026 12:31:45 PM"
+  },
+  {
+    "srNo": 41,
+    "name": "GANPATI SANITARY",
+    "code": "021345",
+    "date": "21-11-2026 12:28:25 PM"
+  },
+  {
+    "srNo": 42,
+    "name": "HANU TRADING CO",
+    "code": "12345",
+    "date": "20-11-2026 18:17:08 PM"
+  },
+  {
+    "srNo": 43,
+    "name": "ALOK H/W SANITARY & ELECTRICAL STORE",
+    "code": "0123456",
+    "date": "20-11-2026 18:08:35 PM"
+  },
+  {
+    "srNo": 44,
+    "name": "SHRI SHYAM TRADERS CO.",
+    "code": "012345",
+    "date": "20-11-2026 16:13:05 PM"
+  },
+  {
+    "srNo": 45,
+    "name": "SHREE KRISHNA H/W",
+    "code": "256748",
+    "date": "20-11-2026 15:41:06 PM"
+  },
+  {
+    "srNo": 46,
+    "name": "BALA JI SANITARY & PAINTS STORE",
+    "code": "1213456",
+    "date": "20-11-2026 14:21:59 PM"
+  },
+  {
+    "srNo": 47,
+    "name": "CHAURASIA H/W",
+    "code": "012345",
+    "date": "20-11-2026 13:03:50 PM"
+  },
+  {
+    "srNo": 48,
+    "name": "JAI AMBE ELECTRICALS & HW",
+    "code": "021345",
+    "date": "20-11-2026 11:56:41 AM"
+  },
+  {
+    "srNo": 49,
+    "name": "SHYAM TRADING CO",
+    "code": "0214563",
+    "date": "19-11-2026 16:58:40 PM"
+  },
+  {
+    "srNo": 50,
+    "name": "SAGAR TRADERS H/W & ELECTRICALS",
+    "code": "012456",
+    "date": "19-11-2026 16:52:49 PM"
+  },
+  {
+    "srNo": 51,
+    "name": "BALA JI TRADERS & BOARING HOUSE",
+    "code": "0121345",
+    "date": "19-11-2026 16:30:12 PM"
+  },
+  {
+    "srNo": 52,
+    "name": "SHREE SHYAM H/W & ELECTRICAL PAINTS",
+    "code": "021345",
+    "date": "19-11-2026 16:10:00 PM"
+  },
+  {
+    "srNo": 53,
+    "name": "MANJU ELECTRICAL",
+    "code": "012345",
+    "date": "19-11-2026 15:51:47 PM"
+  },
+  {
+    "srNo": 54,
+    "name": "VIJAYJI MOTOR PUMPS",
+    "code": "012345",
+    "date": "19-11-2026 15:05:28 PM"
+  },
+  {
+    "srNo": 55,
+    "name": "NITISH TRADING CO",
+    "code": "123456",
+    "date": "17-11-2026 18:30:11 PM"
+  },
+  {
+    "srNo": 56,
+    "name": "HARYANA TRADING CO.",
+    "code": "012345",
+    "date": "17-11-2026 15:33:54 PM"
+  },
+  {
+    "srNo": 57,
+    "name": "SHRI DURGA PAINTS H/W",
+    "code": "023456",
+    "date": "17-11-2026 14:02:23 PM"
+  },
+  {
+    "srNo": 58,
+    "name": "GYAN H/W & PAINTS SANITARY STORE",
+    "code": "012345",
+    "date": "07-11-2026 16:12:35 PM"
+  },
+  {
+    "srNo": 59,
+    "name": "GOYAL SANITARY",
+    "code": "012134",
+    "date": "07-11-2026 16:03:19 PM"
+  },
+  {
+    "srNo": 60,
+    "name": "SHRI BALAJI ELECTRICAL",
+    "code": "021345",
+    "date": "06-11-2026 17:42:51 PM"
+  },
+  {
+    "srNo": 61,
+    "name": "BHANDARI SANITARY & H/W",
+    "code": "012345",
+    "date": "06-11-2026 17:32:38 PM"
+  },
+  {
+    "srNo": 62,
+    "name": "KHANNA ENTERPRISES",
+    "code": "021345",
+    "date": "06-11-2026 17:12:06 PM"
+  },
+  {
+    "srNo": 63,
+    "name": "EXCEL SERV & CO",
+    "code": "012345",
+    "date": "05-11-2026 18:04:14 PM"
+  },
+  {
+    "srNo": 64,
+    "name": "SUPER POWER ENERGY",
+    "code": "11111",
+    "date": "05-11-2026 17:45:25 PM"
+  },
+  {
+    "srNo": 65,
+    "name": "MAHADEV SANITARYH & TOOLS",
+    "code": "01245",
+    "date": "05-11-2026 17:40:19 PM"
+  },
+  {
+    "srNo": 66,
+    "name": "M.K TRADERS",
+    "code": "012345",
+    "date": "05-11-2026 17:32:07 PM"
+  },
+  {
+    "srNo": 67,
+    "name": "OM SANITARY & H/W STORE",
+    "code": "012345",
+    "date": "05-11-2026 16:53:49 PM"
+  },
+  {
+    "srNo": 68,
+    "name": "A NEW NARULA BORING",
+    "code": "0123455",
+    "date": "05-11-2026 16:48:38 PM"
+  },
+  {
+    "srNo": 69,
+    "name": "M/S GUPTA TRADERS",
+    "code": "02315",
+    "date": "05-11-2026 16:27:59 PM"
+  },
+  {
+    "srNo": 70,
+    "name": "BABA BARFANI TRADING CO",
+    "code": "254864",
+    "date": "05-11-2026 16:04:59 PM"
+  },
+  {
+    "srNo": 71,
+    "name": "SHREE SHAKUN ELECTRIC CO.",
+    "code": "21456",
+    "date": "04-11-2026 17:33:30 PM"
+  },
+  {
+    "srNo": 72,
+    "name": "PARAS TRADERS",
+    "code": "012345",
+    "date": "04-11-2026 17:30:43 PM"
+  },
+  {
+    "srNo": 73,
+    "name": "GUPTA H/W & PAINTS",
+    "code": "012345",
+    "date": "04-11-2026 16:49:24 PM"
+  },
+  {
+    "srNo": 74,
+    "name": "LUCKY H/W & SANITARY",
+    "code": "012345",
+    "date": "04-11-2026 16:38:43 PM"
+  },
+  {
+    "srNo": 75,
+    "name": "MITTAL PAINTS & H/W STORE",
+    "code": "00000",
+    "date": "04-11-2026 15:42:57 PM"
+  },
+  {
+    "srNo": 76,
+    "name": "GOYAL ELECTRICALS & H/W STORE",
+    "code": "012345",
+    "date": "04-11-2026 15:01:53 PM"
+  },
+  {
+    "srNo": 77,
+    "name": "SHIV SHAKTI TRADING COMPANY",
+    "code": "012345",
+    "date": "03-11-2026 17:35:19 PM"
+  },
+  {
+    "srNo": 78,
+    "name": "DURGESH PAINTS H/W SANITARY STORE",
+    "code": "012345",
+    "date": "03-11-2026 17:31:38 PM"
+  },
+  {
+    "srNo": 79,
+    "name": "SHREE KRISHNA TRADING COMPANY",
+    "code": "021345",
+    "date": "03-11-2026 17:18:39 PM"
+  },
+  {
+    "srNo": 80,
+    "name": "BALA JI TRADERS",
+    "code": "045632",
+    "date": "03-11-2026 15:33:38 PM"
+  },
+  {
+    "srNo": 81,
+    "name": "UMESH ELECTRICAL",
+    "code": "012345",
+    "date": "03-11-2026 15:25:45 PM"
+  },
+  {
+    "srNo": 82,
+    "name": "D.S HARDWARE",
+    "code": "012345",
+    "date": "31-10-2026 11:55:21 AM"
+  },
+  {
+    "srNo": 83,
+    "name": "BANSAL TRADING CO.",
+    "code": "012345",
+    "date": "30-10-2026 18:03:12 PM"
+  },
+  {
+    "srNo": 84,
+    "name": "R.K SANITARY & H/W STORE",
+    "code": "0121345",
+    "date": "30-10-2026 15:45:11 PM"
+  },
+  {
+    "srNo": 85,
+    "name": "M.K ELECTRICALS",
+    "code": "012345",
+    "date": "30-10-2026 11:48:03 AM"
+  },
+  {
+    "srNo": 86,
+    "name": "VIJAY SANITARY STORE",
+    "code": "012345",
+    "date": "29-10-2026 15:55:46 PM"
+  },
+  {
+    "srNo": 87,
+    "name": "UNITED PUMPS & ALLIED CO.",
+    "code": "012345",
+    "date": "29-10-2026 13:26:18 PM"
+  },
+  {
+    "srNo": 88,
+    "name": "SHRI LAXMI H/W & TRADERS",
+    "code": "012345",
+    "date": "28-10-2026 12:57:56 PM"
+  },
+  {
+    "srNo": 89,
+    "name": "OM HARDWARE AND SANITARY",
+    "code": "02134",
+    "date": "26-10-2026 16:18:13 PM"
+  },
+  {
+    "srNo": 90,
+    "name": "MANJEET ENGINEERING WORKS",
+    "code": "012345",
+    "date": "26-10-2026 14:06:49 PM"
+  },
+  {
+    "srNo": 91,
+    "name": "GARG H/W",
+    "code": "24694",
+    "date": "24-10-2026 13:51:43 PM"
+  },
+  {
+    "srNo": 92,
+    "name": "TYAGI H/W",
+    "code": "24686",
+    "date": "24-10-2026 13:20:36 PM"
+  },
+  {
+    "srNo": 93,
+    "name": "SHIV SHAMBHU SANITARY",
+    "code": "24674",
+    "date": "24-10-2026 12:16:25 PM"
+  },
+  {
+    "srNo": 94,
+    "name": "M/S PARAS STEEL H/W, SANITARY",
+    "code": "012345",
+    "date": "23-10-2026 17:54:07 PM"
+  },
+  {
+    "srNo": 95,
+    "name": "TANISH HARDWARE",
+    "code": "012345",
+    "date": "23-10-2026 17:42:50 PM"
+  },
+  {
+    "srNo": 96,
+    "name": "T.R. TRADERS",
+    "code": "24639",
+    "date": "22-10-2026 22:54:31 PM"
+  },
+  {
+    "srNo": 97,
+    "name": "NASEEM H/W",
+    "code": "0123485",
+    "date": "17-10-2026 17:34:55 PM"
+  },
+  {
+    "srNo": 98,
+    "name": "JAIN PAINTS H/W & ELECTRICALS",
+    "code": "21456",
+    "date": "17-10-2026 16:48:32 PM"
+  },
+  {
+    "srNo": 99,
+    "name": "M/S CLASSIC SANITARY & H/W",
+    "code": "012345",
+    "date": "17-10-2026 16:34:56 PM"
+  },
+  {
+    "srNo": 100,
+    "name": "NEW MAHALAXMI SANITARY & H/W STORE",
+    "code": "012345",
+    "date": "17-10-2026 16:19:36 PM"
+  },
+  {
+    "srNo": 101,
+    "name": "SHEETAL PUMPS SANITARY STORE",
+    "code": "24564",
+    "date": "16-10-2026 19:08:50 PM"
+  },
+  {
+    "srNo": 102,
+    "name": "SHEETAL PUMPS & MACHINERY STORE",
+    "code": "012345",
+    "date": "16-10-2026 17:46:01 PM"
+  },
+  {
+    "srNo": 103,
+    "name": "SHIV SHAKTI SANITARY & H/W STORE",
+    "code": "012345",
+    "date": "15-10-2026 14:44:53 PM"
+  },
+  {
+    "srNo": 104,
+    "name": "SHUBHAM SANITARY H/W, PAINTS HOUSE",
+    "code": "012345",
+    "date": "15-10-2026 14:41:44 PM"
+  },
+  {
+    "srNo": 105,
+    "name": "SHAKH STORE",
+    "code": "012345",
+    "date": "14-10-2026 17:53:31 PM"
+  },
+  {
+    "srNo": 106,
+    "name": "ASHOK H/W",
+    "code": "012345",
+    "date": "14-10-2026 14:19:42 PM"
+  },
+  {
+    "srNo": 107,
+    "name": "JUNEJA H/W",
+    "code": "24529",
+    "date": "13-10-2026 20:49:57 PM"
+  },
+  {
+    "srNo": 108,
+    "name": "DASMESH SANITARY WORKS",
+    "code": "24513",
+    "date": "13-10-2026 17:42:58 PM"
+  },
+  {
+    "srNo": 109,
+    "name": "JINDAL ELECTRIC HOME",
+    "code": "09876",
+    "date": "11-10-2026 17:45:00 PM"
+  },
+  {
+    "srNo": 110,
+    "name": "PRATIBHA TRADING CO.",
+    "code": "09876",
+    "date": "11-10-2026 17:33:16 PM"
+  },
+  {
+    "srNo": 111,
+    "name": "KUMAR PUMPS & PIPES",
+    "code": "09876",
+    "date": "11-10-2026 17:18:02 PM"
+  },
+  {
+    "srNo": 112,
+    "name": "ARIHANT SANITARY STORE",
+    "code": "09876",
+    "date": "11-10-2026 17:03:10 PM"
+  },
+  {
+    "srNo": 113,
+    "name": "SAHIL MOTORS",
+    "code": "09876",
+    "date": "11-10-2026 16:31:17 PM"
+  },
+  {
+    "srNo": 114,
+    "name": "TEJAS PUMP",
+    "code": "0987",
+    "date": "11-10-2026 16:23:39 PM"
+  },
+  {
+    "srNo": 115,
+    "name": "CHANANA ELECTRIC COMPANY",
+    "code": "12345",
+    "date": "10-10-2026 15:53:32 PM"
+  },
+  {
+    "srNo": 116,
+    "name": "DAWN ELECTRICALS",
+    "code": "012345",
+    "date": "10-10-2026 12:28:00 PM"
+  },
+  {
+    "srNo": 117,
+    "name": "DELITE ENTERPRISES",
+    "code": "012345",
+    "date": "10-10-2026 12:08:54 PM"
+  },
+  {
+    "srNo": 118,
+    "name": "Siya Aggarwal Electrical & Paints",
+    "code": "Siya",
+    "date": "10-10-2026 09:46:57 AM"
+  },
+  {
+    "srNo": 119,
+    "name": "BHARAT SANITARY & MOTOR",
+    "code": "012354",
+    "date": "07-10-2026 11:47:14 AM"
+  },
+  {
+    "srNo": 120,
+    "name": "SHREE SHAYAM SAAWARIYA PAINTS & SANITARY",
+    "code": "012345",
+    "date": "06-10-2026 18:14:43 PM"
+  },
+  {
+    "srNo": 121,
+    "name": "NTC H/W",
+    "code": "013234",
+    "date": "06-10-2026 18:11:01 PM"
+  },
+  {
+    "srNo": 122,
+    "name": "KUMAR H/W & SANITARY STORE",
+    "code": "012345",
+    "date": "06-10-2026 18:07:07 PM"
+  },
+  {
+    "srNo": 123,
+    "name": "MALIK H/W PAINTS & E;ECTRICALS",
+    "code": "012345",
+    "date": "06-10-2026 18:03:46 PM"
+  },
+  {
+    "srNo": 124,
+    "name": "AGGARWAL TRADING COMPANY",
+    "code": "01234",
+    "date": "06-10-2026 17:32:23 PM"
+  },
+  {
+    "srNo": 125,
+    "name": "SINGH ELECTRICAL",
+    "code": "012345",
+    "date": "06-10-2026 15:37:22 PM"
+  },
+  {
+    "srNo": 126,
+    "name": "ARORA SONS",
+    "code": "24357",
+    "date": "05-10-2026 19:09:55 PM"
+  },
+  {
+    "srNo": 127,
+    "name": "SHIV ELECTRICALS & STATIONERS",
+    "code": "24352",
+    "date": "05-10-2026 18:45:53 PM"
+  },
+  {
+    "srNo": 128,
+    "name": "M/S SHREE BALJEET H/W SANITARY",
+    "code": "24351",
+    "date": "05-10-2026 18:40:16 PM"
+  },
+  {
+    "srNo": 129,
+    "name": "AARADHYA TRADERS",
+    "code": "24329",
+    "date": "05-10-2026 12:03:49 PM"
+  },
+  {
+    "srNo": 130,
+    "name": "RAJ TRADING CO.",
+    "code": "24328",
+    "date": "05-10-2026 11:58:26 AM"
+  },
+  {
+    "srNo": 131,
+    "name": "KHANNA H/W",
+    "code": "012345",
+    "date": "01-10-2026 17:16:32 PM"
+  },
+  {
+    "srNo": 132,
+    "name": "BANSAL PAINTS & H/W",
+    "code": "0123456",
+    "date": "01-10-2026 17:00:40 PM"
+  },
+  {
+    "srNo": 133,
+    "name": "VATS H/W & SANITATION",
+    "code": "012345",
+    "date": "01-10-2026 16:58:09 PM"
+  },
+  {
+    "srNo": 134,
+    "name": "D.S ENTERPRISES",
+    "code": "1234563",
+    "date": "01-10-2026 16:47:35 PM"
+  },
+  {
+    "srNo": 135,
+    "name": "EKTA ELECTRICAL COMPANY",
+    "code": "012345",
+    "date": "01-10-2026 16:24:36 PM"
+  },
+  {
+    "srNo": 136,
+    "name": "SHRI BANKEY BIHARI SANITARY H/W & PAINTS",
+    "code": "012345",
+    "date": "01-10-2026 13:52:19 PM"
+  },
+  {
+    "srNo": 137,
+    "name": "TILES SANITARY HOUSE",
+    "code": "012345",
+    "date": "01-10-2026 13:35:03 PM"
+  },
+  {
+    "srNo": 138,
+    "name": "Rai Mandoli",
+    "code": "24261",
+    "date": "29-09-2026 19:00:49 PM"
+  },
+  {
+    "srNo": 139,
+    "name": "VASU ENTERPRISES",
+    "code": "01234",
+    "date": "27-09-2026 12:23:05 PM"
+  },
+  {
+    "srNo": 140,
+    "name": "SHRI SHAYAM H/W",
+    "code": "09876",
+    "date": "27-09-2026 11:40:55 AM"
+  },
+  {
+    "srNo": 141,
+    "name": "MAA DURGA H/W",
+    "code": "012345",
+    "date": "27-09-2026 11:25:49 AM"
+  },
+  {
+    "srNo": 142,
+    "name": "SUDHIR TRADERS",
+    "code": "01234",
+    "date": "26-09-2026 13:53:25 PM"
+  },
+  {
+    "srNo": 143,
+    "name": "VANSH ELECTRICAL REPAIRING WORK",
+    "code": "192378",
+    "date": "25-09-2026 15:34:56 PM"
+  },
+  {
+    "srNo": 144,
+    "name": "CHAUHAN H/W PAINTS & SANITARY",
+    "code": "01234",
+    "date": "25-09-2026 14:27:52 PM"
+  },
+  {
+    "srNo": 145,
+    "name": "JAI HIND ELECTRICAL",
+    "code": "12345",
+    "date": "25-09-2026 14:22:04 PM"
+  },
+  {
+    "srNo": 146,
+    "name": "SACHIN PAINTS HARDWARE",
+    "code": "012345",
+    "date": "25-09-2026 14:03:46 PM"
+  },
+  {
+    "srNo": 147,
+    "name": "RAJENDRA SINGH & OMBIR SINGH MOTORS",
+    "code": "012345",
+    "date": "24-09-2026 15:46:25 PM"
+  },
+  {
+    "srNo": 148,
+    "name": "ARYA FILTER HOUSE",
+    "code": "0123245",
+    "date": "24-09-2026 14:19:03 PM"
+  },
+  {
+    "srNo": 149,
+    "name": "SHRI SHIV SANITARY & PAINTS STORE",
+    "code": "012345",
+    "date": "24-09-2026 13:25:28 PM"
+  },
+  {
+    "srNo": 150,
+    "name": "MOHD. ISLAM ELECTRIC H/W",
+    "code": "012345",
+    "date": "24-09-2026 13:21:57 PM"
+  },
+  {
+    "srNo": 151,
+    "name": "GOPINATH SANITATION",
+    "code": "012345",
+    "date": "24-09-2026 12:50:52 PM"
+  },
+  {
+    "srNo": 152,
+    "name": "SHIVAM TRADING CO.",
+    "code": "012345",
+    "date": "24-09-2026 12:26:37 PM"
+  },
+  {
+    "srNo": 153,
+    "name": "GUPTA PAINTS & H/W",
+    "code": "012345",
+    "date": "24-09-2026 11:56:49 AM"
+  },
+  {
+    "srNo": 154,
+    "name": "SHIV SHAKTI TRADERS",
+    "code": "02125",
+    "date": "23-09-2026 15:05:47 PM"
+  },
+  {
+    "srNo": 155,
+    "name": "A.S H/W",
+    "code": "012345",
+    "date": "22-09-2026 18:06:12 PM"
+  },
+  {
+    "srNo": 156,
+    "name": "MIGHLANI H/W STORE",
+    "code": "123456",
+    "date": "21-09-2026 17:04:33 PM"
+  },
+  {
+    "srNo": 157,
+    "name": "MONIKA H/W PAINTS & SANITARY",
+    "code": "123456",
+    "date": "21-09-2026 16:44:36 PM"
+  },
+  {
+    "srNo": 158,
+    "name": "MAA DURGA BUILDING MATERIALS",
+    "code": "12345",
+    "date": "21-09-2026 16:28:02 PM"
+  },
+  {
+    "srNo": 159,
+    "name": "TYAGI ELECTRICALS",
+    "code": "012345",
+    "date": "19-09-2026 17:47:25 PM"
+  },
+  {
+    "srNo": 160,
+    "name": "AGGARWAL PAINTS & H/W",
+    "code": "012345",
+    "date": "19-09-2026 17:38:44 PM"
+  },
+  {
+    "srNo": 161,
+    "name": "CHANNA ELECTRIC CO.",
+    "code": "012345",
+    "date": "19-09-2026 17:34:08 PM"
+  },
+  {
+    "srNo": 162,
+    "name": "SHRI GURU KIRPA",
+    "code": "012345",
+    "date": "19-09-2026 17:31:22 PM"
+  },
+  {
+    "srNo": 163,
+    "name": "KALRA PAINTS H/W & SANITARY STORE",
+    "code": "012345",
+    "date": "19-09-2026 17:14:07 PM"
+  },
+  {
+    "srNo": 164,
+    "name": "V.S H/W & SANITARY STORE",
+    "code": "012345",
+    "date": "18-09-2026 17:34:06 PM"
+  },
+  {
+    "srNo": 165,
+    "name": "KRISHNA BORING & INVERTER HOUSE",
+    "code": "012345",
+    "date": "18-09-2026 16:39:55 PM"
+  },
+  {
+    "srNo": 166,
+    "name": "VARDHMAN SANITARY & H/W STORE",
+    "code": "012345",
+    "date": "18-09-2026 16:36:32 PM"
+  },
+  {
+    "srNo": 167,
+    "name": "BALAJI TRADERS & BORING HOUSE",
+    "code": "01234",
+    "date": "18-09-2026 13:16:14 PM"
+  },
+  {
+    "srNo": 168,
+    "name": "CHAWLA SANITARY",
+    "code": "012345",
+    "date": "18-09-2026 12:25:11 PM"
+  },
+  {
+    "srNo": 169,
+    "name": "SHRI ATIVEER SANITARY",
+    "code": "123456",
+    "date": "17-09-2026 16:45:14 PM"
+  },
+  {
+    "srNo": 170,
+    "name": "GURU NANAK H/W STORE",
+    "code": "123456",
+    "date": "17-09-2026 16:40:20 PM"
+  },
+  {
+    "srNo": 171,
+    "name": "NEW RAHUL SANITARY STORE",
+    "code": "123456",
+    "date": "17-09-2026 15:06:12 PM"
+  },
+  {
+    "srNo": 172,
+    "name": "BUILD HOME",
+    "code": "12345",
+    "date": "17-09-2026 14:53:29 PM"
+  },
+  {
+    "srNo": 173,
+    "name": "SHARMA HARDWARE",
+    "code": "12345",
+    "date": "17-09-2026 14:33:37 PM"
+  },
+  {
+    "srNo": 174,
+    "name": "BS TRADERS SANITARY & H/W",
+    "code": "12345",
+    "date": "17-09-2026 14:26:03 PM"
+  },
+  {
+    "srNo": 175,
+    "name": "SHAKYA ELECTRICALS",
+    "code": "123456",
+    "date": "17-09-2026 13:38:51 PM"
+  },
+  {
+    "srNo": 176,
+    "name": "SAINI ENGINEERS",
+    "code": "12345",
+    "date": "17-09-2026 13:21:53 PM"
+  },
+  {
+    "srNo": 177,
+    "name": "AGGARWAL H/W AND ELECTRICAL",
+    "code": "0112345",
+    "date": "16-09-2026 16:36:17 PM"
+  },
+  {
+    "srNo": 178,
+    "name": "CHOUDHARY H/W",
+    "code": "012345",
+    "date": "16-09-2026 16:33:07 PM"
+  },
+  {
+    "srNo": 179,
+    "name": "AGGARWAL ELECTRICAL",
+    "code": "012345",
+    "date": "15-09-2026 18:06:20 PM"
+  },
+  {
+    "srNo": 180,
+    "name": "HARIYANA TRADING COMPANY",
+    "code": "012345",
+    "date": "15-09-2026 17:49:44 PM"
+  },
+  {
+    "srNo": 181,
+    "name": "CHAWLA H/W & PAINTS",
+    "code": "12345",
+    "date": "15-09-2026 17:34:17 PM"
+  },
+  {
+    "srNo": 182,
+    "name": "RAJA SANITARY STORE",
+    "code": "D124",
+    "date": "15-09-2026 17:29:14 PM"
+  },
+  {
+    "srNo": 183,
+    "name": "CHAUHAN TRADERS & MOTORS",
+    "code": "65498",
+    "date": "15-09-2026 17:17:26 PM"
+  },
+  {
+    "srNo": 184,
+    "name": "ARYA H/W & SANITARY",
+    "code": "012345",
+    "date": "15-09-2026 17:11:56 PM"
+  },
+  {
+    "srNo": 185,
+    "name": "JAIN H/W AND SANITARY",
+    "code": "012345",
+    "date": "14-09-2026 17:55:00 PM"
+  },
+  {
+    "srNo": 186,
+    "name": "GOYAL PAINTS & H/W STORE",
+    "code": "01234",
+    "date": "14-09-2026 17:33:23 PM"
+  },
+  {
+    "srNo": 187,
+    "name": "SATISH SUBMERSIBLE REPAIRING & BOARING CENTRE",
+    "code": "012345",
+    "date": "14-09-2026 16:55:56 PM"
+  },
+  {
+    "srNo": 188,
+    "name": "JAI DURGA PAINTS H/W STORE",
+    "code": "012345",
+    "date": "13-09-2026 15:55:57 PM"
+  },
+  {
+    "srNo": 189,
+    "name": "SK H/W",
+    "code": "012345",
+    "date": "13-09-2026 15:48:33 PM"
+  },
+  {
+    "srNo": 190,
+    "name": "VISHAL H/W & PAINTS",
+    "code": "01234",
+    "date": "13-09-2026 15:43:52 PM"
+  },
+  {
+    "srNo": 191,
+    "name": "M/S ANIL PAINTS H/W & SANITARY",
+    "code": "12345",
+    "date": "12-09-2026 16:54:34 PM"
+  },
+  {
+    "srNo": 192,
+    "name": "SAKSHI SANITARY STORE",
+    "code": "00123",
+    "date": "12-09-2026 16:33:21 PM"
+  },
+  {
+    "srNo": 193,
+    "name": "MAA VAISHNO ELECTRICAL & SANITARY",
+    "code": "012345",
+    "date": "12-09-2026 15:57:35 PM"
+  },
+  {
+    "srNo": 194,
+    "name": "NAGAR ELECTRICAL",
+    "code": "012345",
+    "date": "11-09-2026 18:01:00 PM"
+  },
+  {
+    "srNo": 195,
+    "name": "MALIK HARDWARE",
+    "code": "012345",
+    "date": "11-09-2026 17:34:58 PM"
+  },
+  {
+    "srNo": 196,
+    "name": "SHIV TRADING COMPANY",
+    "code": "12345",
+    "date": "11-09-2026 17:28:09 PM"
+  },
+  {
+    "srNo": 197,
+    "name": "SHRI KRISHNA ENTERPRISES",
+    "code": "012345",
+    "date": "11-09-2026 14:22:34 PM"
+  },
+  {
+    "srNo": 198,
+    "name": "OM SANITARY STORE",
+    "code": "12345",
+    "date": "11-09-2026 13:49:40 PM"
+  },
+  {
+    "srNo": 199,
+    "name": "DEV SANITARY & H/W STORE",
+    "code": "12345",
+    "date": "11-09-2026 12:54:51 PM"
+  },
+  {
+    "srNo": 200,
+    "name": "ANSH BUILDER STORE",
+    "code": "12345",
+    "date": "11-09-2026 11:57:01 AM"
+  },
+  {
+    "srNo": 201,
+    "name": "PANDIT PLUMBER CENTRE",
+    "code": "12345",
+    "date": "10-09-2026 17:56:39 PM"
+  },
+  {
+    "srNo": 202,
+    "name": "SACHIN HARDWARE STORE",
+    "code": "12345",
+    "date": "10-09-2026 17:02:50 PM"
+  },
+  {
+    "srNo": 203,
+    "name": "A NARULA SANITARY TRADERS",
+    "code": "12345",
+    "date": "10-09-2026 14:42:45 PM"
+  },
+  {
+    "srNo": 204,
+    "name": "MUKESH HARDWARE",
+    "code": "12345",
+    "date": "10-09-2026 14:33:26 PM"
+  },
+  {
+    "srNo": 205,
+    "name": "SHREE SHAYAM H/W",
+    "code": "12345",
+    "date": "10-09-2026 14:01:45 PM"
+  },
+  {
+    "srNo": 206,
+    "name": "VARTMAN H/W",
+    "code": "12345",
+    "date": "10-09-2026 13:34:31 PM"
+  },
+  {
+    "srNo": 207,
+    "name": "SHRI BALAJI PAINTS AND SANITARY H/W",
+    "code": "12345",
+    "date": "09-09-2026 17:08:24 PM"
+  },
+  {
+    "srNo": 208,
+    "name": "PAWAN MOTORS",
+    "code": "12345",
+    "date": "08-09-2026 16:24:56 PM"
+  },
+  {
+    "srNo": 209,
+    "name": "HOME SERVICES",
+    "code": "12345",
+    "date": "08-09-2026 16:21:52 PM"
+  },
+  {
+    "srNo": 210,
+    "name": "MAHARAJA BUILDERS",
+    "code": "12345",
+    "date": "07-09-2026 17:53:03 PM"
+  },
+  {
+    "srNo": 211,
+    "name": "SHRI JAGGANATH SANITARY STORE",
+    "code": "12345",
+    "date": "07-09-2026 17:19:20 PM"
+  },
+  {
+    "srNo": 212,
+    "name": "VINOD ELECTRIC TRADING",
+    "code": "11234",
+    "date": "07-09-2026 17:12:40 PM"
+  },
+  {
+    "srNo": 213,
+    "name": "RAKESH SANITARY",
+    "code": "12345",
+    "date": "07-09-2026 16:45:47 PM"
+  },
+  {
+    "srNo": 214,
+    "name": "SHRI MAHALAXMI H/W & TRADERS",
+    "code": "12345",
+    "date": "07-09-2026 16:29:38 PM"
+  },
+  {
+    "srNo": 215,
+    "name": "AGGARWAL TRADERS",
+    "code": "012345",
+    "date": "07-09-2026 14:54:09 PM"
+  },
+  {
+    "srNo": 216,
+    "name": "SHIV SHAKTI ELECTRICALS",
+    "code": "12345",
+    "date": "05-09-2026 16:01:32 PM"
+  },
+  {
+    "srNo": 217,
+    "name": "RAM ELECTRICAL",
+    "code": "12345",
+    "date": "05-09-2026 13:27:49 PM"
+  },
+  {
+    "srNo": 218,
+    "name": "KHALSA ELECTRICAL WORKS",
+    "code": "12345",
+    "date": "05-09-2026 11:52:23 AM"
+  },
+  {
+    "srNo": 219,
+    "name": "RAJA HARDWARE",
+    "code": "12345",
+    "date": "04-09-2026 13:46:28 PM"
+  },
+  {
+    "srNo": 220,
+    "name": "BITTU HARDWARE",
+    "code": "12345",
+    "date": "04-09-2026 12:17:33 PM"
+  },
+  {
+    "srNo": 221,
+    "name": "HAZI BABU SANITARY",
+    "code": "12345",
+    "date": "03-09-2026 18:28:29 PM"
+  },
+  {
+    "srNo": 222,
+    "name": "TAYAL SANITARY",
+    "code": "12345",
+    "date": "03-09-2026 16:10:53 PM"
+  },
+  {
+    "srNo": 223,
+    "name": "SHYAM PAINTS H/W & SANITARY",
+    "code": "123456",
+    "date": "03-09-2026 13:39:58 PM"
+  },
+  {
+    "srNo": 224,
+    "name": "D.S TRADERS",
+    "code": "12345",
+    "date": "03-09-2026 13:35:23 PM"
+  },
+  {
+    "srNo": 225,
+    "name": "M.K. MOTOR PUMP HOUSE",
+    "code": "12345",
+    "date": "03-09-2026 12:26:04 PM"
+  },
+  {
+    "srNo": 226,
+    "name": "GOYAL BATH PLAZA",
+    "code": "12345",
+    "date": "03-09-2026 12:11:29 PM"
+  },
+  {
+    "srNo": 227,
+    "name": "DURGA SANITARY STORE",
+    "code": "12345",
+    "date": "01-09-2026 15:22:29 PM"
+  },
+  {
+    "srNo": 228,
+    "name": "HEERA TRADING CO.",
+    "code": "12345",
+    "date": "31-08-2026 17:39:48 PM"
+  },
+  {
+    "srNo": 229,
+    "name": "ARORA SANITARY STORE",
+    "code": "12345",
+    "date": "31-08-2026 17:13:07 PM"
+  },
+  {
+    "srNo": 230,
+    "name": "SHIV H/W",
+    "code": "12345",
+    "date": "31-08-2026 15:31:18 PM"
+  },
+  {
+    "srNo": 231,
+    "name": "S.S. TRADERS",
+    "code": "12136",
+    "date": "29-08-2026 17:51:17 PM"
+  },
+  {
+    "srNo": 232,
+    "name": "BABA BARFANI H/W",
+    "code": "5264",
+    "date": "26-08-2026 13:31:31 PM"
+  },
+  {
+    "srNo": 233,
+    "name": "VINY SANITARY",
+    "code": "5642",
+    "date": "13-08-2026 14:23:06 PM"
+  },
+  {
+    "srNo": 234,
+    "name": "AMIT ELECTRICAL",
+    "code": "12345",
+    "date": "10-08-2026 17:51:02 PM"
+  },
+  {
+    "srNo": 235,
+    "name": "JAI AMBAEY ELECTRICAL & H/W",
+    "code": "12345",
+    "date": "10-08-2026 17:31:01 PM"
+  },
+  {
+    "srNo": 236,
+    "name": "SHRI BHAKEY BIHARI SANITARY H/W",
+    "code": "12345",
+    "date": "10-08-2026 17:03:46 PM"
+  },
+  {
+    "srNo": 237,
+    "name": "KRISHNA PAINTS & H/W STORE",
+    "code": "12345",
+    "date": "07-08-2026 12:29:30 PM"
+  },
+  {
+    "srNo": 238,
+    "name": "BALAJI ELECTRICAL",
+    "code": "12345",
+    "date": "07-08-2026 12:21:51 PM"
+  },
+  {
+    "srNo": 239,
+    "name": "RAJ ELECTRICALS & H/W",
+    "code": "12345",
+    "date": "06-08-2026 15:03:26 PM"
+  },
+  {
+    "srNo": 240,
+    "name": "S. K. MOTOR",
+    "code": "12345",
+    "date": "06-08-2026 14:34:51 PM"
+  },
+  {
+    "srNo": 241,
+    "name": "M.K. SANITARY",
+    "code": "12345",
+    "date": "06-08-2026 14:30:29 PM"
+  },
+  {
+    "srNo": 242,
+    "name": "SHREE HARDWARE SANITARY STORE",
+    "code": "23245",
+    "date": "06-08-2026 13:11:42 PM"
+  },
+  {
+    "srNo": 243,
+    "name": "AJEET H/W",
+    "code": "12345",
+    "date": "06-08-2026 11:58:36 AM"
+  },
+  {
+    "srNo": 244,
+    "name": "MAHESHWARI TRADERS",
+    "code": "123456",
+    "date": "06-08-2026 11:46:40 AM"
+  },
+  {
+    "srNo": 245,
+    "name": "SHRI GANPATI ELECTRICALS",
+    "code": "12345",
+    "date": "06-08-2026 11:28:48 AM"
+  },
+  {
+    "srNo": 246,
+    "name": "RAMA SANITARY & TILES",
+    "code": "121345",
+    "date": "06-08-2026 11:11:16 AM"
+  },
+  {
+    "srNo": 247,
+    "name": "SONU ELECTRONIC",
+    "code": "12345",
+    "date": "05-08-2026 15:47:24 PM"
+  },
+  {
+    "srNo": 248,
+    "name": "D.K. PAINTS ( KALYANPURI )",
+    "code": "23206",
+    "date": "05-08-2026 13:20:42 PM"
+  },
+  {
+    "srNo": 249,
+    "name": "SHIVAM TRADERS",
+    "code": "23203",
+    "date": "05-08-2026 13:03:09 PM"
+  },
+  {
+    "srNo": 250,
+    "name": "SHAKTI HARDWARE",
+    "code": "23202",
+    "date": "05-08-2026 12:54:06 PM"
+  },
+  {
+    "srNo": 251,
+    "name": "B.N. HARDWARE",
+    "code": "12345",
+    "date": "04-08-2026 17:54:27 PM"
+  },
+  {
+    "srNo": 252,
+    "name": "ANIL HARDWARE PAINTS & ELECTRICALS",
+    "code": "12345",
+    "date": "04-08-2026 17:25:31 PM"
+  },
+  {
+    "srNo": 253,
+    "name": "GARG SALES",
+    "code": "12334",
+    "date": "04-08-2026 16:39:13 PM"
+  },
+  {
+    "srNo": 254,
+    "name": "GARG SALES NOIDA SECTOR - 63",
+    "code": "23182",
+    "date": "04-08-2026 13:40:27 PM"
+  },
+  {
+    "srNo": 255,
+    "name": "HARI OM ELECTRICAL",
+    "code": "123456",
+    "date": "03-08-2026 17:46:57 PM"
+  },
+  {
+    "srNo": 256,
+    "name": "BHARAT SANITARY AND MARVAL",
+    "code": "12345",
+    "date": "03-08-2026 16:33:50 PM"
+  },
+  {
+    "srNo": 257,
+    "name": "DURGA H/W ASHOK NAGAR",
+    "code": "12345",
+    "date": "01-08-2026 16:26:59 PM"
+  },
+  {
+    "srNo": 258,
+    "name": "AYESHA ELECTRONICS",
+    "code": "399",
+    "date": "31-07-2026 16:45:42 PM"
+  },
+  {
+    "srNo": 259,
+    "name": "VATS H/W",
+    "code": "4973",
+    "date": "23-07-2026 18:22:22 PM"
+  },
+  {
+    "srNo": 260,
+    "name": "UNIQUE ENTERPRICES",
+    "code": "12497",
+    "date": "09-07-2026 16:54:04 PM"
+  },
+  {
+    "srNo": 261,
+    "name": "BUDHI RAJA H/W",
+    "code": "1249",
+    "date": "09-07-2026 13:55:20 PM"
+  },
+  {
+    "srNo": 262,
+    "name": "V.K TRADERS",
+    "code": "3497",
+    "date": "09-07-2026 13:28:16 PM"
+  },
+  {
+    "srNo": 263,
+    "name": "VANSH TRADERS",
+    "code": "0014",
+    "date": "08-07-2026 18:19:07 PM"
+  },
+  {
+    "srNo": 264,
+    "name": "BALA JI ELECTRICAL",
+    "code": "1457",
+    "date": "08-07-2026 16:21:59 PM"
+  },
+  {
+    "srNo": 265,
+    "name": "RAJESH JI SANITARY",
+    "code": "3349",
+    "date": "08-07-2026 13:46:32 PM"
+  },
+  {
+    "srNo": 266,
+    "name": "RAMBIR H/W",
+    "code": "5484",
+    "date": "08-07-2026 12:40:17 PM"
+  },
+  {
+    "srNo": 267,
+    "name": "LUCKY H/W",
+    "code": "6632",
+    "date": "07-07-2026 14:01:09 PM"
+  },
+  {
+    "srNo": 268,
+    "name": "SUNITA H/W",
+    "code": "1114",
+    "date": "06-07-2026 18:51:19 PM"
+  },
+  {
+    "srNo": 269,
+    "name": "AGGARWAL TREDING",
+    "code": "1126",
+    "date": "06-07-2026 18:38:34 PM"
+  },
+  {
+    "srNo": 270,
+    "name": "CHAURASIA TRADERS",
+    "code": "1254",
+    "date": "06-07-2026 12:56:32 PM"
+  },
+  {
+    "srNo": 271,
+    "name": "SHREE KRISHNA SALES",
+    "code": "7813",
+    "date": "06-07-2026 12:33:56 PM"
+  },
+  {
+    "srNo": 272,
+    "name": "BANSAL TRADERS",
+    "code": "5494",
+    "date": "04-07-2026 13:18:20 PM"
+  },
+  {
+    "srNo": 273,
+    "name": "SHREE SHAYAM SANITARY",
+    "code": "4849",
+    "date": "04-07-2026 12:21:19 PM"
+  },
+  {
+    "srNo": 274,
+    "name": "JAY AMBEY",
+    "code": "1411",
+    "date": "03-07-2026 15:54:53 PM"
+  },
+  {
+    "srNo": 275,
+    "name": "BALA JI CONSLEULION",
+    "code": "1416",
+    "date": "03-07-2026 15:51:46 PM"
+  },
+  {
+    "srNo": 276,
+    "name": "CHAUDHARY H\\W",
+    "code": "4874",
+    "date": "03-07-2026 15:43:22 PM"
+  },
+  {
+    "srNo": 277,
+    "name": "DATA RAM H/W",
+    "code": "2548",
+    "date": "03-07-2026 15:40:11 PM"
+  },
+  {
+    "srNo": 278,
+    "name": "JAY BHARAT H/W",
+    "code": "1249",
+    "date": "03-07-2026 13:41:06 PM"
+  },
+  {
+    "srNo": 279,
+    "name": "CHAWALA SANITARY",
+    "code": "3363",
+    "date": "03-07-2026 13:27:43 PM"
+  },
+  {
+    "srNo": 280,
+    "name": "GOYAL ELECTRICAL",
+    "code": "4594",
+    "date": "03-07-2026 13:22:49 PM"
+  },
+  {
+    "srNo": 281,
+    "name": "VIKASH ELECTRICAL",
+    "code": "8794",
+    "date": "03-07-2026 13:07:35 PM"
+  },
+  {
+    "srNo": 282,
+    "name": "New Ramesh Builders",
+    "code": "Burari",
+    "date": "03-07-2026 12:41:11 PM"
+  },
+  {
+    "srNo": 283,
+    "name": "JAMLA PUMP",
+    "code": "1515",
+    "date": "02-07-2026 18:38:06 PM"
+  },
+  {
+    "srNo": 284,
+    "name": "NARULA SANITARY",
+    "code": "0313",
+    "date": "02-07-2026 16:51:20 PM"
+  },
+  {
+    "srNo": 285,
+    "name": "LALIT H/W",
+    "code": "8797",
+    "date": "02-07-2026 14:54:23 PM"
+  },
+  {
+    "srNo": 286,
+    "name": "R.K SANITARY",
+    "code": "3636",
+    "date": "02-07-2026 14:50:24 PM"
+  },
+  {
+    "srNo": 287,
+    "name": "BHATIYA PUMP",
+    "code": "5465",
+    "date": "02-07-2026 11:31:15 AM"
+  },
+  {
+    "srNo": 288,
+    "name": "AGGARWAL H/W",
+    "code": "3265",
+    "date": "02-07-2026 11:28:49 AM"
+  },
+  {
+    "srNo": 289,
+    "name": "BUDH RAJA H/W",
+    "code": "4578",
+    "date": "02-07-2026 11:25:14 AM"
+  },
+  {
+    "srNo": 290,
+    "name": "SHRITI PAINTS & SANITARY",
+    "code": "0210",
+    "date": "01-07-2026 18:15:08 PM"
+  },
+  {
+    "srNo": 291,
+    "name": "SHIRI PAINDIT & SANITARY",
+    "code": "6565",
+    "date": "01-07-2026 18:11:30 PM"
+  },
+  {
+    "srNo": 292,
+    "name": "JINDAL H/W",
+    "code": "2154",
+    "date": "01-07-2026 17:49:56 PM"
+  },
+  {
+    "srNo": 293,
+    "name": "GOPAL ELECTRICAL WORKS",
+    "code": "5464",
+    "date": "01-07-2026 17:46:26 PM"
+  },
+  {
+    "srNo": 294,
+    "name": "SACHIN PAINTS SANITARY STORE",
+    "code": "1212",
+    "date": "01-07-2026 17:29:43 PM"
+  },
+  {
+    "srNo": 295,
+    "name": "BHANDARI H/W",
+    "code": "1414",
+    "date": "01-07-2026 17:10:12 PM"
+  },
+  {
+    "srNo": 296,
+    "name": "R.S TRADING COMPANY",
+    "code": "542",
+    "date": "01-07-2026 17:05:54 PM"
+  },
+  {
+    "srNo": 297,
+    "name": "ARYAN H/W",
+    "code": "334",
+    "date": "01-07-2026 16:08:00 PM"
+  },
+  {
+    "srNo": 298,
+    "name": "BHATIA H/W",
+    "code": "333",
+    "date": "01-07-2026 14:35:55 PM"
+  },
+  {
+    "srNo": 299,
+    "name": "CHAUHAN TRADERS",
+    "code": "222",
+    "date": "01-07-2026 14:34:04 PM"
+  },
+  {
+    "srNo": 300,
+    "name": "GANESH SANITARY H/W",
+    "code": "111",
+    "date": "01-07-2026 14:31:55 PM"
+  },
+  {
+    "srNo": 301,
+    "name": "kumar hardware",
+    "code": "123",
+    "date": "01-07-2026 14:27:02 PM"
+  },
+  {
+    "srNo": 302,
+    "name": "Hannu Company",
+    "code": "Hannu",
+    "date": "01-06-2026 14:13:38 PM"
+  },
+  {
+    "srNo": 303,
+    "name": "Sai Traders",
+    "code": "Sai",
+    "date": "23-05-2026 11:15:34 AM"
+  },
+  {
+    "srNo": 304,
+    "name": "GAURAV ELECTRICAL",
+    "code": "GAURAV",
+    "date": "20-05-2026 15:48:16 PM"
+  },
+  {
+    "srNo": 305,
+    "name": "AJAY AGARWAL",
+    "code": "AJAY",
+    "date": "20-05-2026 12:56:05 PM"
+  },
+  {
+    "srNo": 306,
+    "name": "RAKESH SANITATION",
+    "code": "RAKESH",
+    "date": "20-05-2026 12:52:27 PM"
+  },
+  {
+    "srNo": 307,
+    "name": "KULSUM ELECTRICALS",
+    "code": "8455",
+    "date": "18-05-2026 13:36:06 PM"
+  },
+  {
+    "srNo": 308,
+    "name": "LAXMI PAINTS",
+    "code": "5545",
+    "date": "18-05-2026 13:34:46 PM"
+  },
+  {
+    "srNo": 309,
+    "name": "S.K ELECTRICALS",
+    "code": "4422",
+    "date": "16-05-2026 17:09:59 PM"
+  },
+  {
+    "srNo": 310,
+    "name": "PARUL TRADERS",
+    "code": "5255",
+    "date": "16-05-2026 16:58:31 PM"
+  },
+  {
+    "srNo": 311,
+    "name": "Shiv Sanitary Store",
+    "code": "5632",
+    "date": "16-05-2026 16:52:38 PM"
+  },
+  {
+    "srNo": 312,
+    "name": "AGGARWAL H/W PAINTS & SANITARY STORE",
+    "code": "8556",
+    "date": "16-05-2026 12:25:33 PM"
+  },
+  {
+    "srNo": 313,
+    "name": "NEW ASHOK BUILDER",
+    "code": "8465",
+    "date": "15-05-2026 14:02:32 PM"
+  },
+  {
+    "srNo": 314,
+    "name": "LOKESH SANITARY PAINTS & H/W STORE",
+    "code": "8745",
+    "date": "11-05-2026 12:47:10 PM"
+  },
+  {
+    "srNo": 315,
+    "name": "M/S YOGESH SANITARY",
+    "code": "8754",
+    "date": "09-05-2026 14:08:56 PM"
+  },
+  {
+    "srNo": 316,
+    "name": "MASTER JI H/W & SANITARY STORE",
+    "code": "8545",
+    "date": "08-05-2026 15:24:41 PM"
+  },
+  {
+    "srNo": 317,
+    "name": "BHAVNA TRADERS",
+    "code": "4555",
+    "date": "07-05-2026 15:41:01 PM"
+  },
+  {
+    "srNo": 318,
+    "name": "MAHESH BROTHERS SANITARY STORE",
+    "code": "5566",
+    "date": "07-05-2026 12:37:16 PM"
+  },
+  {
+    "srNo": 319,
+    "name": "SHALIMAR BATH GALLERY",
+    "code": "89885",
+    "date": "04-05-2026 16:04:24 PM"
+  },
+  {
+    "srNo": 320,
+    "name": "SHREE BANKEY BIHARI SANITARY STORE",
+    "code": "8846",
+    "date": "04-05-2026 12:54:37 PM"
+  },
+  {
+    "srNo": 321,
+    "name": "M/S BRIGHT SANITARY STORE",
+    "code": "4553",
+    "date": "04-05-2026 12:36:06 PM"
+  },
+  {
+    "srNo": 322,
+    "name": "SUPER ENGINEERING",
+    "code": "4455",
+    "date": "02-05-2026 16:22:05 PM"
+  },
+  {
+    "srNo": 323,
+    "name": "HEERA PAINTS & H/W",
+    "code": "5758",
+    "date": "02-05-2026 11:39:02 AM"
+  },
+  {
+    "srNo": 324,
+    "name": "UTRANCHAL TRADERS",
+    "code": "7485",
+    "date": "29-04-2026 12:13:46 PM"
+  },
+  {
+    "srNo": 325,
+    "name": "ADARSH PAINT & H/W STORE",
+    "code": "5468",
+    "date": "28-04-2026 16:04:21 PM"
+  },
+  {
+    "srNo": 326,
+    "name": "MAHENDAR ELECTRONICS",
+    "code": "87485",
+    "date": "27-04-2026 16:29:53 PM"
+  },
+  {
+    "srNo": 327,
+    "name": "SHIVA ELECTRICALS",
+    "code": "8625",
+    "date": "27-04-2026 12:37:12 PM"
+  },
+  {
+    "srNo": 328,
+    "name": "DELHI H/W & SANITARY",
+    "code": "4685",
+    "date": "23-04-2026 14:45:06 PM"
+  },
+  {
+    "srNo": 329,
+    "name": "MAURYA TRADERS",
+    "code": "8894",
+    "date": "22-04-2026 13:23:00 PM"
+  },
+  {
+    "srNo": 330,
+    "name": "B.S TRADERS",
+    "code": "4751",
+    "date": "22-04-2026 11:41:22 AM"
+  },
+  {
+    "srNo": 331,
+    "name": "VATS TRADERS",
+    "code": "8649",
+    "date": "22-04-2026 11:16:18 AM"
+  },
+  {
+    "srNo": 332,
+    "name": "GOEL SANITARY & H/W",
+    "code": "4847",
+    "date": "21-04-2026 13:24:29 PM"
+  },
+  {
+    "srNo": 333,
+    "name": "R.K GAUTAM SANITARY PAINT STORE",
+    "code": "4585",
+    "date": "21-04-2026 11:50:23 AM"
+  },
+  {
+    "srNo": 334,
+    "name": "SHRI JI H/W & SANITARY STORE",
+    "code": "4845",
+    "date": "17-04-2026 17:29:35 PM"
+  },
+  {
+    "srNo": 335,
+    "name": "R.K Traders",
+    "code": "4584",
+    "date": "16-04-2026 14:31:17 PM"
+  },
+  {
+    "srNo": 336,
+    "name": "NEERAJ ELECTRICALS",
+    "code": "4545",
+    "date": "16-04-2026 14:02:31 PM"
+  },
+  {
+    "srNo": 337,
+    "name": "ASHU H/W",
+    "code": "75952",
+    "date": "14-04-2026 16:58:50 PM"
+  },
+  {
+    "srNo": 338,
+    "name": "JAIN SANITARY STORE",
+    "code": "45454",
+    "date": "13-04-2026 14:56:38 PM"
+  },
+  {
+    "srNo": 339,
+    "name": "AAKASH SANITARY STORE",
+    "code": "4788",
+    "date": "13-04-2026 14:49:25 PM"
+  },
+  {
+    "srNo": 340,
+    "name": "BUDHRAJA IRON STORE",
+    "code": "4875",
+    "date": "13-04-2026 14:02:05 PM"
+  },
+  {
+    "srNo": 341,
+    "name": "SHREE BALAJI H/W",
+    "code": "5454",
+    "date": "13-04-2026 13:12:50 PM"
+  },
+  {
+    "srNo": 342,
+    "name": "PAWAN MOTOR PUMP ENGINEERING WORKS",
+    "code": "4565",
+    "date": "10-04-2026 13:00:41 PM"
+  },
+  {
+    "srNo": 343,
+    "name": "ARORA ELECTRICALS",
+    "code": "4848",
+    "date": "10-04-2026 11:07:51 AM"
+  },
+  {
+    "srNo": 344,
+    "name": "MITTAL H/W & SANITARY STORE",
+    "code": "5445",
+    "date": "08-04-2026 13:28:03 PM"
+  },
+  {
+    "srNo": 345,
+    "name": "TASLEEM TRADERS",
+    "code": "8565",
+    "date": "08-04-2026 12:06:47 PM"
+  },
+  {
+    "srNo": 346,
+    "name": "JAI BALA JI H/W",
+    "code": "5476",
+    "date": "08-04-2026 11:33:43 AM"
+  },
+  {
+    "srNo": 347,
+    "name": "SHUBHAM SANITARY H/W & SANITARY STORE",
+    "code": "4456",
+    "date": "08-04-2026 11:32:56 AM"
+  },
+  {
+    "srNo": 348,
+    "name": "JAI BHARAT MACHINARY & ELECTRIC STORE",
+    "code": "8654",
+    "date": "07-04-2026 12:02:30 PM"
+  },
+  {
+    "srNo": 349,
+    "name": "SHREE MAHALAXMI SANITARY",
+    "code": "7454",
+    "date": "06-04-2026 11:47:11 AM"
+  },
+  {
+    "srNo": 350,
+    "name": "AJIT PAINTS",
+    "code": "5445",
+    "date": "04-04-2026 11:44:29 AM"
+  },
+  {
+    "srNo": 351,
+    "name": "MAHALAXMI SANITAY & H/W STORE",
+    "code": "4774",
+    "date": "03-04-2026 17:56:41 PM"
+  },
+  {
+    "srNo": 352,
+    "name": "NANGLA PAINTS & H/W",
+    "code": "8477",
+    "date": "31-03-2026 11:39:30 AM"
+  },
+  {
+    "srNo": 353,
+    "name": "S.K PAINT",
+    "code": "4745",
+    "date": "30-03-2026 12:04:15 PM"
+  },
+  {
+    "srNo": 354,
+    "name": "KHUSHI H/W",
+    "code": "4874",
+    "date": "30-03-2026 12:00:24 PM"
+  },
+  {
+    "srNo": 355,
+    "name": "BHATIA ELECTRICAL STORE",
+    "code": "5445",
+    "date": "30-03-2026 11:27:26 AM"
+  },
+  {
+    "srNo": 356,
+    "name": "SHAKTI TRADERS",
+    "code": "4553",
+    "date": "30-03-2026 11:10:37 AM"
+  },
+  {
+    "srNo": 357,
+    "name": "CHAUHAN PAINTS & H/W",
+    "code": "5456",
+    "date": "28-03-2026 18:14:30 PM"
+  },
+  {
+    "srNo": 358,
+    "name": "RAJ ELECTRICALS",
+    "code": "8555",
+    "date": "28-03-2026 11:59:13 AM"
+  },
+  {
+    "srNo": 359,
+    "name": "RISHABH H/W & SANITARY",
+    "code": "5865",
+    "date": "28-03-2026 11:56:15 AM"
+  },
+  {
+    "srNo": 360,
+    "name": "SHRI LAXMI H/W",
+    "code": "4551",
+    "date": "27-03-2026 17:25:13 PM"
+  },
+  {
+    "srNo": 361,
+    "name": "SHREE BANKEY BIHARI SANITARY H/W & PAINTS",
+    "code": "5855",
+    "date": "27-03-2026 11:42:07 AM"
+  },
+  {
+    "srNo": 362,
+    "name": "SHRI JAI MATA TRADERS",
+    "code": "8564",
+    "date": "26-03-2026 11:30:45 AM"
+  },
+  {
+    "srNo": 363,
+    "name": "GULSHAN SANITARY",
+    "code": "8548",
+    "date": "25-03-2026 15:47:03 PM"
+  },
+  {
+    "srNo": 364,
+    "name": "V.K ENTERPRISES",
+    "code": "8545",
+    "date": "25-03-2026 14:42:01 PM"
+  },
+  {
+    "srNo": 365,
+    "name": "OM SAI H/W",
+    "code": "5654",
+    "date": "25-03-2026 11:39:13 AM"
+  },
+  {
+    "srNo": 366,
+    "name": "KHERA ELECTRICALS",
+    "code": "5554",
+    "date": "24-03-2026 12:33:42 PM"
+  },
+  {
+    "srNo": 367,
+    "name": "KHUSHBOO SANITARY",
+    "code": "5551",
+    "date": "24-03-2026 12:32:58 PM"
+  },
+  {
+    "srNo": 368,
+    "name": "SHREE RAM SANITARY",
+    "code": "58264",
+    "date": "24-03-2026 12:04:15 PM"
+  },
+  {
+    "srNo": 369,
+    "name": "Kusam Electricals",
+    "code": "5557",
+    "date": "21-03-2026 11:15:38 AM"
+  },
+  {
+    "srNo": 370,
+    "name": "MITTAL BROTHERS",
+    "code": "5556",
+    "date": "20-03-2026 12:08:40 PM"
+  },
+  {
+    "srNo": 371,
+    "name": "ANKUR TRADERS",
+    "code": "5556",
+    "date": "20-03-2026 11:09:25 AM"
+  },
+  {
+    "srNo": 372,
+    "name": "SAMEER ELECTRICALS",
+    "code": "8544",
+    "date": "19-03-2026 11:18:49 AM"
+  },
+  {
+    "srNo": 373,
+    "name": "BATRA ELECTRICALS",
+    "code": "5551",
+    "date": "16-03-2026 12:54:27 PM"
+  },
+  {
+    "srNo": 374,
+    "name": "SHAGUN H/W",
+    "code": "5646",
+    "date": "16-03-2026 12:26:33 PM"
+  },
+  {
+    "srNo": 375,
+    "name": "VINAY SANITARY",
+    "code": "8866",
+    "date": "13-03-2026 16:32:26 PM"
+  },
+  {
+    "srNo": 376,
+    "name": "PANKAJ SANITARY",
+    "code": "5555",
+    "date": "13-03-2026 15:15:16 PM"
+  },
+  {
+    "srNo": 377,
+    "name": "DHAWAN TRADERS",
+    "code": "5855",
+    "date": "12-03-2026 14:25:26 PM"
+  },
+  {
+    "srNo": 378,
+    "name": "PRATHNA ELECTRICALS",
+    "code": "5555",
+    "date": "12-03-2026 12:24:50 PM"
+  },
+  {
+    "srNo": 379,
+    "name": "M.S BUILDER H/W",
+    "code": "5255",
+    "date": "12-03-2026 12:13:13 PM"
+  },
+  {
+    "srNo": 380,
+    "name": "PINAK SANITARY EMPORIUM",
+    "code": "5654",
+    "date": "11-03-2026 15:08:16 PM"
+  },
+  {
+    "srNo": 381,
+    "name": "BEENA TRADERS",
+    "code": "5566",
+    "date": "11-03-2026 12:24:06 PM"
+  },
+  {
+    "srNo": 382,
+    "name": "SUNRISEN SANITARY STORE",
+    "code": "5655",
+    "date": "11-03-2026 10:26:19 AM"
+  },
+  {
+    "srNo": 383,
+    "name": "RAJVEER H/W",
+    "code": "5695",
+    "date": "10-03-2026 17:29:57 PM"
+  },
+  {
+    "srNo": 384,
+    "name": "KONARAK H/W",
+    "code": "5866",
+    "date": "10-03-2026 16:18:21 PM"
+  },
+  {
+    "srNo": 385,
+    "name": "NAVRATAN PAINTS",
+    "code": "5566",
+    "date": "07-03-2026 12:41:12 PM"
+  },
+  {
+    "srNo": 386,
+    "name": "MAA VAISHNO ELECTRICALS",
+    "code": "5665",
+    "date": "07-03-2026 12:39:32 PM"
+  },
+  {
+    "srNo": 387,
+    "name": "GITIKA TRADERS",
+    "code": "5566",
+    "date": "07-03-2026 12:38:12 PM"
+  },
+  {
+    "srNo": 388,
+    "name": "VISHAL H/W",
+    "code": "8564",
+    "date": "06-03-2026 13:41:50 PM"
+  },
+  {
+    "srNo": 389,
+    "name": "MORYA H/W",
+    "code": "8564",
+    "date": "06-03-2026 12:58:36 PM"
+  },
+  {
+    "srNo": 390,
+    "name": "JAGDAMBA H/W",
+    "code": "5864",
+    "date": "06-03-2026 12:38:17 PM"
+  },
+  {
+    "srNo": 391,
+    "name": "AAS MOHAMMAD H/W",
+    "code": "5566",
+    "date": "05-03-2026 16:08:38 PM"
+  },
+  {
+    "srNo": 392,
+    "name": "CHAUHAN ELECTRICALS",
+    "code": "5555",
+    "date": "05-03-2026 13:01:38 PM"
+  },
+  {
+    "srNo": 393,
+    "name": "KHAN BUILDING MATERIAL STORE",
+    "code": "4566",
+    "date": "05-03-2026 13:01:15 PM"
+  },
+  {
+    "srNo": 394,
+    "name": "SINDU PAINTS",
+    "code": "5865",
+    "date": "03-03-2026 15:52:49 PM"
+  },
+  {
+    "srNo": 395,
+    "name": "SHREE GANESH H/W",
+    "code": "2223",
+    "date": "02-03-2026 13:13:05 PM"
+  },
+  {
+    "srNo": 396,
+    "name": "HARI OM H/W",
+    "code": "5662",
+    "date": "28-02-2026 14:04:31 PM"
+  },
+  {
+    "srNo": 397,
+    "name": "ASHIK H/W",
+    "code": "1556",
+    "date": "28-02-2026 12:39:37 PM"
+  },
+  {
+    "srNo": 398,
+    "name": "J.K ELECTRICALS",
+    "code": "1256",
+    "date": "27-02-2026 16:27:29 PM"
+  },
+  {
+    "srNo": 399,
+    "name": "V.S H/W",
+    "code": "4555",
+    "date": "27-02-2026 12:28:43 PM"
+  },
+  {
+    "srNo": 400,
+    "name": "SHRI KRISHNA H/W",
+    "code": "1556",
+    "date": "27-02-2026 12:28:24 PM"
+  },
+  {
+    "srNo": 401,
+    "name": "ASHOKA BORING HOUSE",
+    "code": "7855",
+    "date": "26-02-2026 13:19:55 PM"
+  },
+  {
+    "srNo": 402,
+    "name": "BAJAJ TRADERS",
+    "code": "4569",
+    "date": "26-02-2026 11:02:42 AM"
+  },
+  {
+    "srNo": 403,
+    "name": "C.K H/W",
+    "code": "4566",
+    "date": "25-02-2026 14:05:28 PM"
+  },
+  {
+    "srNo": 404,
+    "name": "B.S NEGI JI",
+    "code": "1598",
+    "date": "25-02-2026 12:33:36 PM"
+  },
+  {
+    "srNo": 405,
+    "name": "TOOFAN TRADERS",
+    "code": "4565",
+    "date": "25-02-2026 11:28:46 AM"
+  },
+  {
+    "srNo": 406,
+    "name": "T.M H/W",
+    "code": "1256",
+    "date": "24-02-2026 12:51:16 PM"
+  },
+  {
+    "srNo": 407,
+    "name": "RAJPUT H/W",
+    "code": "1856",
+    "date": "24-02-2026 12:47:09 PM"
+  },
+  {
+    "srNo": 408,
+    "name": "SANT GURU H/W",
+    "code": "7894",
+    "date": "24-02-2026 11:50:37 AM"
+  },
+  {
+    "srNo": 409,
+    "name": "BUNTY MOTOR",
+    "code": "7755",
+    "date": "21-02-2026 14:35:57 PM"
+  },
+  {
+    "srNo": 410,
+    "name": "BALDEV H/W AND SANITARY",
+    "code": "7894",
+    "date": "21-02-2026 11:59:58 AM"
+  },
+  {
+    "srNo": 411,
+    "name": "JITENDAR H/W PAINTS SANITARY",
+    "code": "1234",
+    "date": "20-02-2026 10:56:45 AM"
+  },
+  {
+    "srNo": 412,
+    "name": "SHREE MATA TRADERS",
+    "code": "1234",
+    "date": "20-02-2026 10:56:19 AM"
+  },
+  {
+    "srNo": 413,
+    "name": "SHAKTI STORE",
+    "code": "1234",
+    "date": "19-02-2026 13:13:47 PM"
+  },
+  {
+    "srNo": 414,
+    "name": "MISHRA BROTHER H/W",
+    "code": "1234",
+    "date": "19-02-2026 12:08:46 PM"
+  },
+  {
+    "srNo": 415,
+    "name": "BABA HARIDAS H/W",
+    "code": "1234",
+    "date": "19-02-2026 11:32:18 AM"
+  },
+  {
+    "srNo": 416,
+    "name": "JINDAL PAINTS & SANITARY STORE",
+    "code": "1234",
+    "date": "18-02-2026 16:00:38 PM"
+  },
+  {
+    "srNo": 417,
+    "name": "S.S PAINTS& H/W",
+    "code": "1234",
+    "date": "18-02-2026 14:34:55 PM"
+  },
+  {
+    "srNo": 418,
+    "name": "CHANDAN H/W",
+    "code": "1234",
+    "date": "18-02-2026 13:51:07 PM"
+  },
+  {
+    "srNo": 419,
+    "name": "PANCHAL TRADERS",
+    "code": "1234",
+    "date": "18-02-2026 13:47:20 PM"
+  },
+  {
+    "srNo": 420,
+    "name": "MALIK ELECTRICAL&H/W",
+    "code": "1234",
+    "date": "18-02-2026 13:43:39 PM"
+  },
+  {
+    "srNo": 421,
+    "name": "S.R ENTERPRICES",
+    "code": "1234",
+    "date": "18-02-2026 13:33:33 PM"
+  },
+  {
+    "srNo": 422,
+    "name": "NIL",
+    "code": "NIL",
+    "date": "18-02-2026 13:13:43 PM"
+  },
+  {
+    "srNo": 423,
+    "name": "MARIYA ELECTRICALS",
+    "code": "1234",
+    "date": "18-02-2026 11:10:00 AM"
+  },
+  {
+    "srNo": 424,
+    "name": "NITIN PAINTS, H/W & SANITARY STORE",
+    "code": "1234",
+    "date": "17-02-2026 11:39:45 AM"
+  },
+  {
+    "srNo": 425,
+    "name": "NARESH HARDWARE",
+    "code": "8564",
+    "date": "14-02-2026 16:02:49 PM"
+  },
+  {
+    "srNo": 426,
+    "name": "POOJA TRADERS",
+    "code": "1234",
+    "date": "13-02-2026 12:41:11 PM"
+  },
+  {
+    "srNo": 427,
+    "name": "SAMA TRADERS",
+    "code": "1234",
+    "date": "13-02-2026 12:07:35 PM"
+  },
+  {
+    "srNo": 428,
+    "name": "KAMLESH H/W",
+    "code": "5864",
+    "date": "11-02-2026 15:37:44 PM"
+  },
+  {
+    "srNo": 429,
+    "name": "SINGHAL H/W",
+    "code": "1234",
+    "date": "11-02-2026 12:34:22 PM"
+  },
+  {
+    "srNo": 430,
+    "name": "SAGAR H/W",
+    "code": "1234",
+    "date": "11-02-2026 12:33:25 PM"
+  },
+  {
+    "srNo": 431,
+    "name": "FOODS TRADERS",
+    "code": "1234",
+    "date": "11-02-2026 11:08:46 AM"
+  },
+  {
+    "srNo": 432,
+    "name": "ABROL H/W",
+    "code": "5468",
+    "date": "09-02-2026 10:37:33 AM"
+  },
+  {
+    "srNo": 433,
+    "name": "NAYA ELECTRICAL",
+    "code": "5456",
+    "date": "09-02-2026 10:28:18 AM"
+  },
+  {
+    "srNo": 434,
+    "name": "SHUBHAM TRADERS",
+    "code": "1234",
+    "date": "07-02-2026 12:23:17 PM"
+  },
+  {
+    "srNo": 435,
+    "name": "SHRI MAHALAXMI SANITARY",
+    "code": "1234",
+    "date": "06-02-2026 12:17:13 PM"
+  },
+  {
+    "srNo": 436,
+    "name": "JAI GURU JI H/W",
+    "code": "1234",
+    "date": "06-02-2026 12:16:50 PM"
+  },
+  {
+    "srNo": 437,
+    "name": "UNITED PUMPS",
+    "code": "1234",
+    "date": "06-02-2026 10:53:37 AM"
+  },
+  {
+    "srNo": 438,
+    "name": "WARIS ELECTRICS",
+    "code": "1234",
+    "date": "05-02-2026 17:59:06 PM"
+  },
+  {
+    "srNo": 439,
+    "name": "PRINCE PAINT H/W",
+    "code": "1234",
+    "date": "05-02-2026 17:58:35 PM"
+  },
+  {
+    "srNo": 440,
+    "name": "JANTA H/W",
+    "code": "1234",
+    "date": "05-02-2026 17:58:09 PM"
+  },
+  {
+    "srNo": 441,
+    "name": "SHIV HARI ELECTRONICS",
+    "code": "1234",
+    "date": "05-02-2026 17:57:40 PM"
+  },
+  {
+    "srNo": 442,
+    "name": "BRIGHT SANITARY STORE",
+    "code": "1234",
+    "date": "02-02-2026 12:09:31 PM"
+  },
+  {
+    "srNo": 443,
+    "name": "PREM PUMP ENGINEERING",
+    "code": "1234",
+    "date": "02-02-2026 12:08:59 PM"
+  },
+  {
+    "srNo": 444,
+    "name": "CHAWLA HARDWARE",
+    "code": "1234",
+    "date": "31-01-2026 17:50:13 PM"
+  },
+  {
+    "srNo": 445,
+    "name": "NEW NARULA BORING SANITARY STORE",
+    "code": "1234",
+    "date": "31-01-2026 17:49:38 PM"
+  },
+  {
+    "srNo": 446,
+    "name": "Saket Store",
+    "code": "1234",
+    "date": "30-01-2026 11:46:01 AM"
+  },
+  {
+    "srNo": 447,
+    "name": "ELECTRIC H/W",
+    "code": "1254",
+    "date": "29-01-2026 11:21:32 AM"
+  },
+  {
+    "srNo": 448,
+    "name": "NANI NANA H/W",
+    "code": "41452",
+    "date": "28-01-2026 12:27:51 PM"
+  },
+  {
+    "srNo": 449,
+    "name": "SHREE GOPAL HARDWARE",
+    "code": "2152",
+    "date": "27-01-2026 13:41:18 PM"
+  },
+  {
+    "srNo": 450,
+    "name": "CITY PAINT",
+    "code": "5864",
+    "date": "27-01-2026 12:48:27 PM"
+  },
+  {
+    "srNo": 451,
+    "name": "VARIS ELECTRICAL REAPIRING AND WORKS",
+    "code": "VARIS",
+    "date": "22-01-2026 09:55:02 AM"
+  },
+  {
+    "srNo": 452,
+    "name": "AVROL LECTRICAL",
+    "code": "5864",
+    "date": "20-01-2026 17:47:43 PM"
+  },
+  {
+    "srNo": 453,
+    "name": "KHANNA ELECTRICAL",
+    "code": "5245",
+    "date": "20-01-2026 14:33:32 PM"
+  },
+  {
+    "srNo": 454,
+    "name": "DEVI TRADING",
+    "code": "4145",
+    "date": "19-01-2026 11:30:16 AM"
+  },
+  {
+    "srNo": 455,
+    "name": "ANSH BUILDER",
+    "code": "1425",
+    "date": "17-01-2026 16:50:17 PM"
+  },
+  {
+    "srNo": 456,
+    "name": "JAIN HARDWARE",
+    "code": "2465",
+    "date": "17-01-2026 15:25:55 PM"
+  },
+  {
+    "srNo": 457,
+    "name": "SHIV SHAKTI H/W",
+    "code": "6566",
+    "date": "14-01-2026 13:29:00 PM"
+  },
+  {
+    "srNo": 458,
+    "name": "HANS NIRMAN STORE",
+    "code": "5246",
+    "date": "12-01-2026 16:15:08 PM"
+  },
+  {
+    "srNo": 459,
+    "name": "ASIA PAINT",
+    "code": "4541",
+    "date": "12-01-2026 15:08:38 PM"
+  },
+  {
+    "srNo": 460,
+    "name": "VR Gupta Electric & H/W",
+    "code": "5764",
+    "date": "12-01-2026 13:54:35 PM"
+  },
+  {
+    "srNo": 461,
+    "name": "AGGARWAL PUMP & ELECTRICAL",
+    "code": "9512",
+    "date": "09-01-2026 12:52:42 PM"
+  },
+  {
+    "srNo": 462,
+    "name": "SATVIR H/W",
+    "code": "5464",
+    "date": "09-01-2026 10:27:31 AM"
+  },
+  {
+    "srNo": 463,
+    "name": "Sharma Electrical",
+    "code": "7563",
+    "date": "08-01-2026 16:54:30 PM"
+  },
+  {
+    "srNo": 464,
+    "name": "Garg Traders",
+    "code": "8564",
+    "date": "08-01-2026 16:49:52 PM"
+  },
+  {
+    "srNo": 465,
+    "name": "BANSHAL TRADERS",
+    "code": "9632",
+    "date": "08-01-2026 13:16:30 PM"
+  },
+  {
+    "srNo": 466,
+    "name": "NEHA ENTERPRISES",
+    "code": "5856",
+    "date": "08-01-2026 11:32:47 AM"
+  },
+  {
+    "srNo": 467,
+    "name": "LAKSHMI BORIG & H/W",
+    "code": "5464",
+    "date": "08-01-2026 10:37:57 AM"
+  },
+  {
+    "srNo": 468,
+    "name": "UTTRANCHAL TRADERS",
+    "code": "5684",
+    "date": "03-01-2026 12:51:53 PM"
+  },
+  {
+    "srNo": 469,
+    "name": "MAHARAJA TRADERS",
+    "code": "58264",
+    "date": "03-01-2026 12:42:10 PM"
+  },
+  {
+    "srNo": 470,
+    "name": "HARSH TRADERS",
+    "code": "4127",
+    "date": "02-01-2026 13:40:45 PM"
+  },
+  {
+    "srNo": 471,
+    "name": "KRISHNA TRADERS",
+    "code": "7563",
+    "date": "02-01-2026 12:51:04 PM"
+  },
+  {
+    "srNo": 472,
+    "name": "GM TRADERS",
+    "code": "4562",
+    "date": "02-01-2026 12:44:16 PM"
+  },
+  {
+    "srNo": 473,
+    "name": "GULSHAN MARBLE",
+    "code": "2546",
+    "date": "31-12-2025 11:07:37 AM"
+  },
+  {
+    "srNo": 474,
+    "name": "GURU KIRPA SANITARY",
+    "code": "9632",
+    "date": "23-12-2025 12:16:04 PM"
+  },
+  {
+    "srNo": 475,
+    "name": "GYAN HARDWARE",
+    "code": "5642",
+    "date": "22-12-2025 11:55:55 AM"
+  },
+  {
+    "srNo": 476,
+    "name": "GANPAT TRADER",
+    "code": "2351",
+    "date": "22-12-2025 10:57:15 AM"
+  },
+  {
+    "srNo": 477,
+    "name": "A NARULA BORING",
+    "code": "1234",
+    "date": "22-12-2025 10:43:02 AM"
+  },
+  {
+    "srNo": 478,
+    "name": "SAHIL PAINT HARDWARE",
+    "code": "5235",
+    "date": "20-12-2025 18:14:11 PM"
+  },
+  {
+    "srNo": 479,
+    "name": "MAHAJAN TRADER",
+    "code": "1465",
+    "date": "20-12-2025 18:10:03 PM"
+  },
+  {
+    "srNo": 480,
+    "name": "SHREE JI",
+    "code": "4225",
+    "date": "20-12-2025 17:19:00 PM"
+  },
+  {
+    "srNo": 481,
+    "name": "AGGARWAL SANITARY STORE",
+    "code": "2525",
+    "date": "20-12-2025 17:18:34 PM"
+  },
+  {
+    "srNo": 482,
+    "name": "M.R PUMP",
+    "code": "2525",
+    "date": "20-12-2025 17:18:06 PM"
+  },
+  {
+    "srNo": 483,
+    "name": "ALOK HARDWARE",
+    "code": "5465",
+    "date": "20-12-2025 17:17:33 PM"
+  },
+  {
+    "srNo": 484,
+    "name": "TULA RAM SANITARY",
+    "code": "4521",
+    "date": "19-12-2025 12:33:27 PM"
+  },
+  {
+    "srNo": 485,
+    "name": "ISLAM ELECTRICAL",
+    "code": "5E5E5",
+    "date": "18-12-2025 12:16:46 PM"
+  },
+  {
+    "srNo": 486,
+    "name": "MURARI SANITARY",
+    "code": "D163",
+    "date": "28-06-2025 10:57:29 AM"
+  },
+  {
+    "srNo": 487,
+    "name": "DOTARAM SANITARY",
+    "code": "D162",
+    "date": "23-06-2025 11:56:42 AM"
+  },
+  {
+    "srNo": 488,
+    "name": "RADIANT LIGHTS",
+    "code": "D161",
+    "date": "18-06-2025 10:36:55 AM"
+  },
+  {
+    "srNo": 489,
+    "name": "SATHISH SUBMERSIBLE",
+    "code": "D160",
+    "date": "24-02-2025 14:21:35 PM"
+  },
+  {
+    "srNo": 490,
+    "name": "V.R GUPTA",
+    "code": "D159",
+    "date": "24-02-2025 14:19:21 PM"
+  },
+  {
+    "srNo": 491,
+    "name": "SAMAD HARDWARE",
+    "code": "D158",
+    "date": "19-02-2025 11:29:46 AM"
+  },
+  {
+    "srNo": 492,
+    "name": "PIRAK SANITARY",
+    "code": "D157",
+    "date": "29-01-2025 18:09:53 PM"
+  },
+  {
+    "srNo": 493,
+    "name": "HARYANA TRADING",
+    "code": "D156",
+    "date": "28-01-2025 14:42:56 PM"
+  },
+  {
+    "srNo": 494,
+    "name": "BANSAL ELECTRICAL",
+    "code": "D155",
+    "date": "17-01-2025 23:44:39 PM"
+  },
+  {
+    "srNo": 495,
+    "name": "RAJU ELECTRICAL",
+    "code": "D154",
+    "date": "11-01-2025 11:49:18 AM"
+  },
+  {
+    "srNo": 496,
+    "name": "JAI DURGA",
+    "code": "D153",
+    "date": "10-12-2024 11:34:29 AM"
+  },
+  {
+    "srNo": 497,
+    "name": "LIMBA SANITARY",
+    "code": "D152",
+    "date": "10-12-2024 11:22:39 AM"
+  },
+  {
+    "srNo": 498,
+    "name": "NITESH TRADING",
+    "code": "D151",
+    "date": "05-12-2024 11:08:43 AM"
+  },
+  {
+    "srNo": 499,
+    "name": "R.S SANITARY",
+    "code": "D150",
+    "date": "05-12-2024 10:41:54 AM"
+  },
+  {
+    "srNo": 500,
+    "name": "NATRAJ HARDWARE",
+    "code": "D149",
+    "date": "03-12-2024 12:47:43 PM"
+  },
+  {
+    "srNo": 501,
+    "name": "PRADHAN HARDWARE",
+    "code": "D148",
+    "date": "03-12-2024 11:21:34 AM"
+  },
+  {
+    "srNo": 502,
+    "name": "PANT PAINT",
+    "code": "D147",
+    "date": "30-11-2024 10:52:20 AM"
+  },
+  {
+    "srNo": 503,
+    "name": "YEKTA SANITARY",
+    "code": "D146",
+    "date": "28-11-2024 10:14:37 AM"
+  },
+  {
+    "srNo": 504,
+    "name": "GANESH HARDWARE",
+    "code": "D145",
+    "date": "28-11-2024 10:06:19 AM"
+  },
+  {
+    "srNo": 505,
+    "name": "G.M TRADERS",
+    "code": "D144",
+    "date": "27-11-2024 18:21:02 PM"
+  },
+  {
+    "srNo": 506,
+    "name": "RAJPUL BORING",
+    "code": "D143",
+    "date": "23-11-2024 14:04:57 PM"
+  },
+  {
+    "srNo": 507,
+    "name": "D.S PAINT",
+    "code": "D142",
+    "date": "21-11-2024 11:13:48 AM"
+  },
+  {
+    "srNo": 508,
+    "name": "SAHAB SINGH SANITARY",
+    "code": "D141",
+    "date": "21-11-2024 11:10:33 AM"
+  },
+  {
+    "srNo": 509,
+    "name": "SUJATA ELECTRICAL",
+    "code": "D140",
+    "date": "19-11-2024 10:56:44 AM"
+  },
+  {
+    "srNo": 510,
+    "name": "SONU CEMENT",
+    "code": "D139",
+    "date": "18-11-2024 11:23:34 AM"
+  },
+  {
+    "srNo": 511,
+    "name": "VEENA TRADERS",
+    "code": "D138",
+    "date": "18-11-2024 10:55:47 AM"
+  },
+  {
+    "srNo": 512,
+    "name": "SABHRBAL SANITARY",
+    "code": "D137",
+    "date": "14-11-2024 10:49:19 AM"
+  },
+  {
+    "srNo": 513,
+    "name": "LIVING STYLE",
+    "code": "D136",
+    "date": "13-11-2024 16:38:03 PM"
+  },
+  {
+    "srNo": 514,
+    "name": "M.K SANITARY",
+    "code": "D135",
+    "date": "13-11-2024 16:33:19 PM"
+  },
+  {
+    "srNo": 515,
+    "name": "FLOW TRADERS",
+    "code": "D134",
+    "date": "11-11-2024 10:35:43 AM"
+  },
+  {
+    "srNo": 516,
+    "name": "LAXMI HARDWARE",
+    "code": "D133",
+    "date": "06-11-2024 07:47:43 AM"
+  },
+  {
+    "srNo": 517,
+    "name": "YAMEEN HARDWARE",
+    "code": "D132",
+    "date": "02-11-2024 09:14:15 AM"
+  },
+  {
+    "srNo": 518,
+    "name": "MUTTAL HARDWARE",
+    "code": "D131",
+    "date": "02-11-2024 09:05:48 AM"
+  },
+  {
+    "srNo": 519,
+    "name": "MAHESH ELECTRICAL",
+    "code": "D130",
+    "date": "02-11-2024 09:02:02 AM"
+  },
+  {
+    "srNo": 520,
+    "name": "VISHNU HARDWARE",
+    "code": "D129",
+    "date": "29-10-2024 12:27:21 PM"
+  },
+  {
+    "srNo": 521,
+    "name": "RAKESH ELECTRONICS",
+    "code": "D128",
+    "date": "28-10-2024 17:25:57 PM"
+  },
+  {
+    "srNo": 522,
+    "name": "AMBA PAINT",
+    "code": "D127",
+    "date": "28-10-2024 17:04:48 PM"
+  },
+  {
+    "srNo": 523,
+    "name": "PRINCE HARDWARE",
+    "code": "D126",
+    "date": "28-10-2024 17:01:54 PM"
+  },
+  {
+    "srNo": 524,
+    "name": "HARS SERVICE",
+    "code": "D125",
+    "date": "28-10-2024 15:54:15 PM"
+  },
+  {
+    "srNo": 525,
+    "name": "SAIFI HARDWARE",
+    "code": "D124",
+    "date": "28-10-2024 15:45:39 PM"
+  },
+  {
+    "srNo": 526,
+    "name": "GAURAV SANITARY",
+    "code": "D123",
+    "date": "26-10-2024 14:29:40 PM"
+  },
+  {
+    "srNo": 527,
+    "name": "MAHAVEER SANITARY",
+    "code": "D122",
+    "date": "26-10-2024 14:26:37 PM"
+  },
+  {
+    "srNo": 528,
+    "name": "PRAKASH HARDWARE",
+    "code": "D121",
+    "date": "25-10-2024 12:58:29 PM"
+  },
+  {
+    "srNo": 529,
+    "name": "RAJEEV HARDWARE",
+    "code": "D120",
+    "date": "25-10-2024 12:35:30 PM"
+  },
+  {
+    "srNo": 530,
+    "name": "BISST ELECTRONICS",
+    "code": "D119",
+    "date": "24-10-2024 14:28:17 PM"
+  },
+  {
+    "srNo": 531,
+    "name": "SHREE SHYAM TRADERS",
+    "code": "D118",
+    "date": "22-10-2024 11:28:08 AM"
+  },
+  {
+    "srNo": 532,
+    "name": "S.B HARDWARE",
+    "code": "D117",
+    "date": "22-10-2024 08:00:36 AM"
+  },
+  {
+    "srNo": 533,
+    "name": "VR PUMP",
+    "code": "D116",
+    "date": "22-10-2024 07:54:59 AM"
+  },
+  {
+    "srNo": 534,
+    "name": "SHIV SAMBHU SANITARY",
+    "code": "D115",
+    "date": "22-10-2024 07:54:47 AM"
+  },
+  {
+    "srNo": 535,
+    "name": "SAGUN HARDWARE",
+    "code": "D114",
+    "date": "22-10-2024 07:48:30 AM"
+  },
+  {
+    "srNo": 536,
+    "name": "M.B.H SANITARY",
+    "code": "D113",
+    "date": "19-10-2024 15:38:31 PM"
+  },
+  {
+    "srNo": 537,
+    "name": "BINDAL SANITARY",
+    "code": "D112",
+    "date": "19-10-2024 07:54:27 AM"
+  },
+  {
+    "srNo": 538,
+    "name": "NASIM HARDWARE",
+    "code": "D110",
+    "date": "19-10-2024 07:48:00 AM"
+  },
+  {
+    "srNo": 539,
+    "name": "BHATIYA SANITARY",
+    "code": "D109",
+    "date": "17-10-2024 09:55:33 AM"
+  },
+  {
+    "srNo": 540,
+    "name": "SAHIL PAINT",
+    "code": "D108",
+    "date": "16-10-2024 10:26:44 AM"
+  },
+  {
+    "srNo": 541,
+    "name": "SHYAM TRADERS",
+    "code": "D107",
+    "date": "16-10-2024 10:11:51 AM"
+  },
+  {
+    "srNo": 542,
+    "name": "SHRI RAM PAINT",
+    "code": "D106",
+    "date": "16-10-2024 09:04:41 AM"
+  },
+  {
+    "srNo": 543,
+    "name": "YAMUNA PUMP",
+    "code": "D105",
+    "date": "10-10-2024 17:36:02 PM"
+  },
+  {
+    "srNo": 544,
+    "name": "D.K HARDWARE",
+    "code": "D104",
+    "date": "10-10-2024 17:33:41 PM"
+  },
+  {
+    "srNo": 545,
+    "name": "JAI AMBEY SANITARY",
+    "code": "D103",
+    "date": "10-10-2024 17:20:48 PM"
+  },
+  {
+    "srNo": 546,
+    "name": "GULAB TRADERS",
+    "code": "D102",
+    "date": "10-10-2024 11:00:48 AM"
+  },
+  {
+    "srNo": 547,
+    "name": "KAILASH HARDWARE",
+    "code": "D101",
+    "date": "09-10-2024 16:04:31 PM"
+  },
+  {
+    "srNo": 548,
+    "name": "HAPPY COLOR PAINT",
+    "code": "D100",
+    "date": "09-10-2024 15:54:44 PM"
+  },
+  {
+    "srNo": 549,
+    "name": "MR PUMP",
+    "code": "D099",
+    "date": "09-10-2024 15:49:40 PM"
+  },
+  {
+    "srNo": 550,
+    "name": "KAPIL ELECTRICAL",
+    "code": "D098",
+    "date": "09-10-2024 15:43:53 PM"
+  },
+  {
+    "srNo": 551,
+    "name": "GUPTA TRADERS",
+    "code": "D097",
+    "date": "09-10-2024 15:32:06 PM"
+  },
+  {
+    "srNo": 552,
+    "name": "GUPTA HARDWARE",
+    "code": "D096",
+    "date": "09-10-2024 07:47:29 AM"
+  },
+  {
+    "srNo": 553,
+    "name": "BALAJI SANITARY",
+    "code": "D095",
+    "date": "08-10-2024 18:17:34 PM"
+  },
+  {
+    "srNo": 554,
+    "name": "MONIKA PAINT",
+    "code": "D094",
+    "date": "08-10-2024 14:12:15 PM"
+  },
+  {
+    "srNo": 555,
+    "name": "DEV SANITARY",
+    "code": "D093",
+    "date": "07-10-2024 15:09:28 PM"
+  },
+  {
+    "srNo": 556,
+    "name": "BHARAT SANITARY",
+    "code": "D092",
+    "date": "07-10-2024 14:11:31 PM"
+  },
+  {
+    "srNo": 557,
+    "name": "S.K PUMP",
+    "code": "D091",
+    "date": "07-10-2024 14:10:14 PM"
+  },
+  {
+    "srNo": 558,
+    "name": "KRISHNA PAINT",
+    "code": "D090",
+    "date": "07-10-2024 14:08:54 PM"
+  },
+  {
+    "srNo": 559,
+    "name": "RANVEER SANITARY",
+    "code": "D089",
+    "date": "07-10-2024 14:08:07 PM"
+  },
+  {
+    "srNo": 560,
+    "name": "H.K ELECTRICAL",
+    "code": "D088",
+    "date": "07-10-2024 14:03:47 PM"
+  },
+  {
+    "srNo": 561,
+    "name": "HINDUSTAN SANITARY",
+    "code": "D087",
+    "date": "07-10-2024 13:57:26 PM"
+  },
+  {
+    "srNo": 562,
+    "name": "VARDHMAN ELECTRICALS",
+    "code": "D086",
+    "date": "06-10-2024 13:35:14 PM"
+  },
+  {
+    "srNo": 563,
+    "name": "BALAJI HARDWARE",
+    "code": "D085",
+    "date": "03-10-2024 18:25:23 PM"
+  },
+  {
+    "srNo": 564,
+    "name": "SHRISHTI PAINT",
+    "code": "D084",
+    "date": "03-10-2024 16:14:10 PM"
+  },
+  {
+    "srNo": 565,
+    "name": "SHIV TRADERS",
+    "code": "D083",
+    "date": "03-10-2024 16:08:31 PM"
+  },
+  {
+    "srNo": 566,
+    "name": "SAKSHI PAINT",
+    "code": "D082",
+    "date": "03-10-2024 16:08:01 PM"
+  },
+  {
+    "srNo": 567,
+    "name": "RAJ PAINT",
+    "code": "D081",
+    "date": "03-10-2024 16:07:43 PM"
+  },
+  {
+    "srNo": 568,
+    "name": "RK SANITARY",
+    "code": "D080",
+    "date": "03-10-2024 16:07:30 PM"
+  },
+  {
+    "srNo": 569,
+    "name": "PARAS BUILDER",
+    "code": "D079",
+    "date": "03-10-2024 16:07:10 PM"
+  },
+  {
+    "srNo": 570,
+    "name": "NITHIN PAINT",
+    "code": "D078",
+    "date": "03-10-2024 16:06:55 PM"
+  },
+  {
+    "srNo": 571,
+    "name": "NEERAJ PAINT",
+    "code": "D077",
+    "date": "03-10-2024 16:06:44 PM"
+  },
+  {
+    "srNo": 572,
+    "name": "NAVRANG PAINTS &H/W STORE",
+    "code": "D076",
+    "date": "03-10-2024 16:06:33 PM"
+  },
+  {
+    "srNo": 573,
+    "name": "MASTER PAINT",
+    "code": "D075",
+    "date": "03-10-2024 16:06:20 PM"
+  },
+  {
+    "srNo": 574,
+    "name": "LALIT ELECTRICAL",
+    "code": "D074",
+    "date": "03-10-2024 16:06:06 PM"
+  },
+  {
+    "srNo": 575,
+    "name": "KANHIYA TRADERS",
+    "code": "D073",
+    "date": "03-10-2024 16:05:53 PM"
+  },
+  {
+    "srNo": 576,
+    "name": "KALARA SANITARY",
+    "code": "D072",
+    "date": "03-10-2024 16:05:23 PM"
+  },
+  {
+    "srNo": 577,
+    "name": "AGARWAL ELECTRICAL",
+    "code": "D071",
+    "date": "03-10-2024 16:05:09 PM"
+  },
+  {
+    "srNo": 578,
+    "name": "JINDAL ELECTRICAL",
+    "code": "D070",
+    "date": "03-10-2024 16:04:56 PM"
+  },
+  {
+    "srNo": 579,
+    "name": "JAIN PAINT",
+    "code": "D069",
+    "date": "03-10-2024 16:04:41 PM"
+  },
+  {
+    "srNo": 580,
+    "name": "NARAYAN ELECTRICAL",
+    "code": "D068",
+    "date": "03-10-2024 16:04:22 PM"
+  },
+  {
+    "srNo": 581,
+    "name": "GURUNANAK PAINT",
+    "code": "D067",
+    "date": "03-10-2024 16:04:08 PM"
+  },
+  {
+    "srNo": 582,
+    "name": "SAKTHI TRADERS",
+    "code": "D066",
+    "date": "03-10-2024 16:03:51 PM"
+  },
+  {
+    "srNo": 583,
+    "name": "GOPAL HARDWARE",
+    "code": "D065",
+    "date": "03-10-2024 16:03:39 PM"
+  },
+  {
+    "srNo": 584,
+    "name": "EKTA SANITARY",
+    "code": "D064",
+    "date": "03-10-2024 16:03:23 PM"
+  },
+  {
+    "srNo": 585,
+    "name": "DEEPAK TRADING",
+    "code": "D063",
+    "date": "03-10-2024 16:03:09 PM"
+  },
+  {
+    "srNo": 586,
+    "name": "BITTO ELECTRICAL",
+    "code": "D062",
+    "date": "03-10-2024 16:02:53 PM"
+  },
+  {
+    "srNo": 587,
+    "name": "NARENDRA ENGINEERING",
+    "code": "D061",
+    "date": "03-10-2024 16:02:37 PM"
+  },
+  {
+    "srNo": 588,
+    "name": "MANIS SANITARY",
+    "code": "D060",
+    "date": "03-10-2024 16:02:20 PM"
+  },
+  {
+    "srNo": 589,
+    "name": "DURGA PAINT",
+    "code": "D059",
+    "date": "03-10-2024 16:02:06 PM"
+  },
+  {
+    "srNo": 590,
+    "name": "BUDHIRAJA ARON STORE",
+    "code": "D058",
+    "date": "03-10-2024 16:01:49 PM"
+  },
+  {
+    "srNo": 591,
+    "name": "SHIV HARI ELECTRICAL",
+    "code": "D057",
+    "date": "03-10-2024 16:01:22 PM"
+  },
+  {
+    "srNo": 592,
+    "name": "NEW MAHALAKSHMI",
+    "code": "D056",
+    "date": "03-10-2024 16:01:02 PM"
+  },
+  {
+    "srNo": 593,
+    "name": "AGARWAL PUMP",
+    "code": "D055",
+    "date": "03-10-2024 16:00:46 PM"
+  },
+  {
+    "srNo": 594,
+    "name": "BODH RAJ",
+    "code": "D054",
+    "date": "03-10-2024 16:00:33 PM"
+  },
+  {
+    "srNo": 595,
+    "name": "HANS SERVICE",
+    "code": "D053",
+    "date": "03-10-2024 16:00:17 PM"
+  },
+  {
+    "srNo": 596,
+    "name": "SINGHAL SANITARY",
+    "code": "D052",
+    "date": "03-10-2024 16:00:00 PM"
+  },
+  {
+    "srNo": 597,
+    "name": "VIKAS TRADING COMPANY",
+    "code": "D051",
+    "date": "03-10-2024 15:59:43 PM"
+  },
+  {
+    "srNo": 598,
+    "name": "MITAL HARDWARE",
+    "code": "D050",
+    "date": "03-10-2024 15:59:30 PM"
+  },
+  {
+    "srNo": 599,
+    "name": "GUPTA ELECTRICAL",
+    "code": "D049",
+    "date": "03-10-2024 15:59:17 PM"
+  },
+  {
+    "srNo": 600,
+    "name": "GUPTA PAINT",
+    "code": "D048",
+    "date": "03-10-2024 15:59:06 PM"
+  },
+  {
+    "srNo": 601,
+    "name": "RAMA SANITARY",
+    "code": "D047",
+    "date": "03-10-2024 15:58:54 PM"
+  },
+  {
+    "srNo": 602,
+    "name": "YADAV TRADERS",
+    "code": "D046",
+    "date": "03-10-2024 15:58:37 PM"
+  },
+  {
+    "srNo": 603,
+    "name": "HAJI BABU SANITARY",
+    "code": "D045",
+    "date": "03-10-2024 15:58:24 PM"
+  },
+  {
+    "srNo": 604,
+    "name": "DURGESH PAINT",
+    "code": "D044",
+    "date": "03-10-2024 15:58:07 PM"
+  },
+  {
+    "srNo": 605,
+    "name": "AK TRADERS",
+    "code": "D043",
+    "date": "03-10-2024 15:57:46 PM"
+  },
+  {
+    "srNo": 606,
+    "name": "RADHEY RADHEY PAINT",
+    "code": "D042",
+    "date": "03-10-2024 15:57:33 PM"
+  },
+  {
+    "srNo": 607,
+    "name": "SACHIN SANITARY",
+    "code": "D041",
+    "date": "03-10-2024 15:57:11 PM"
+  },
+  {
+    "srNo": 608,
+    "name": "GARG SANITARY STORE",
+    "code": "D040",
+    "date": "03-10-2024 15:56:58 PM"
+  },
+  {
+    "srNo": 609,
+    "name": "OH SANITARY",
+    "code": "D039",
+    "date": "03-10-2024 15:56:41 PM"
+  },
+  {
+    "srNo": 610,
+    "name": "OM TRADERS",
+    "code": "D038",
+    "date": "03-10-2024 15:56:27 PM"
+  },
+  {
+    "srNo": 611,
+    "name": "BHANDARI SANITARY",
+    "code": "D037",
+    "date": "03-10-2024 15:56:13 PM"
+  },
+  {
+    "srNo": 612,
+    "name": "ANIL SANITARY",
+    "code": "D036",
+    "date": "03-10-2024 15:55:52 PM"
+  },
+  {
+    "srNo": 613,
+    "name": "ANIL PAINT",
+    "code": "D035",
+    "date": "03-10-2024 15:55:40 PM"
+  },
+  {
+    "srNo": 614,
+    "name": "NEW SHARMA PAINT",
+    "code": "D034",
+    "date": "03-10-2024 15:55:29 PM"
+  },
+  {
+    "srNo": 615,
+    "name": "SHARMA SANITARY",
+    "code": "D033",
+    "date": "03-10-2024 15:55:16 PM"
+  },
+  {
+    "srNo": 616,
+    "name": "SHARMA PAINT",
+    "code": "D032",
+    "date": "03-10-2024 15:54:55 PM"
+  },
+  {
+    "srNo": 617,
+    "name": "ARYA FILTER",
+    "code": "D031",
+    "date": "03-10-2024 15:54:29 PM"
+  },
+  {
+    "srNo": 618,
+    "name": "NAGAR TRADERS",
+    "code": "D030",
+    "date": "03-10-2024 15:54:13 PM"
+  },
+  {
+    "srNo": 619,
+    "name": "RISHAV HARDWARE",
+    "code": "D029",
+    "date": "03-10-2024 15:53:59 PM"
+  },
+  {
+    "srNo": 620,
+    "name": "JAMUNA PUMP",
+    "code": "D028",
+    "date": "03-10-2024 15:53:34 PM"
+  },
+  {
+    "srNo": 621,
+    "name": "DURGA BUILDER",
+    "code": "D027",
+    "date": "03-10-2024 15:53:20 PM"
+  },
+  {
+    "srNo": 622,
+    "name": "MITTAL SANITARY",
+    "code": "D026",
+    "date": "03-10-2024 15:53:06 PM"
+  },
+  {
+    "srNo": 623,
+    "name": "SUNITA SANITARY",
+    "code": "D025",
+    "date": "03-10-2024 15:52:48 PM"
+  },
+  {
+    "srNo": 624,
+    "name": "DEV HARDWARE",
+    "code": "D024",
+    "date": "03-10-2024 15:52:36 PM"
+  },
+  {
+    "srNo": 625,
+    "name": "ARORA PAINT",
+    "code": "D023",
+    "date": "03-10-2024 15:52:16 PM"
+  },
+  {
+    "srNo": 626,
+    "name": "SHARMA WATER",
+    "code": "D022",
+    "date": "03-10-2024 15:52:06 PM"
+  },
+  {
+    "srNo": 627,
+    "name": "KUMAR SANITARY",
+    "code": "D021",
+    "date": "03-10-2024 15:51:50 PM"
+  },
+  {
+    "srNo": 628,
+    "name": "SRI JEE PAINT",
+    "code": "D020",
+    "date": "03-10-2024 15:51:35 PM"
+  },
+  {
+    "srNo": 629,
+    "name": "SUBHAM PAINT",
+    "code": "D019",
+    "date": "03-10-2024 15:47:00 PM"
+  },
+  {
+    "srNo": 630,
+    "name": "CHAWALA PAINT",
+    "code": "D018",
+    "date": "03-10-2024 15:46:41 PM"
+  },
+  {
+    "srNo": 631,
+    "name": "AKSHAYA BUILDER",
+    "code": "D017",
+    "date": "03-10-2024 15:46:24 PM"
+  },
+  {
+    "srNo": 632,
+    "name": "PREM PUMP",
+    "code": "D016",
+    "date": "03-10-2024 15:46:11 PM"
+  },
+  {
+    "srNo": 633,
+    "name": "GOYAL PAINT",
+    "code": "D015",
+    "date": "03-10-2024 15:45:59 PM"
+  },
+  {
+    "srNo": 634,
+    "name": "AGARWAL SANITARY",
+    "code": "D014",
+    "date": "03-10-2024 15:45:40 PM"
+  },
+  {
+    "srNo": 635,
+    "name": "AGARWAL TRADERS",
+    "code": "D013",
+    "date": "03-10-2024 15:45:25 PM"
+  },
+  {
+    "srNo": 636,
+    "name": "GARG SANITATION",
+    "code": "D012",
+    "date": "03-10-2024 15:45:14 PM"
+  },
+  {
+    "srNo": 637,
+    "name": "GANGOTRI SANITARY",
+    "code": "D011",
+    "date": "03-10-2024 15:44:58 PM"
+  },
+  {
+    "srNo": 638,
+    "name": "VS PAINT",
+    "code": "D010",
+    "date": "03-10-2024 15:44:38 PM"
+  },
+  {
+    "srNo": 639,
+    "name": "JAY MATA TRADERS",
+    "code": "D009",
+    "date": "03-10-2024 15:44:18 PM"
+  },
+  {
+    "srNo": 640,
+    "name": "VANS TRADER",
+    "code": "D008",
+    "date": "03-10-2024 15:43:10 PM"
+  },
+  {
+    "srNo": 641,
+    "name": "WARIS ELECTRICAL",
+    "code": "D007",
+    "date": "03-10-2024 15:42:54 PM"
+  },
+  {
+    "srNo": 642,
+    "name": "LUCKY PAINT",
+    "code": "D006",
+    "date": "03-10-2024 15:42:33 PM"
+  },
+  {
+    "srNo": 643,
+    "name": "CHAURSIA SANITARY STORE",
+    "code": "D005",
+    "date": "03-10-2024 15:42:18 PM"
+  },
+  {
+    "srNo": 644,
+    "name": "S.K SANITARY",
+    "code": "D004",
+    "date": "03-10-2024 15:40:22 PM"
+  },
+  {
+    "srNo": 645,
+    "name": "RAHUL SANITARY",
+    "code": "D003",
+    "date": "03-10-2024 15:39:38 PM"
+  },
+  {
+    "srNo": 646,
+    "name": "KRISHNA BORING",
+    "code": "D002",
+    "date": "25-09-2024 18:54:02 PM"
+  },
+  {
+    "srNo": 647,
+    "name": "NIRULA BORING",
+    "code": "D001",
+    "date": "25-09-2024 18:53:33 PM"
+  },
+  {
+    "srNo": 648,
+    "name": "AAAA",
+    "code": "AAAA",
+    "date": "12-09-2024 18:59:08 PM"
+  },
+  {
+    "srNo": 649,
+    "name": "aaa",
+    "code": "aaa",
+    "date": "12-09-2024 18:59:08 PM"
+  }
+]

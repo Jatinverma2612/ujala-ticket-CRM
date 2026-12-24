@@ -1,0 +1,674 @@
+[
+  {
+    "srNo": 1,
+    "reason": "WATER ENTRY IN MOTOR",
+    "code": "W12",
+    "date": "05-12-2026 10:31:15 AM"
+  },
+  {
+    "srNo": 2,
+    "reason": "PRESSURE CONTROL SWITCH FAULT",
+    "code": "23964",
+    "date": "30-11-2026 16:11:11 PM"
+  },
+  {
+    "srNo": 3,
+    "reason": "POOR CONDITION & HEAD FAULT",
+    "code": "25168",
+    "date": "26-11-2026 16:44:18 PM"
+  },
+  {
+    "srNo": 4,
+    "reason": "Winding fault",
+    "code": "25172",
+    "date": "23-11-2026 13:14:31 PM"
+  },
+  {
+    "srNo": 5,
+    "reason": "O Ring Fault",
+    "code": "24989",
+    "date": "21-11-2026 11:19:24 AM"
+  },
+  {
+    "srNo": 6,
+    "reason": "SHORT & POOR CONDITION",
+    "code": "25030",
+    "date": "20-11-2026 13:25:15 PM"
+  },
+  {
+    "srNo": 7,
+    "reason": "Pressure Control Set Ok",
+    "code": "25010",
+    "date": "19-11-2026 16:00:38 PM"
+  },
+  {
+    "srNo": 8,
+    "reason": "Yellow Wire Not Working",
+    "code": "25027",
+    "date": "19-11-2026 15:08:45 PM"
+  },
+  {
+    "srNo": 9,
+    "reason": "Red Wire Not Working",
+    "code": "2506",
+    "date": "19-11-2026 15:07:29 PM"
+  },
+  {
+    "srNo": 10,
+    "reason": "PUMP SEIZE",
+    "code": "24753",
+    "date": "28-10-2026 17:09:58 PM"
+  },
+  {
+    "srNo": 11,
+    "reason": "LOW PRESSURE & BEARING SOUND",
+    "code": "24741",
+    "date": "28-10-2026 12:51:18 PM"
+  },
+  {
+    "srNo": 12,
+    "reason": "POOR CONDITION & OUT OF WARRANTY",
+    "code": "00002",
+    "date": "27-10-2026 12:05:31 PM"
+  },
+  {
+    "srNo": 13,
+    "reason": "IMPELLER & BEARING FAULT",
+    "code": "24666",
+    "date": "26-10-2026 20:53:20 PM"
+  },
+  {
+    "srNo": 14,
+    "reason": "HEAD DAMAGE",
+    "code": "24432",
+    "date": "15-10-2026 18:45:07 PM"
+  },
+  {
+    "srNo": 15,
+    "reason": "NRV & HEAD FAULT",
+    "code": "24524",
+    "date": "14-10-2026 21:46:33 PM"
+  },
+  {
+    "srNo": 16,
+    "reason": "FALSE COMPLAINT",
+    "code": "24519",
+    "date": "14-10-2026 11:46:05 AM"
+  },
+  {
+    "srNo": 17,
+    "reason": "DEALER COMPLAINT",
+    "code": "24491",
+    "date": "13-10-2026 16:12:30 PM"
+  },
+  {
+    "srNo": 18,
+    "reason": "CAPACITOR & SEAL FAULT",
+    "code": "24364",
+    "date": "06-10-2026 23:02:54 PM"
+  },
+  {
+    "srNo": 19,
+    "reason": "FAN JAM",
+    "code": "24336",
+    "date": "05-10-2026 15:21:50 PM"
+  },
+  {
+    "srNo": 20,
+    "reason": "STATOR CHECK VALVES FALUT",
+    "code": "24304",
+    "date": "02-10-2026 18:55:17 PM"
+  },
+  {
+    "srNo": 21,
+    "reason": "HEAD IMPELLER FAULT",
+    "code": "24286",
+    "date": "01-10-2026 16:01:58 PM"
+  },
+  {
+    "srNo": 22,
+    "reason": "AUTO CUT FAULT",
+    "code": "24219",
+    "date": "28-09-2026 22:20:22 PM"
+  },
+  {
+    "srNo": 23,
+    "reason": "SHORT CIRCUIT",
+    "code": "24107",
+    "date": "21-09-2026 12:58:27 PM"
+  },
+  {
+    "srNo": 24,
+    "reason": "BEARING SEAL FAULT",
+    "code": "24078",
+    "date": "19-09-2026 12:25:04 PM"
+  },
+  {
+    "srNo": 25,
+    "reason": "RESISTANCE FAILURE",
+    "code": "23974",
+    "date": "14-09-2026 17:21:53 PM"
+  },
+  {
+    "srNo": 26,
+    "reason": "AIR LEAKAGE",
+    "code": "23920",
+    "date": "10-09-2026 18:03:27 PM"
+  },
+  {
+    "srNo": 27,
+    "reason": "PRESSURE CONTROL SWITCH",
+    "code": "23899",
+    "date": "08-09-2026 17:28:50 PM"
+  },
+  {
+    "srNo": 28,
+    "reason": "POOR CONDITION",
+    "code": "23837",
+    "date": "08-09-2026 14:33:43 PM"
+  },
+  {
+    "srNo": 29,
+    "reason": "STATOR FAULT",
+    "code": "23806",
+    "date": "07-09-2026 16:54:25 PM"
+  },
+  {
+    "srNo": 30,
+    "reason": "HOUSE WIRING FAULT",
+    "code": "23822",
+    "date": "05-09-2026 17:42:08 PM"
+  },
+  {
+    "srNo": 31,
+    "reason": "ROLL PIPE FAULT",
+    "code": "23802",
+    "date": "05-09-2026 12:50:36 PM"
+  },
+  {
+    "srNo": 32,
+    "reason": "AIR PROBLEM",
+    "code": "23792",
+    "date": "05-09-2026 12:31:33 PM"
+  },
+  {
+    "srNo": 33,
+    "reason": "CALL NOT ATTEND",
+    "code": "23798",
+    "date": "04-09-2026 17:16:33 PM"
+  },
+  {
+    "srNo": 34,
+    "reason": "NOT WORKING",
+    "code": "23721",
+    "date": "01-09-2026 17:21:47 PM"
+  },
+  {
+    "srNo": 35,
+    "reason": "FAN BREAK",
+    "code": "23731",
+    "date": "31-08-2026 17:36:36 PM"
+  },
+  {
+    "srNo": 36,
+    "reason": "FAN CHANGED",
+    "code": "23730",
+    "date": "31-08-2026 17:22:14 PM"
+  },
+  {
+    "srNo": 37,
+    "reason": "PUMP OUT OF DELHI",
+    "code": "5468",
+    "date": "20-08-2026 14:31:50 PM"
+  },
+  {
+    "srNo": 38,
+    "reason": "CHACKWAL FAULT",
+    "code": "5685",
+    "date": "17-07-2026 14:27:48 PM"
+  },
+  {
+    "srNo": 39,
+    "reason": "Replacements",
+    "code": "rep",
+    "date": "12-06-2026 16:16:04 PM"
+  },
+  {
+    "srNo": 40,
+    "reason": "STICKER DEALER CHANGE",
+    "code": "8546",
+    "date": "05-06-2026 11:07:29 AM"
+  },
+  {
+    "srNo": 41,
+    "reason": "PUMP RUNNING SLOW",
+    "code": "4552",
+    "date": "15-04-2026 17:31:53 PM"
+  },
+  {
+    "srNo": 42,
+    "reason": "Pump Condition not Ok",
+    "code": "4458",
+    "date": "07-04-2026 16:44:23 PM"
+  },
+  {
+    "srNo": 43,
+    "reason": "No Proof",
+    "code": "noproof",
+    "date": "07-04-2026 15:01:44 PM"
+  },
+  {
+    "srNo": 44,
+    "reason": "Head Bracket Fault",
+    "code": "HeadBracketFault",
+    "date": "03-04-2026 16:34:04 PM"
+  },
+  {
+    "srNo": 45,
+    "reason": "Charging Adaptor Fault",
+    "code": "Adaptor",
+    "date": "27-03-2026 12:10:46 PM"
+  },
+  {
+    "srNo": 46,
+    "reason": "PHONE SWITCH OFF",
+    "code": "1234",
+    "date": "03-02-2026 11:21:03 AM"
+  },
+  {
+    "srNo": 47,
+    "reason": "WATER ENTRY INTO MOTOR - PIPE LEAKAGE",
+    "code": "PIPELEAK",
+    "date": "15-01-2026 12:29:48 PM"
+  },
+  {
+    "srNo": 48,
+    "reason": "SELF SERVICE",
+    "code": "2561",
+    "date": "31-12-2025 10:45:56 AM"
+  },
+  {
+    "srNo": 49,
+    "reason": "OUT OF WARRANTY",
+    "code": "warranty",
+    "date": "22-11-2025 11:43:14 AM"
+  },
+  {
+    "srNo": 50,
+    "reason": "AIR LOCK",
+    "code": "Air",
+    "date": "11-08-2025 16:33:20 PM"
+  },
+  {
+    "srNo": 51,
+    "reason": "BRACKET FAULT",
+    "code": "Bracket",
+    "date": "07-07-2025 11:16:06 AM"
+  },
+  {
+    "srNo": 52,
+    "reason": "WATER ENTR IN MOTOR",
+    "code": "Water",
+    "date": "28-06-2025 11:39:41 AM"
+  },
+  {
+    "srNo": 53,
+    "reason": "SHAFT BEARING SEATING LOOSE",
+    "code": "Bearing",
+    "date": "25-06-2025 10:55:39 AM"
+  },
+  {
+    "srNo": 54,
+    "reason": "PUMP RUNING REVERSE",
+    "code": "Reverse",
+    "date": "23-06-2025 11:46:43 AM"
+  },
+  {
+    "srNo": 55,
+    "reason": "SHAFT DAMAGE",
+    "code": "2530",
+    "date": "17-06-2025 10:52:42 AM"
+  },
+  {
+    "srNo": 56,
+    "reason": "BODY DAMAGE",
+    "code": "353",
+    "date": "16-06-2025 11:14:14 AM"
+  },
+  {
+    "srNo": 57,
+    "reason": "MOTOR HEATING",
+    "code": "255",
+    "date": "14-06-2025 14:20:43 PM"
+  },
+  {
+    "srNo": 58,
+    "reason": "HIGH AMPS",
+    "code": "35633",
+    "date": "14-06-2025 11:48:24 AM"
+  },
+  {
+    "srNo": 59,
+    "reason": "HIGH VOLTAGE FAIL",
+    "code": "5236",
+    "date": "14-06-2025 11:12:47 AM"
+  },
+  {
+    "srNo": 60,
+    "reason": "MOTOR BURNT",
+    "code": "222",
+    "date": "14-06-2025 11:08:24 AM"
+  },
+  {
+    "srNo": 61,
+    "reason": "LEG BROKEN",
+    "code": "822",
+    "date": "13-06-2025 13:06:52 PM"
+  },
+  {
+    "srNo": 62,
+    "reason": "LOW SUCTION",
+    "code": "Low",
+    "date": "03-06-2025 12:52:20 PM"
+  },
+  {
+    "srNo": 63,
+    "reason": "OVER HEATING",
+    "code": "OverLoad",
+    "date": "03-06-2025 12:36:44 PM"
+  },
+  {
+    "srNo": 64,
+    "reason": "PUMP FAULT",
+    "code": "Pump",
+    "date": "04-04-2025 18:46:38 PM"
+  },
+  {
+    "srNo": 65,
+    "reason": "HOUSE LOCKED",
+    "code": "Locked",
+    "date": "04-04-2025 18:46:06 PM"
+  },
+  {
+    "srNo": 66,
+    "reason": "LOW PRESSURE",
+    "code": "Pressure",
+    "date": "27-02-2025 10:58:21 AM"
+  },
+  {
+    "srNo": 67,
+    "reason": "SEAL FAULT",
+    "code": "Seal",
+    "date": "27-02-2025 10:58:01 AM"
+  },
+  {
+    "srNo": 68,
+    "reason": "BUSH PROBLEM",
+    "code": "BUSH",
+    "date": "06-02-2025 12:07:28 PM"
+  },
+  {
+    "srNo": 69,
+    "reason": "COUPLING AREA DEMAGE",
+    "code": "SHAFT",
+    "date": "17-01-2025 22:53:54 PM"
+  },
+  {
+    "srNo": 70,
+    "reason": "FAN COVER DAMAGE",
+    "code": "fancover",
+    "date": "14-11-2024 10:40:54 AM"
+  },
+  {
+    "srNo": 71,
+    "reason": "FLANGE DEMAGE",
+    "code": "FLANGE",
+    "date": "06-11-2024 10:22:28 AM"
+  },
+  {
+    "srNo": 72,
+    "reason": "OTHER BRAND PUMP",
+    "code": "OTHERPUMPS",
+    "date": "07-10-2024 11:47:38 AM"
+  },
+  {
+    "srNo": 73,
+    "reason": "ADDRESS WRONG",
+    "code": "ADDRESS",
+    "date": "07-10-2024 10:30:46 AM"
+  },
+  {
+    "srNo": 74,
+    "reason": "PHONE NOT PICKING",
+    "code": "PHONE",
+    "date": "07-10-2024 10:30:33 AM"
+  },
+  {
+    "srNo": 75,
+    "reason": "AIR PLUG FAULT",
+    "code": "APP",
+    "date": "04-10-2024 17:16:05 PM"
+  },
+  {
+    "srNo": 76,
+    "reason": "NOT ATTENDED",
+    "code": "NOT",
+    "date": "04-10-2024 15:59:55 PM"
+  },
+  {
+    "srNo": 77,
+    "reason": "SOUND",
+    "code": "SOUND",
+    "date": "04-10-2024 15:50:02 PM"
+  },
+  {
+    "srNo": 78,
+    "reason": "LEAD FAULT",
+    "code": "LEA_FLT",
+    "date": "19-09-2024 15:42:14 PM"
+  },
+  {
+    "srNo": 79,
+    "reason": "PUMP DAMAGE",
+    "code": "PMP_DMG",
+    "date": "11-09-2024 17:41:55 PM"
+  },
+  {
+    "srNo": 80,
+    "reason": "HIGH CURRENT",
+    "code": "HIG_CUR",
+    "date": "11-09-2024 12:02:16 PM"
+  },
+  {
+    "srNo": 81,
+    "reason": "PUMP CHANGED",
+    "code": "PMP_CNG",
+    "date": "08-08-2024 13:48:53 PM"
+  },
+  {
+    "srNo": 82,
+    "reason": "HEAD FAULT",
+    "code": "HEA_FLT",
+    "date": "08-08-2024 11:36:38 AM"
+  },
+  {
+    "srNo": 83,
+    "reason": "VOLTAGE PROBLEM",
+    "code": "VOL_PLM",
+    "date": "29-07-2024 11:20:38 AM"
+  },
+  {
+    "srNo": 84,
+    "reason": "TRIPPING",
+    "code": "TRIPPING",
+    "date": "29-07-2024 11:20:27 AM"
+  },
+  {
+    "srNo": 85,
+    "reason": "SHAFT CUT",
+    "code": "SFT_CUT",
+    "date": "29-07-2024 11:20:18 AM"
+  },
+  {
+    "srNo": 86,
+    "reason": "SERVICE ALREADY DONE",
+    "code": "SVR_ALR_DN",
+    "date": "29-07-2024 11:19:53 AM"
+  },
+  {
+    "srNo": 87,
+    "reason": "ROTOR FAULT",
+    "code": "ROT_FLT",
+    "date": "29-07-2024 11:19:38 AM"
+  },
+  {
+    "srNo": 88,
+    "reason": "MOTOR PUMP OK",
+    "code": "MTR_JAM_OK",
+    "date": "29-07-2024 11:19:22 AM"
+  },
+  {
+    "srNo": 89,
+    "reason": "MOTOR SHORT",
+    "code": "MTR_SRT",
+    "date": "29-07-2024 11:19:11 AM"
+  },
+  {
+    "srNo": 90,
+    "reason": "MOTOR FALL IN BOREWELL",
+    "code": "MTR_FLL_BRWL",
+    "date": "29-07-2024 11:19:02 AM"
+  },
+  {
+    "srNo": 91,
+    "reason": "PANNEL FAULT",
+    "code": "PAN_FLT",
+    "date": "29-07-2024 11:17:44 AM"
+  },
+  {
+    "srNo": 92,
+    "reason": "CONNECTING PIPE BURST",
+    "code": "CONNECTING PIPE BURST",
+    "date": "29-07-2024 11:17:32 AM"
+  },
+  {
+    "srNo": 93,
+    "reason": "OIL LEAKAGE",
+    "code": "OIL_LKG",
+    "date": "29-07-2024 11:16:45 AM"
+  },
+  {
+    "srNo": 94,
+    "reason": "NRV FAULT",
+    "code": "NRV_FLT",
+    "date": "29-07-2024 11:16:36 AM"
+  },
+  {
+    "srNo": 95,
+    "reason": "LEAD WIRE SHORT",
+    "code": "LEA_WIR_SRT",
+    "date": "29-07-2024 11:16:28 AM"
+  },
+  {
+    "srNo": 96,
+    "reason": "LOW PRESSURE DUE TO OTHER REASON",
+    "code": "LOW_PSR_OTH",
+    "date": "29-07-2024 11:16:18 AM"
+  },
+  {
+    "srNo": 97,
+    "reason": "IMPELLER FAULT",
+    "code": "IMP_FLT",
+    "date": "29-07-2024 11:16:07 AM"
+  },
+  {
+    "srNo": 98,
+    "reason": "PUMP JAM",
+    "code": "PMP_JAM",
+    "date": "29-07-2024 11:15:59 AM"
+  },
+  {
+    "srNo": 99,
+    "reason": "LINE FAULT",
+    "code": "LIN_FLT",
+    "date": "29-07-2024 11:15:48 AM"
+  },
+  {
+    "srNo": 100,
+    "reason": "PUMP ASSEMBLY FAULT",
+    "code": "PMP_ASM_FAULT",
+    "date": "29-07-2024 11:15:37 AM"
+  },
+  {
+    "srNo": 101,
+    "reason": "BEARING LOOSE ON SHAFT",
+    "code": "BEARING LOOSE ON SHAFT",
+    "date": "29-07-2024 11:15:29 AM"
+  },
+  {
+    "srNo": 102,
+    "reason": "LOW PRESSURE DUE TO HEAD CUT",
+    "code": "LOW_PRE_HDCT",
+    "date": "29-07-2024 11:15:20 AM"
+  },
+  {
+    "srNo": 103,
+    "reason": "CAPACITOR FAULT",
+    "code": "CAP_FLT",
+    "date": "29-07-2024 11:15:10 AM"
+  },
+  {
+    "srNo": 104,
+    "reason": "SEAL LEAKAGE",
+    "code": "SEAL_LEAK",
+    "date": "29-07-2024 11:14:59 AM"
+  },
+  {
+    "srNo": 105,
+    "reason": "CABLE FAULT",
+    "code": "CBL_FLT",
+    "date": "29-07-2024 11:14:39 AM"
+  },
+  {
+    "srNo": 106,
+    "reason": "BEARING FAULT",
+    "code": "BEARING FAULT",
+    "date": "29-07-2024 11:14:27 AM"
+  },
+  {
+    "srNo": 107,
+    "reason": "V4 PUMP STEEL BODY CRACK",
+    "code": "V4 PUMP STEEL BODY CRACK",
+    "date": "29-07-2024 11:14:15 AM"
+  },
+  {
+    "srNo": 108,
+    "reason": "V4 STEEL MOTOR BODY CRACK",
+    "code": "V4 STEEL MOTOR BODY CRACK",
+    "date": "29-07-2024 11:14:06 AM"
+  },
+  {
+    "srNo": 109,
+    "reason": "BLOW HOLE IN CASTING",
+    "code": "BLOW HOLE IN CASTING",
+    "date": "29-07-2024 11:13:54 AM"
+  },
+  {
+    "srNo": 110,
+    "reason": "CASTING CRACK",
+    "code": "CASTING CRACK",
+    "date": "29-07-2024 11:13:41 AM"
+  },
+  {
+    "srNo": 111,
+    "reason": "DIFFUSER CRACK - SHALLOW WELL",
+    "code": "DIFFUSER CRACK - SHALLOW WELL",
+    "date": "29-07-2024 11:13:01 AM"
+  },
+  {
+    "srNo": 112,
+    "reason": "MOTOR JAM",
+    "code": "MTR_JAM",
+    "date": "16-07-2024 11:29:15 AM"
+  }
+]

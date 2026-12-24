@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   X,
@@ -8,14 +9,50 @@ import {
   PlusCircle,
 } from 'lucide-react';
 import { toast } from 'react-hot-toast';
+import axiosClient from '../../../api/axiosClient';
 import { StatusBadge } from '../../../components/common/StatusBadge';
 import { downloadJobSlipPdf } from '../../../utils/jobSlipPdf';
 
-export default function CustomerHistoryDrawer({
-  customer,
-  complaints,
-  onClose,
-}) {
+export default function CustomerHistoryDrawer({ customer, onClose }) {
+  const [complaints, setComplaints] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+
+  const customerId = customer?.id || '';
+
+  useEffect(() => {
+    if (!customerId) {
+      setComplaints([]);
+      setError('');
+      return undefined;
+    }
+
+    let cancelled = false;
+    setLoading(true);
+    setError('');
+
+    axiosClient
+      .get(`/customers/${customerId}/history`)
+      .then((res) => {
+        if (!cancelled) {
+          setComplaints(res.data?.complaints || []);
+        }
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          setError(err?.message || 'Failed to load complaint history.');
+          setComplaints([]);
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [customerId]);
+
   if (!customer) return null;
 
   const uniqueProducts = Array.from(
@@ -114,7 +151,15 @@ export default function CustomerHistoryDrawer({
             <h4 className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2.5">
               Complaint &amp; Resolution History ({complaints.length})
             </h4>
-            {complaints.length === 0 ? (
+            {loading ? (
+              <div className="py-8 text-center text-xs text-gray-500 border border-dashed border-gray-200 rounded-xl">
+                Loading complaint history...
+              </div>
+            ) : error ? (
+              <div className="py-6 px-4 text-center text-xs text-rose-600 border border-rose-200 bg-rose-50 rounded-xl">
+                {error}
+              </div>
+            ) : complaints.length === 0 ? (
               <div className="py-8 text-center text-xs text-gray-400 border border-dashed border-gray-200 rounded-xl">
                 No complaints registered for this customer.
               </div>
