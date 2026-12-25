@@ -420,7 +420,10 @@ export async function updateComplaint(req, res, next) {
     }
 
     await complaint.save();
-    await upsertCustomerFromPayload(complaint);
+    // Skip customer directory sync for legacy migrated tickets lacking a 10-digit mobile number.
+    if (normalizePhone(complaint.phone).length === 10) {
+      await upsertCustomerFromPayload(complaint);
+    }
 
     const summaryParts = [];
     if (body.status) summaryParts.push(`Status: ${complaint.status}`);
