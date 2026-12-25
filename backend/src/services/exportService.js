@@ -1,8 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import ExcelJS from 'exceljs';
-import PDFDocument from 'pdfkit';
 import { COMPLAINT_STATUSES } from '../models/index.js';
 import {
   escapeRegex,
@@ -160,7 +158,8 @@ function sanitizeSpreadsheetCell(value) {
   return /^[=+\-@\t\r]/.test(str) ? `'${str}` : str;
 }
 
-export function generateJobSlipPdfBuffer(complaint) {
+export async function generateJobSlipPdfBuffer(complaint) {
+  const { default: PDFDocument } = await import('pdfkit');
   return new Promise((resolve, reject) => {
     try {
       const doc = new PDFDocument({ size: 'A4', margin: 40 });
@@ -362,6 +361,7 @@ export function generateJobSlipPdfBuffer(complaint) {
 }
 
 export async function generateComplaintsWorkbookBuffer(complaints) {
+  const { default: ExcelJS } = await import('exceljs');
   const workbook = new ExcelJS.Workbook();
   workbook.creator = 'Ujala Care CRM';
   workbook.created = new Date();

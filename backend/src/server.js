@@ -4,17 +4,6 @@ import { connectDatabase } from './config/db.js';
 import { createApp } from './app.js';
 
 async function bootstrap() {
-  if (env.mongoUri) {
-    try {
-      await connectDatabase();
-    } catch (error) {
-      console.error('Database startup connection failed:', error.message);
-      process.exit(1);
-    }
-  } else {
-    console.warn('MONGO_URI not set; starting API shell without database connection.');
-  }
-
   const app = createApp();
   const server = app.listen(env.port, env.host, () => {
     console.log(
@@ -30,6 +19,15 @@ async function bootstrap() {
     console.error('Server startup error:', error.message);
     process.exit(1);
   });
+
+  if (env.mongoUri) {
+    connectDatabase().catch((error) => {
+      console.error('Database startup connection failed:', error.message);
+      server.close(() => process.exit(1));
+    });
+  } else {
+    console.warn('MONGO_URI not set; starting API shell without database connection.');
+  }
 
   const shutdown = (signal) => {
     console.log(`${signal} received; shutting down API server...`);
