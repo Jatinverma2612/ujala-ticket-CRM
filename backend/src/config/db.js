@@ -8,6 +8,24 @@ const READY_STATE_LABELS = {
   3: 'disconnecting',
 };
 
+let listenersAttached = false;
+
+function registerConnectionListeners() {
+  if (listenersAttached) return;
+  listenersAttached = true;
+
+  // Guard against Node crashing on unhandled EventEmitter 'error' during Wi-Fi/sleep drops
+  mongoose.connection.on('error', (err) => {
+    console.error('MongoDB connection error:', err?.message || err);
+  });
+  mongoose.connection.on('disconnected', () => {
+    console.warn('MongoDB disconnected; waiting for automatic reconnect...');
+  });
+  mongoose.connection.on('reconnected', () => {
+    console.log('MongoDB reconnected successfully.');
+  });
+}
+
 /**
  * Connects to MongoDB when MONGO_URI is configured.
  */
@@ -16,6 +34,7 @@ export async function connectDatabase() {
     throw new Error('MONGO_URI is not configured in environment.');
   }
 
+  registerConnectionListeners();
   mongoose.set('strictQuery', true);
   // Strip $-prefixed operators inside query filters to guard against NoSQL injection
   mongoose.set('sanitizeFilter', true);
